@@ -1,0 +1,102 @@
+<!-- <section class="profile-container"> -->
+  <header class="mainTitle">
+  <h1 class="DetailsTitle">{{checkLang?"Personal Details":"البيانات الشخصية"}}</h1>
+  </header>
+  <div class="profile-wrapper profile-update-section">
+  <form id="update-profile-form"(ngSubmit)="onEditInfo()" [formGroup]="EditInformationForm" name="dwfrm_profile" novalidate="novalidate">
+  <div id="registeration-step-1">
+   <div class="container">
+
+
+  <div class="row">
+  <div class="input-field ">
+  <input type="text" id="name"
+  name="dwfrm_profile_customer_firstname"
+   [(ngModel)]="this.customerService.vCustomer.customerName"
+    formControlName="name" aria-required="true"
+    [value]=" this.customerService.vCustomer.customerName">
+  <label class="form-control-label active" for="firstName" data-label="First Name">
+{{"INPUT.name"|translate}}
+  </label>
+  </div>
+  <div class="input-field ">
+  <input type="text" id="userName" maxlength="50"
+  formControlName="userName"
+   name="dwfrm_profile_customer_lastname"
+  required>
+  <label class="form-control-label active" for="userName" data-label="Last Name">
+ {{"INPUT.USERNAME"|translate}}
+  </label>
+  </div>
+  </div>
+</div>
+  <div class="container">
+    <div class="row">
+    <!-- <div class="doubleColumn"> -->
+      <div class="input-field col-md-6 col-sm-12"  >
+      <input disabled id="email"
+      type="email"
+    
+      [(ngModel)]=" this.customerService.vCustomer.email"
+      formControlName="email"
+       >
+      <label for="email" data-label="Email" class="active">
+        {{"INPUT.EMAIL"|translate}}
+      </label>
+      </div>
+         <div class="input-field BirthDay col-md-6 col-sm-12" >
+      <input type="date" name="" class="form-control inpBirth" id="" name="birthDay" 
+    
+      [ngModel] ="this.customerService.vCustomer.birthDay | date:'yyyy-MM-dd'" (ngModelChange)="this.customerService.vCustomer.birthDay = $event"
+      formControlName="birthDay"
+      required>
+      <label for="email" data-label="Email" class="active" style="padding:0.2rem;">
+        {{"birthDay"|translate}}
+      </label>
+    
+    
+    </div>
+      <!-- <div class="input-field">
+        <input type="hidden" id="birthdayPrev" value="2000-01-01">
+        <span class="jq-dte">
+          <input type="text"   name="dwfrm_profile_personalInfo_birthday" required="" aria-required="true" class="datepicker" value="2000-01-01" maxlength="10" style="display: none;">
+          <span class="jq-dte-inner"><input type="text" class="jq-dte-day"  [(ngModel)]="this.customDate.Day" aria-label="Day (DD)" formControlName="Day"  inputmode="numeric" style="width: 27px;"><span class="separator">/</span>
+          <input type="text"[(ngModel)]="this.customDate.Month"  class="jq-dte-month" aria-label="Month (MM)" inputmode="numeric" formControlName="Month"  style="width: 27px;"><span class="separator">/</span>
+          <input type="text" value="" class="jq-dte-year" [(ngModel)]="this.customDate.Year"aria-label="Year (YYYY)"   formControlName="Year"  inputmode="numeric" style="width: 225px;"></span><span class="jq-dte-tooltip" style="display: none;">
+          </span><span class="jq-dte-errorbox" style="display: none;"></span></span>
+        <label class="form-control-label date-label" for="lastName" data-label="Date of Birth">Date of Birth</label>
+        </div> -->
+    
+    <!-- </div> -->
+  </div>
+  </div>
+ 
+<div class="form-group row mt-3">
+  <label for="mobile" class="col-sm-3 col-form-label">{{"INPUT.PHONE"|translate}}</label>
+  <div class="col-sm-12">
+      <!-- <input type="text" class="form-control form-control-solid" id="mobile" name="mobile"
+          [(ngModel)]="_UserService.iUserWithImage.user.mobile"> -->
+      <ngx-intl-tel-input  [cssClass]="{'form-control form-control-solid defualtInput': 1,
+          'is-invalid': EditInformationForm.controls['mobile'].invalid && EditInformationForm.controls['mobile'].touched
+          ,
+          'is-valid': EditInformationForm.controls['mobile'].valid && EditInformationForm.controls['mobile'].touched
+         }" [enableAutoCountrySelect]="true" [enablePlaceholder]="false"
+          [searchCountryFlag]="true"
+          [searchCountryField]="[SearchCountryField.Iso2, SearchCountryField.Name]"
+          [maxLength]="15" [selectedCountryISO]="CountryISO.Egypt" [phoneValidation]="true"
+          [separateDialCode]="true" (ngModelChange)="onMobileChange($event)"
+          [selectFirstCountry]="false" formControlName="mobile" name="mobile">
+      </ngx-intl-tel-input>
+  </div>
+  <div class="col-6">
+    
+  </div>
+</div>
+
+  </div>
+  <div class="form-action-box action-box mt-4">
+    <a id="mobile-update-button " (click)="onEditInfo()" style="cursor: pointer;" class="global-btn mobile-button js-profile-update" href="javascript:;" data-verification-url="/on/demandware.store/Sites-Idealz-ae-Site/en/SmsVerification-Start">{{checkLang?"Update":'تعديل'}}</a>
+    </div>
+  </form>
+  </div>
+  <!-- </section> -->

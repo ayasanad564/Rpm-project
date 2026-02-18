@@ -1,0 +1,140 @@
+// .in_cash input,
+// .in_cash select,
+// .in_cash label{
+//     border-radius: 10px;
+// }
+
+// .img-sec {
+//     width: 100%;
+// }
+
+// .about_inside .hold-first-in-about {
+//     margin-bottom: 30px;
+// }
+
+// .ulRadio li {
+//     border-radius: 10px;
+// }
+// /* section why */
+// .why {
+//     position: relative;
+//     margin-bottom: 10px;
+// }
+
+// .why:before {
+//     position: absolute;
+//     content: '';
+//     background-image: url("/assets/home/LINES.png");
+//     background-repeat: no-repeat;
+//     background-position: left center;
+//     inset: 0;
+// }
+
+// .why .sec-tit {
+//     margin-bottom: 28px;
+// }
+
+// .hold-why-side {
+//     position: relative;
+//     top: 5%;
+// }
+
+// .why-content {
+//     font-size: 16px;
+//     line-height: 25px;
+//     color: #000;
+//     margin-bottom: 30px;
+// }
+
+// .why-icon {
+//     margin-bottom: 7px;
+// }
+
+// .why-tit {
+//     font-size: 20px;
+//     font-family: bahij-bold;
+//     color: #b40011;
+//     margin-bottom: 10px;
+// }
+
+// .why-para {
+//     font-size: 15px;
+//     color: #54565a;
+//     line-height: 18px;
+// }
+
+// /* //section why */
+
+
+// /* section contact */
+// .contact {
+//     margin: 30px 0 60px;
+// }
+
+// .mid-contact {
+//     display: flex;
+//     align-items: center;
+//     justify-content: space-between;
+// }
+
+// .mid-contact .icon {
+//     margin-inline-end: 15px;
+//     width: 55px;
+//     height: 55px;
+//     line-height: 55px;
+//     background: var(--main);
+//     border-radius: 20px;
+//     text-align: center;
+// }
+
+// .info-content {
+//     line-height: 1.7;
+// }
+
+// .info-content .kay {
+//     font-size: 18px;
+//     font-weight: bold;
+// }
+
+// .info-content .value {
+//     font-size: 16px;
+//     color: #777777;
+// }
+
+// .contact-tit h2 {
+//     font-size: 48px;
+//     font-weight: bold;
+//     color: var(--main);
+// }
+
+/* //section contact */
+.h1-title, .sec-title {
+    // background: #fff;
+    padding: 10px 20px;
+    display: inline-block;
+    // border-radius: 10px 30px 30px 30px !important;
+    min-width: 13px !important;
+    padding: 6px 30px !important;
+    font-size: 1.5em !important;
+    font-family: 'Cairo';
+    font-weight: 650;
+    color: rgb(0, 0, 0);
+    // box-shadow: 0 -1px 15px -3px rgba(0, 0, 0, .2) !important;
+  }
+  
+
+
+  .postcard__preview-txt {
+    overflow: hidden;
+    // text-overflow: ellipsis;
+    // text-align: justify;
+    line-height: 2.5rem;
+    height: 100%;
+    text-align: justify;
+    font-weight: bold;
+  }
+
+  ul li{
+    list-style-type: disc;
+    margin: .8rem;
+  }

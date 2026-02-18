@@ -1,0 +1,354 @@
+<!-- <app-navbar></app-navbar> -->
+
+<button (click)="ScrollUp()" class="btn-back-to-top" [ngClass]="{'d-none': !showScrollBtn}">
+  <svg class="svgIcon" viewBox="0 0 384 512">
+    <path
+      d="M214.6 41.4c-12.5-12.5-32.8-12.5-45.3 0l-160 160c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L160 141.2V448c0 17.7 14.3 32 32 32s32-14.3 32-32V141.2L329.4 246.6c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3l-160-160z">
+    </path>
+  </svg>
+</button>
+
+<!-- start BrandSection -->
+
+<div id="heroCarousel" class="carousel slide" data-bs-ride="carousel">
+  <div class="carousel-inner">
+    <div class="carousel-item active">
+      <img src="assets/home/banner.webp" class="d-block w-100" alt="Slide 1">
+    </div>
+    <div class="carousel-item">
+      <img src="assets/images/aboutUs5.webp" class="d-block w-100" alt="Slide 2">
+    </div>
+    <div class="carousel-item">
+      <img src="assets/images/aboutUs4.webp" class="d-block w-100" alt="Slide 3">
+    </div>
+  </div>
+
+  <button class="carousel-control-prev d-none d-md-block custom-prev " type="button" data-bs-target="#heroCarousel"
+    data-bs-slide="prev">
+    <span class="carousel-control-prev-icon"></span>
+  </button>
+  <button class="carousel-control-next d-none d-md-block custom-next" type="button" data-bs-target="#heroCarousel"
+    data-bs-slide="next">
+    <span class="carousel-control-next-icon"></span>
+  </button>
+</div>
+
+
+
+
+<div class="page" data-action="Home-Show" data-querystring="">
+
+
+  <section class="pt-0 text-dark px-3 py-3">
+    <div class="position-relative my-3 mt-3 top-projects">
+      <div class="swiper brands-swiper">
+        <div class="swiper-wrapper">
+          @for (brand of carBrands; track brand) {
+          <div class="swiper-slide text-center ">
+            <a style="cursor: pointer;" (click)="OnFilterBrand(brand.carBrandId)" class="brand-card">
+              <div class="brand-logo-box">
+                <img class="brand-logo"
+                  [ngSrc]="brand.imageUrl != '' ? gService.SrcApi + brand.imageUrl : '/assets/home/Defaultimg.png'"
+                  width="100" height="100" alt="brand">
+              </div>
+              <div class="brand-bottom">
+                <div class="brand-name">
+                  {{checkLang ? brand.carBrandLatName : brand.carBrandName}}
+                </div>
+              </div>
+            </a>
+          </div>
+          }
+        </div>
+
+       <!-- Navigation buttons  -->
+
+      </div>
+
+      <div class="swiper-button-prev d-md-block d-none  slider-prev"></div>
+      <div class="swiper-button-next d-md-block d-none slider-next"></div>
+    </div>
+  </section>
+
+
+
+
+  <!-- end BrandSection -->
+  @if(this.url3 && this.url4){
+  <div class="px-xl-3 px-3 py-3 py-md-2 text-dark px-7 px-2 px-md-3 py-2">
+    <h2 class="sec-title my-0">{{"Car.Competitions"|translate}}</h2>
+
+  </div>
+  }
+  <!-- cars  -->
+  <section role="main" class="content-wrapper container-fluid" style="overflow: hidden;">
+
+    <!-- slider Compettition -->
+
+    @if(this.url3 && this.url4){
+    <div class="row mt-1">
+      <div class="cont">
+        <div class="slider"></div>
+        <div class="nav"></div>
+        <div data-target='right' class="side-nav side-nav--right"></div>
+        <div data-target='left' class="side-nav side-nav--left"></div>
+      </div>
+    </div>
+    }
+    <br>
+
+    <app-competitions></app-competitions>
+    <!-- <div class=" px-xl-3 px-3 py-3 py-md-2 text-dark px-7 px-2 px-md-3 py-2">
+    <h2 class="sec-title my-0 mt-1">{{"Car.Lastnews"|translate}}</h2>
+    
+    </div> -->
+
+    <!-- <app-article></app-article> -->
+    <app-last-news></app-last-news>
+    <br>
+    <div class="px-xl-2 px-1 py-1 py-md-2 text-dark px-2 px-2 px-md-3 py-2">
+      <h2 class="sec-title my-0 popular_cars">{{checkLang?"POPULAR CARS":"السيارات الشائعة"}}</h2>
+
+
+      @if (filterLoader) {
+      <div style="    display: flex;
+      justify-content: center;">
+        <img src="../../../assets/home/RPM-LOGO-GREY.webp" style="width: 40%" alt="RPM-LOGO-GREY">
+        <div id="page">
+          <div id="container">
+            <div id="ring"></div>
+            <div id="ring"></div>
+            <div id="ring"></div>
+            <div id="ring"></div>
+            <div id="h3">loading</div>
+          </div>
+        </div>
+      </div>
+
+
+      }
+      <div class="container-fluid mt-4 position-relative">
+        @if (filterLoader) {
+
+        <div id="page">
+          <div id="container">
+            <div id="ring"></div>
+            <div id="ring"></div>
+            <div id="ring"></div>
+            <div id="ring"></div>
+            <div id="h3">loading</div>
+          </div>
+        </div>
+
+        }
+
+        @if (this.carArray.length<1) { <div class="row   justify-content-center">
+
+          <div class="col-md-6 col-sm-12">
+            <div class="SM_f06d4876" style=" background-color: #ffffff">
+              <div data-testid="no-results-container" class="SM_b848800a SM_f3e8ea89 SM_6e9e6a44"
+                style="--bui_stack_spaced_gap--s: 2;border:1px solid #e7e7e7;  ">
+                <div class="SM_1d3aafe8 p-3" style="line-height: 3rem;">No cars available</div>
+                <div class="SM_b848800a SM_f3e8ea89 SM_6e9e6a44"
+                  style="--bui_stack_spaced_gap--s: 4;line-height: 3rem;">
+                  <div class="SM_b8de4613 p-3">Sorry, but there aren’t any cars that match all your requirements.</div>
+                  <div class="SM_b8de4613 p-3">Please use the filters to expand your search.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+      </div>
+      }
+
+      <div class="row justify-content-center g-4">
+
+        @for( car of carArray ; track car; let i=$index;){
+
+
+        <div aria-label="3 / 6"
+          class=" sliderReveal swiper-slide-visible swiper-slide-active col-12 col-md-6 col-lg-4 carBoxContainer"
+          [lang]="checkLang?'en':'ar'" style="width: 340.333px;">
+          @defer (on viewport ; prefetch on idle ){
+          <section class="car-custom-card">
+
+            <section class="campaign-box-ui closing-soon__item product-detail carBox">
+
+              <span *ngIf="car.offerPrice>0" class="offerSpan"><img src="/assets/home/preview.png" width="100"
+                  height="100" alt=""></span>
+              <div class="car-card">
+                <div class="car-header">
+
+                  <span class="carBrand">{{checkLang?
+                    car.carBrand.carBrandLatName:car.carBrand.carBrandName}}</span>
+                </div>
+                <div class="image-container">
+                  <!-- <div class="col-auto Fav mt-1"  role="button" (click)="ToggleFav(car)">
+        <img src="/assets/Car/heart.svg" class="img-fluid ${3|rounded-top,rounded-right,rounded-bottom,rounded-left,rounded-circle,|}" width="25" height="25" alt="">
+     <i class="fa-solid fa-heart "  [class]="car.favoriteCars.length==1 ?'heartActive':'heart'"  ></i>
+      </div>
+     -->
+
+                  <span (click)="onBoogking(car)" class="js-analytics-track quickview">
+                    @if (!car.isImageCompleted) {
+                    <div class="skeleton skeleton-youtube"></div>
+                    }
+
+                    <img alt="Rpm Image Not Found" itemprop="image" priority (load)="car.isImageCompleted=true"
+                      [hidden]="!car.isImageCompleted"
+                      [ngSrc]="car.carImage.length>0 ? this.gService.SrcApi + car.carImage[0].imageUrl:'/assets/home/Defaultimg.png' "
+                      alt="Rpm Image Not Found" fill placeholder disableOptimizedSrcset>
+                  </span>
+
+                </div>
+
+                <div class="car-content">
+                  <div class="">
+
+                    <div class="d-flex flex-column  ">
+                      <span class="car-title">{{checkLang? car.carLatName:car.carName}}</span>
+
+
+                    </div>
+                    <div class="price-box">
+
+
+                      <span class="mt-2">
+
+
+                        <div *ngIf="car.offerPrice>0" class=" line-through old-price" style="display: inline-block;">
+                          <span class="cars-price-added-tax old-price ">
+                            {{ car.offerPrice|number }}
+                          </span>
+                          <span>
+                            {{''|currencyTranslate}} {{checkLang?'/Day':"/يوم"}}
+                          </span>
+                        </div>
+                      </span>
+
+                      <div class="cprice">
+
+                        <span class="">
+                          <span>{{ car.pricePerDay |number }}
+                            {{''|currencyTranslate}} {{checkLang?'/Day':"/يوم"}}
+
+                          </span>
+
+                        </span>
+
+                      </div>
+
+                    </div>
+                  </div>
+                  <div class="line mt-3"></div>
+<div class="spec-container">
+
+
+                  <div class="col-auto d-flex flex-row align-items-center mt-2 mb-2 spec-item"
+                    [style]="checkLang?'':'flex-direction: row-reverse !important'" >
+
+                    <div class=" d-flex">
+                      <img class="img" loading="lazy" src="/assets/Car/engine.png" width="25" height="25">
+
+                    </div>
+                    <div class="  spec-text">
+                      {{car.carEngine}}
+                    </div>
+                  </div>
+
+
+                  <div class="col-auto d-flex flex-row align-items-center spec-item mb-2"
+                    [style]="checkLang?'':'flex-direction: row-reverse !important'">
+                    <div class="me-2 d-flex">
+                      <img class="img" loading="lazy" src="/assets/Car/steering-wheel.png" width="25" height="25">
+
+
+                    </div>
+
+                    <div class="spec-text">
+                      {{checkLang? car.carGearbox.carGearboxLatName:car.carGearbox.carGearboxName}} </div>
+                  </div>
+                  <div class="col-auto d-flex flex-row align-items-center spec-item mb-2"
+                    [style]="checkLang?'':'flex-direction: row-reverse !important'">
+                    <div class="me-2 d-flex">
+                      <img class="img" loading="lazy" src="/assets/Car/car.png" width="30" height="30">
+                    </div>
+                    <div class="spec-text">
+                      {{checkLang?car.carType.carTypeLatName:car.carType.carTypeName}} </div>
+                  </div>
+
+                </div>
+
+</div>
+                <!-- <h2 class="closing-soon__item-title col-md-3 col-sm-12" style="font-weight: 400;">
+        {{checkLang?  car.carLatName:car.carName}}</h2> -->
+
+                <!-- <div  *ngIf="car.offerPrice>0" class="cars-price-current line-through" style="display: inline-block;">
+          <span class="cars-price-added-tax ">
+            {{ car.offerPrice}}    </span>
+          <span >
+            {{"AED"|translate}} </span>
+      </div> -->
+                <!-- <h2  class="closing-soon__item-title">
+    <span  >{{"Car.pricePerDay"|translate}} </span> <span style="color:#ff6262" >{{ car.pricePerDay +  " "+ ("AED"|translate)}}</span>
+          </h2> -->
+                <div class="campaign-action">
+                  <button type="button" class="minus-from-cart-btn icon-minus-2 js-minus">
+                  </button>
+                  <button (click)="onBoogking(car)" class="book_btn">
+                    {{"Car.BookNow" |translate}}
+                  </button>
+                </div>
+              </div>
+            </section>
+          </section>
+          }
+          @loading(after 200ms;minimum 1s) {
+          <div class="skeleton skeleton-youtube"></div>
+
+          }
+
+          @placeholder(minimum 1s) {
+          <div>
+            <div class="skeleton skeleton-youtube"></div>
+
+          </div>
+          }
+        </div>
+
+        }
+
+      </div>
+
+
+    </div>
+</div>
+
+<!-- show more button -->
+<div class="center-container">
+  <button [routerLink]="['/cars']" class="stroke-btn">
+    <span>
+      {{checkLang ? 'See More Cars' : 'المزيد من السيارات'}}
+    </span>
+
+  </button>
+</div>
+
+<br>
+<br>
+
+<!-- <app-article></app-article> -->
+<app-article [isFromOutSide]="true"></app-article>
+<br>
+<div class="center-container">
+  <button [routerLink]="['/article']" class="stroke-btn">
+    <span>
+      {{checkLang ? 'See All Articles' : 'عرض جميع المقالات'}}
+    </span>
+  </button>
+</div>
+
+<br>
+<br>
+
+</section>
+</div>

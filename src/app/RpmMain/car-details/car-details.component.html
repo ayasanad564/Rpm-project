@@ -1,0 +1,950 @@
+
+<div class="container pt-4 mb-5">
+
+<h1 class="pt-4 fs-2 mb-3 CarName" >  {{checkLang? "Rent a " :" قم بايجار"}} {{checkLang ? currentCar.carLatName!:currentCar.carName!}}
+</h1>
+<!-- <div class="row mb-5 mx-n2">
+
+<div class="col-12 col-md-8 pt-3 px-2">
+
+<div class="d-none d-md-flex full-swiper swiper rounded-4 mb-3 swiper-initialized swiper-horizontal swiper-watch-progress swiper-backface-hidden">
+<div id="carouselExampleControls" class="carousel slide" style="transition: all 0ms ease 0s;
+transform: translate3d(0px, 0px, 0px); " data-ride="carousel">
+  <div class="carousel-inner">
+    <div class="carousel-item"  [id]="'image'+i" *ngFor="let car of currentCar.carImage; let i=index;">
+      <img class="d-block imageRespect" width="800" height="400" priority loading="lazy" [srcset]="gService.SrcApi + car.imageUrl"
+
+      >
+    </div>
+  </div>
+  <a class="carousel-control-prev" (click)="PreviousImage()" role="button" data-slide="prev">
+    <span class="carousel-control-prev-icon imageArrow" style="width: 3rem;
+    height: 3rem; transform: rotate(180deg)"></span>
+    <span class="sr-only">Previous</span>
+  </a>
+  <a class="carousel-control-next" (click)="NextImage()"style=" right: 2rem;" role="button" data-slide="next">
+    <span class="carousel-control-next-icon  imageArrow" style="width: 3rem;
+    height: 3rem;    "></span>
+    <span class="sr-only">Next</span>
+  </a>
+</div>
+
+
+<span class="swiper-notification" aria-live="assertive" aria-atomic="true"></span></div>
+
+      <div class="w-100 bg-white rounded-4 px-4 pt-4 overflow-hidden">
+<div class="row">
+<div class="col col-md-4 d-none d-md-flex little fw-medium text-uppercase descriptionFont">
+{{"Car.DescAndSpec"|translate}}
+</div>
+<div class="col-12 col-md-8 text-black-50 font-second small mb-3 descFont">
+
+<p >
+  {{currentCar.notes}}
+</p>
+</div>
+</div>
+<div class="row d-flex align-items-stretch flex-wrap mx-n4">
+<div class="col-6 col-md-4 d-flex flex-column align-items-start border-top border-end p-4 main-param">
+<div class="mb-3 d-flex">
+  <img class="img" ngSrc="/assets/Car/engine.png" width="35" height="35">
+
+<svg width="32" height="32">
+<use xlink:href="#icon-engine"></use>
+</svg>
+</div>
+<div class="text-black-50 font-second small mb-2 param-title">
+{{"Car.carEngine"|translate}}                </div>
+<div class="text-black fw-medium param-value">
+{{currentCar.carEngine}}       </div>
+</div>
+  <div class="col-6 col-md-4 d-flex flex-column align-items-start border-top border-end p-4 main-param">
+<div class="mb-3 d-flex">
+  <img class="img" ngSrc="/assets/Car/gearshift.png" width="35" height="35">
+<svg width="32" height="32">
+<use xlink:href="#icon-trans-card"></use>
+</svg>
+</div>
+<div class="text-black-50 font-second small mb-2 param-title">
+{{"Car.Transmission"|translate}}                </div>
+<div class="text-black fw-medium param-value">
+  {{currentCar.carGearbox.carGearboxLatName ?currentCar.carGearbox.carGearboxLatName :''}}        </div>
+</div>
+          <div class="col-6 col-md-4 d-flex flex-column align-items-start border-top  p-4 main-param">
+<div class="mb-3 d-flex">
+  <img class="img" ngSrc="/assets/Car/horse-head.png" width="35" height="35">
+
+<svg width="32" height="32">
+<use xlink:href="#icon-power-card"></use>
+</svg>
+</div>
+<div class="text-black-50 font-second small mb-2 param-title">
+{{"Car.Horsepower"|translate}}                </div>
+<div class="text-black fw-medium param-value">
+350 hp                </div>
+</div>
+  <div class="col-6 col-md-4 d-flex flex-column align-items-start border-top border-end p-4 main-param">
+
+<div class="mb-3 d-flex">
+  <img class="img" ngSrc="/assets/Car/palette.png" width="35" height="35">
+<svg width="32" height="32">
+<use xlink:href="#icon-numb-seats"></use>
+</svg>
+</div>
+<div class="text-black-50 font-second small mb-2 param-title">
+{{"AvailableColors"}}      </div>
+<div class="text-black fw-medium param-value">
+  <span *ngFor="let color of colorsSelected ;let last=last;">      {{color.carColorLatName }} {{last?"":","}}</span>
+
+      </div>
+</div>
+                          <div class="col-6 col-md-4 d-flex flex-column align-items-start border-top  border-end p-4 main-param">
+<div class="mb-3 d-flex">
+  <img class="img" ngSrc="/assets/Car/rocket.png" width="35" height="35">
+<svg width="32" height="32">
+<use xlink:href="#icon-year-release"></use>
+</svg>
+</div>
+<div class="text-black-50 font-second small mb-2 param-title">
+  {{"Car.YearOfRelease"|translate}}            </div>
+<div class="text-black fw-medium param-value">
+{{currentCar.modelYear}}          </div>
+</div>
+<div class="col-6 col-md-4 d-flex flex-column align-items-start border-top  p-4 main-param">
+</div>
+</div>
+</div>				</div>
+
+
+<div class="col-12 col-md-4 px-2">
+<div class="sticky-top pt-3">
+<div class="w-100 rounded-4 bg-white p-4">
+<p class="fs-6 mb-4 like_h4">{{checkLang?"Choose your rental":"اختر الإيجار الخاص بك"}} </p>
+<form class="grassForm" #form="ngForm" (ngSubmit)="onSubmit(form)">
+
+<div class="col-12">
+ <div class="mat-mdc-form-field
+  mat-mdc-form-field-type-mat-date-range-input 
+  mat-mdc-form-field-has-icon-suffix mat-form-field-appearance-fill
+   mat-form-field-hide-placeholder mat-primary " style="width: 100%;">
+   <div class="mat-mdc-text-field-wrapper mdc-text-field ng-tns-c1132357239-1
+    mdc-text-field--filled CustomDateTimePicker
+    
+    "
+    dir="ltr"
+   style="width: 100%;"
+   >
+   <label   [style]="ourCustomDate?.invalid && (form.submitted|| ourCustomDate?.dirty ||ourCustomDate?.touched)?'color:#b92727':'color:#36ca05'">
+   {{checkLang?" Please Select Date  From - To ":'اختار مدة الحجز من تاريخ -الى تاريخ'}}
+    <input [lang]="checkLang?'en':'ar'" [owlDateTimeTrigger]="dt10"
+    required
+[(ngModel)]="TimeDateFromToPicker"
+ name="ourCustomDate"
+ readonly
+ #ourCustomDate="ngModel"
+ required=""
+    [min]="minDate"
+     [owlDateTime]="dt10"
+     required
+           [selectMode]="'range'">
+    <span [lang]="checkLang?'en':'ar'"><i class="fa-regular fa-calendar-days"></i></span>
+
+</label>
+
+</div>
+
+ </div>
+ <div class="alert alert-danger my-1" *ngIf="ourCustomDate?.invalid && (form.submitted|| ourCustomDate?.dirty ||ourCustomDate?.touched)">
+  <p *ngIf="ourCustomDate?.invalid||ourCustomDate.errors?.required">{{"DefaultRequired"|translate}}</p>
+</div>  
+ <owl-date-time #dt10 dir="ltr"  (afterPickerClosed)="onDateSelected($event)"></owl-date-time>
+ 
+
+
+<mat-form-field hidden style="display: none;">
+  <mat-label>Enter a date range</mat-label>
+  <mat-date-range-input [rangePicker]="picker">
+    <input matStartDate placeholder="Start date">
+    <input matEndDate placeholder="End date">
+  </mat-date-range-input>
+  <mat-hint>MM/DD/YYYY – MM/DD/YYYY</mat-hint>
+  <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+  <mat-date-range-picker #picker></mat-date-range-picker>
+</mat-form-field>
+</div>
+
+<div class="row mt-2">
+  <div class="col-6">
+  <div class="InputWithIcon">
+    <label for="Days" class="required">  {{"Days"|translate}}</label>
+  <input type="text" name="Days" id="Days"
+
+    class="form-control mt-1"  [value]="durationDate.days"  disabled  [placeholder]="checkLang?'Number Of Days ':'عدد الايام'">
+    <i class="fa-solid fa-calendar-days iconInIput" [lang]="checkLang?'en':'ar'" ></i>
+
+  </div>
+      
+  </div>
+  <div class="col-6">
+    <div class="InputWithIcon">
+      <label for="Hours" class="required">  {{"Hours"|translate}}</label>
+    <input type="text" name="Hours" id="Hours"
+  
+      class="form-control mt-1"  [value]="durationDate.hours"  disabled  [placeholder]="checkLang?'Number Of Days ':'عدد الايام'">
+      <i class="fa-solid fa-hourglas iconInIput" [lang]="checkLang?'en':'ar'" ></i>
+      <i class="fa-solid fa-hourglass-half iconInIput"  [lang]="checkLang?'en':'ar'"></i>
+    </div>
+        
+    </div>
+</div>
+<div style="display: none;" hidden class="row mt-2">
+  <div class="col-12">
+    <div class="container">
+      <ul class="count-time">
+        <li>
+          <div id="Month" class="Month"><i class="fa fa-circle-o-notch fa-spin"></i>{{durationDate.months}}</div>
+          {{"Month"|translate}}
+        </li>
+      <li>
+        <div id="c_days" class="days"><i class="fa fa-circle-o-notch fa-spin"></i>{{durationDate.days}}</div>
+        {{"Days"|translate}}
+      </li>
+      <li>
+        <div id="c_hours" class="hours"><i class="fa fa-circle-o-notch fa-spin"></i>{{durationDate.hours}}</div>
+        {{"Hours"|translate}}
+      </li>
+      <li>
+        <div id="c_mins" class="mins"><i class="fa fa-circle-o-notch fa-spin">{{durationDate.minutes}}</i></div>
+        MINS
+      </li>
+
+    </ul>
+
+
+    </div>
+
+  </div>
+</div>
+<div  class="col-md-12 mt-3">
+  <label for="toReservationDate" class="required">{{'Car.Deposit' | translate}}</label>
+  <input type="number" name="securityDeposit" id="securityDeposit"
+
+   [(ngModel)]="currentCar.securityDeposit" #securityDeposit="ngModel"
+   disabled 
+    class="form-control" min="0" (ngModelChange)="TotalPrice()" required>
+ 
+</div>
+
+<div  class="col-md-12 mt-3">
+  <label for="toReservationDate" class="required">{{'Car.AdvancedPayment' | translate}}</label>
+  <input type="number" name="depositeAmount" id="depositeAmount"
+
+   [(ngModel)]="this.carReservationService.iCarReservation.depositeAmount" #depositeAmount="ngModel"
+    class="form-control" min="0" (ngModelChange)="TotalPrice()" required>
+  <div class="alert alert-danger my-1" *ngIf="depositeAmount?.invalid && (form.submitted|| depositeAmount?.dirty ||depositeAmount?.touched)">
+    <p *ngIf="depositeAmount?.invalid||depositeAmount.errors?.required">{{"DefaultRequired"|translate}}</p>
+  </div>
+</div>
+
+<br>
+<div class="col-md-12">
+  <label for="selectedFeature" class="col-sm-4 form-label labelStyle">
+    {{"Car.AddService"|translate}} </label>
+      <div class="form-group has-search" style="position: relative;">
+    <ng-multiselect-dropdown  name="selectedFeature" placeholder="{{'Car.AddService'|translate}} "
+    [settings]="dropdownSettingsFeature"  [data]="this.featureArray" (onSelect)="onFeatureSelect($event)"
+(onSelectAll)="onSelectAllFeature($event)" (onDeSelectAll)="onDeSelectAllFeature()"
+
+  (onDeSelect)="onFeaturetDeselected($event)"  >
+  </ng-multiselect-dropdown>
+</div>
+</div>
+<ng-container>
+  <hr class="mx-n4 text-black-50">
+<button class="btn" (click)="LocationPopOpen()">
+{{checkLang ? "Pick Location":"اختر موقعك"}}
+  <i class="fa-solid fa-location-dot mx-1 iconChange" style="font-size: 1.3rem;"></i>
+</button>
+</ng-container>
+
+
+<hr  class="mx-n4 text-black-50">
+                <div class="mb-3 small font-second rent-item-price d-flex align-items-center justify-content-between" data-price="1490" data-max="365" data-min="29">
+<div  class="text-black-80 fw-bold">
+  {{"Car.pricePerDay"|translate}} 				</div>
+<div  class="price-col-rent text-black fw-medium text-end ">
+          {{currentCar.pricePerDay |number}}
+          
+          {{checkLang? " AED/day	":"درهم  / يوم"}}		
+          {{''|currencyTranslate}} {{checkLang?'/Day':"/يوم"}}
+        					</div>
+
+
+
+</div>
+
+
+
+<hr  class="mx-n4 text-black-50">
+<p  class="fs-6 mb-4 like_h4">{{checkLang ?"Add-Ons Service":"الخدمات المطلوبة"}}</p>
+                <div *ngFor="let feature of selectedFeature " class="mb-3 small font-second rent-item-price d-flex align-items-center justify-content-between" data-price="1490" data-max="365" data-min="29">
+<div  class="text-black-50">
+{{checkLang? feature.featureLatName:feature.featureName}}						</div>
+<div
+ class="price-col-rent text-black fw-medium text-end ">
+  {{feature.featureCost |number}}		
+  
+  {{checkLang? " AED/day	":"درهم / يوم"}}	
+    {{''|currencyTranslate}} {{checkLang?'/Day':"/يوم"}}
+
+</div>
+
+
+
+</div>
+
+<div  class="mb-3 small font-second d-flex align-items-center justify-content-between">
+  <div
+   class="text-black-100 fw-bold">
+{{checkLang ?"  Total Add-On Service" :"اجمالى تكلفة الخدمات"}}						</div>
+  <div
+   class="text-black fw-medium text-end">
+    {{featurePrice}}
+  </div>
+  </div>
+
+</form>
+<hr  class="mx-n4 text-black-50">
+<div  class="mb-3 small font-second d-flex align-items-center justify-content-between">
+<div  class="text-black-50">
+{{"Car.Deposit"|translate}}						</div>
+<div  class="text-black fw-medium text-end">
+          {{currentCar.securityDeposit |number}}
+          {{''|currencyTranslate}}
+
+</div>
+</div>
+<hr  class="mx-n4 text-black-50">
+
+<div  class="mb-3 small font-second d-flex align-items-center justify-content-between">
+  <div  class="text-black-50">
+  {{"Car.AdvancedPayment"|translate}}						</div>
+  <div  class="text-black fw-medium text-end">
+            {{this.carReservationService.iCarReservation.depositeAmount}}
+          {{''|currencyTranslate}}
+
+  </div>
+  </div>
+
+<hr   class="mx-n4 text-black-50">
+<div  class="mb-3 small font-second d-flex align-items-center justify-content-between">
+<div   class="text-black-50 pe-3">
+      {{checkLang?"Total cost":"اجمالى السعر"}} " {{checkLang ? currentCar.carLatName!:currentCar.carName!}}"
+</div>
+<div   class="text-black fw-medium text-nowrap fs-5 rent-price-total text-end">
+  {{this.totalPrice |number}}
+   {{''|currencyTranslate}}
+  
+  </div>
+</div>
+
+
+
+<div class="row">
+  <div class="form-check form-check-custom form-check-solid">
+  <div>
+    <label
+   
+    for="kt_login_toc_agree"
+    class="form-check-label fw-bold text-gray-700 fs-6 terms mt-1"
+  >
+
+ <p  ><span style="display: inline;"> {{checkLang? terms.termLatConditions:terms.termConditions}}</span>
+  @if (termsLongText > 200) {
+    <a style="display:  inline-block;color :#ed1c26" (click)="ShowTerms()" style="cursor: pointer;"><span>...  </span>{{checkLang?" Read More":'قراءة المزيد'}}</a>
+  
+  }
+</p>  
+
+ 
+
+  </label>
+
+</div>
+  <div class="fv-row mb-10 mt-3">
+    <div class="checkbox-wrapper-31">
+      <input  name="userAgreement"
+      [(ngModel)]="userAgreement"
+      id="kt_login_toc_agree"
+       type="checkbox">
+      <svg viewBox="0 0 35.6 35.6">
+        <circle class="background" cx="17.8" cy="17.8" r="17.8"></circle>
+        <circle class="stroke" cx="17.8" cy="17.8" r="14.37"></circle>
+        <polyline class="check" points="11.78 18.12 15.55 22.23 25.17 12.87"></polyline>
+      </svg>
+    </div>
+
+
+</div>
+  
+  </div>
+</div>
+<button (click)="onBooking(form)" [disabled]="!userAgreement" type="button"  class="btn btn-dark py-3 px-4 text-uppercase little fw-medium w-100 mb-3 mt-5">
+  {{checkLang?"Book":"احجز"}}							</button>
+  <div class="text-center">
+
+    <a class="float-button mt-2 pointer" (click)="onSendWhatsApp()" >
+      <i class="fa-brands fa-whatsapp"></i>
+      <span>{{"Car.BookWhats"|translate}}</span>
+    </a>
+  </div>
+
+
+<p class="fw-medium mt-5">{{checkLang?"Terms":'الشروط'}} </p>
+<hr class="mx-n4 text-black-50">
+
+<div class="row mx-n2 font-second">
+<div class="col px-2">
+<a [routerLink]="'/TermsAndConditions'" class="btn btn-dark text-nowrap w-100 small">{{"termsMore"|translate}}</a>
+</div>
+<div hidden class="col-auto px-2">
+<a href="#" class="btn btn-dark px-3 small">FAQ</a>
+</div>
+
+</div>
+</div>
+</div>
+</div>
+</div> -->
+
+<!-- location Pick Pop -->
+ 
+<ng-template #Location>
+  <div class="modal" id="staticBackdrop" data-bs-backdrop="static" [style.display]=" 'block'" data-bs-keyboard="false"
+      tabindex="-1" aria-labelledby="staticBackdropLabel">
+      <div class="modal-dialog ">
+          <div class="modal-content">
+              <div class="modal-header">
+                  <h5 class="modal-title text-capitalize" id="staticBackdropLabel">{{"Please Select Your Location"|translate}}</h5>
+                  <button type="button" class="btn btn-danger" data-bs-dismiss="modal" aria-label="Close"
+                  (click)="hide()">X</button>
+              </div>
+              <div class="modal-body">
+                  <form  #form="ngForm"  class="form" (ngSubmit)="OnSubmit()">
+                      <div class="row">
+
+                        <div class="table-responsive">
+
+                          <table class="table table-bordered table-dark mt-2">
+                            <thead>
+                              <tr class="headTbl">
+                                <th class="headTbl" scope="col">#</th>
+                                <th class="headTbl" scope="col">Address</th>
+                                <th class="headTbl" scope="col">Adress GPS Link </th>
+                                <th  class="headTbl" scope="col"> Select</th>
+                              </tr>
+                            </thead>
+                            <tbody>
+                              <tr *ngFor="let address of customerAddressArray;let i=index">
+                                <th scope="row">{{i+1}}</th>
+                                <td>{{address.address}}</td>
+                                <td class="text-center"  colspan="1">
+                                  <a style=" position: relative; top: 1rem !important;" target="_blank" [href]="address.addressGPS">
+                                  <img ngSrc="/assets/profile/locationIcon.png" alt="" width="29" height="29">
+                                </a>
+                                </td>
+                                <td  colspan="1">
+                                  <label class="container containerCheck">
+                                    <input [(ngModel)]="address.checkBoxValue" [ngModelOptions]="{standalone: true}" [id]="address.serial" #CheckValue (change)="ChangeAddressSelection($event,address)" name="CheckBox"  class="CheckBoxStyle" type="checkbox">
+                                    <div class="checkmark"></div>
+                                </label>
+                                </td>
+
+
+                              </tr>
+                            </tbody>
+                          </table>
+                          <div class="col-md-12">
+                            <label for="customerAddresNotes" class="">{{'Add Some Notes About Your Location' | translate}}</label>
+                            <textarea name="customerAddresNotes" id="customerAddresNotes "
+                             [(ngModel)]="this.carReservationService.iCarReservation.customerAddresNotes" #customerAddresNotes="ngModel"
+                              class="form-control mt-2" ></textarea>
+
+                          </div>
+                          </div>
+
+
+                      </div>
+                      <div class="modal-footer mt-5">
+
+   <button  (click)="OnAddloc()" type="button" class="btn btn-success" style="background-color: green;">Manage Your Profile Loctions</button>
+
+                      </div>
+                  </form>
+              </div>
+          </div>
+      </div>
+  </div>
+</ng-template>
+
+
+
+
+
+<ng-template #AddLoc>
+  <div class="modal" id="staticBackdrop" data-bs-backdrop="static" [style.display]=" 'block'" data-bs-keyboard="false"
+      tabindex="-1" aria-labelledby="staticBackdropLabel">
+      <div class="modal-dialog modal-lg">
+          <div class="modal-content">
+              <div class="modal-header">
+                  <h5 class="modal-title text-capitalize" id="staticBackdropLabel">{{"Profile Location"|translate}}</h5>
+                  <button type="button" class="btn btn-danger" data-bs-dismiss="modal" aria-label="Close"
+                  (click)="hide2()">X</button>
+              </div>
+              <div class="modal-body">
+                 <app-location></app-location>
+              </div>
+          </div>
+      </div>
+  </div>
+</ng-template>
+
+
+
+
+<ng-template #Terms>
+  <div class="modal" id="staticBackdrop" data-bs-backdrop="static" [style.display]=" 'block'" data-bs-keyboard="false"
+      tabindex="-1" aria-labelledby="staticBackdropLabel">
+      <div class="modal-dialog modal-lg">
+          <div class="modal-content">
+              <div class="modal-header">
+                  <!-- <h5 class="modal-title text-capitalize" id="staticBackdropLabel">{{"Profile Location"|translate}}</h5> -->
+                  <button type="button" class="btn btn-danger" data-bs-dismiss="modal" aria-label="Close"
+                  (click)="hide3()">X</button>
+              </div>
+              <div class="modal-body">
+                <app-terms-and-conditions></app-terms-and-conditions>
+              </div>
+          </div>
+      </div>
+  </div>
+</ng-template>
+
+
+
+<!-- 
+
+<mat-label>Enter a date range</mat-label>
+  <input 
+  [(ngModel)]="date"
+  [owlDateTimeTrigger]="dt10"
+  class="form-control"
+   [owlDateTime]="dt10"
+   name="date"
+
+         [selectMode]="'range'">
+  <owl-date-time #dt10  (dateSelected)="onDateSelected($event)"></owl-date-time> -->
+
+
+  <!-- new  slider -->
+
+  
+  <div class="row mb-5 mx-n2" style="display: flex;justify-content: space-between;">
+    <main class="col-sm-12 col-md-8 col-lg-8 px-0">
+    
+      <!-- image -->
+      <swiper-container appSwiper #swiper style="padding: 0.3rem;" [config]="swiperConfig" thumbs-swiper=".mySwiper2" (slidechange)="slideChange($event)">
+        <swiper-slide *ngFor="let item of contents">
+          <div class="ratio ratio-4x3" [ngStyle]="{background: 'url(' + item.url +') no-repeat top center / contain'}"></div>
+        </swiper-slide>
+      </swiper-container>
+      <!-- /image -->
+  
+      <!-- thumbnails -->
+      <swiper-container style="padding:0.4rem;" appSwiper #swiperThumbs [config]="swiperThumbsConfig" class="mySwiper2 mt-1" *ngIf="contents.length > 1">
+        <swiper-slide *ngFor="let item of contents">
+          <div class="ratio ratio-4x3"  role="button" [ngStyle]="{background: 'url(' + item.url +') center / cover'}"></div>
+        </swiper-slide>
+      </swiper-container>
+      <!-- /thumbnails -->
+  
+    </main>
+  
+     
+<div class="col-12 col-md-4 px-2">
+  <div class="sticky-top">
+  <div class="w-100 rounded-4 bg-white p-4">
+  <p class="fs-6 mb-4 like_h4">{{checkLang?"Choose your rental":"اختر الإيجار الخاص بك"}} </p>
+  <form class="grassForm" #form="ngForm" (ngSubmit)="onSubmit(form)">
+  
+  <div class="col-12">
+   <div class="mat-mdc-form-field
+    mat-mdc-form-field-type-mat-date-range-input 
+    mat-mdc-form-field-has-icon-suffix mat-form-field-appearance-fill
+     mat-form-field-hide-placeholder mat-primary " style="width: 100%;">
+     <div class="mat-mdc-text-field-wrapper mdc-text-field ng-tns-c1132357239-1
+      mdc-text-field--filled CustomDateTimePicker
+      
+      "
+      dir="ltr"
+     style="width: 100%;"
+     >
+     <label   [style]="ourCustomDate?.invalid && (form.submitted|| ourCustomDate?.dirty ||ourCustomDate?.touched)?'color:#b92727':'color:#36ca05'">
+     {{checkLang?" Please Select Date  From - To ":'اختار مدة الحجز من تاريخ -الى تاريخ'}}
+      <input [lang]="checkLang?'en':'ar'" [owlDateTimeTrigger]="dt10"
+      required
+  [(ngModel)]="TimeDateFromToPicker"
+   name="ourCustomDate"
+   readonly
+   #ourCustomDate="ngModel"
+   required=""
+      [min]="minDate"
+       [owlDateTime]="dt10"
+       required
+             [selectMode]="'range'">
+      <span [lang]="checkLang?'en':'ar'"><i class="fa-regular fa-calendar-days"></i></span>
+  
+  </label>
+  
+  </div>
+  
+   </div>
+   <div class="alert alert-danger my-1" *ngIf="ourCustomDate?.invalid && (form.submitted|| ourCustomDate?.dirty ||ourCustomDate?.touched)">
+    <p *ngIf="ourCustomDate?.invalid||ourCustomDate.errors?.required">{{"DefaultRequired"|translate}}</p>
+  </div>  
+   <owl-date-time #dt10 dir="ltr"  (afterPickerClosed)="onDateSelected($event)"></owl-date-time>
+   
+  <!-- old -->
+  
+  <mat-form-field hidden style="display: none;">
+    <mat-label>Enter a date range</mat-label>
+    <mat-date-range-input [rangePicker]="picker">
+      <input matStartDate placeholder="Start date">
+      <input matEndDate placeholder="End date">
+    </mat-date-range-input>
+    <mat-hint>MM/DD/YYYY – MM/DD/YYYY</mat-hint>
+    <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+    <mat-date-range-picker #picker></mat-date-range-picker>
+  </mat-form-field>
+  <!-- endold -->
+  </div>
+  
+    <!-- <div class="col-md-12">
+      <label for="fromReservationDate" class="required">{{'AUTH2.GENERAL2.fromdate' | translate}}</label>
+      <input type="datetime-local" name="fromReservationDate" id="fromReservationDate"
+  
+       [(ngModel)]="this.carReservationService.iCarReservation.fromReservationDate" #fromReservationDate="ngModel"
+       (ngModelChange)="OnDateChange()"
+        class="form-control mt-3" required>
+      <div class="alert alert-danger my-1" *ngIf="fromReservationDate?.invalid && (form.submitted|| fromReservationDate?.dirty ||fromReservationDate?.touched)">
+        <p *ngIf="fromReservationDate?.invalid||fromReservationDate.errors?.required">{{"DefaultRequired"|translate}}</p>
+      </div>
+    </div> -->
+    <!-- <div class="col-md-12 mt-3">
+      <label for="toReservationDate" class="required">{{'AUTH2.GENERAL2.todate' | translate}}</label>
+      <input type="datetime-local" name="toReservationDate" id="toReservationDate"
+  
+       [(ngModel)]="this.carReservationService.iCarReservation.toReservationDate" #toReservationDate="ngModel"
+       (ngModelChange)="OnDateChange()"
+        class="form-control mt-3" required>
+      <div class="alert alert-danger my-1" *ngIf="toReservationDate?.invalid && (form.submitted|| toReservationDate?.dirty ||toReservationDate?.touched)">
+        <p *ngIf="toReservationDate?.invalid||toReservationDate.errors?.required">{{"DefaultRequired"|translate}}</p>
+      </div>
+    </div> -->
+  <div class="row mt-2">
+    <div class="col-6">
+    <div class="InputWithIcon">
+      <label for="Days" class="required">  {{"Days"|translate}}</label>
+    <input type="text" name="Days" id="Days"
+  
+      class="form-control mt-1"  [value]="durationDate.days"  disabled  [placeholder]="checkLang?'Number Of Days ':'عدد الايام'">
+      <i class="fa-solid fa-calendar-days iconInIput" [lang]="checkLang?'en':'ar'" ></i>
+  
+    </div>
+        
+    </div>
+    <div class="col-6">
+      <div class="InputWithIcon">
+        <label for="Hours" class="required">  {{"Hours"|translate}}</label>
+      <input type="text" name="Hours" id="Hours"
+    
+        class="form-control mt-1"  [value]="durationDate.hours"  disabled  [placeholder]="checkLang?'Number Of Days ':'عدد الايام'">
+        <!-- <i class="fa-solid fa-hourglas iconInIput" [lang]="checkLang?'en':'ar'" ></i> -->
+        <i class="fa-solid fa-hourglass-half iconInIput"  [lang]="checkLang?'en':'ar'"></i>
+      </div>
+          
+      </div>
+  </div>
+  <div style="display: none;" hidden class="row mt-2">
+    <div class="col-12">
+      <div class="container">
+        <ul class="count-time">
+          <li>
+            <div id="Month" class="Month"><i class="fa fa-circle-o-notch fa-spin"></i>{{durationDate.months}}</div>
+            {{"Month"|translate}}
+          </li>
+        <li>
+          <div id="c_days" class="days"><i class="fa fa-circle-o-notch fa-spin"></i>{{durationDate.days}}</div>
+          {{"Days"|translate}}
+        </li>
+        <li>
+          <div id="c_hours" class="hours"><i class="fa fa-circle-o-notch fa-spin"></i>{{durationDate.hours}}</div>
+          {{"Hours"|translate}}
+        </li>
+        <!-- <li>
+          <div id="c_mins" class="mins"><i class="fa fa-circle-o-notch fa-spin">{{durationDate.minutes}}</i></div>
+          MINS
+        </li> -->
+  
+      </ul>
+  
+      <!-- <div class="ends-date">
+        Ends on <span id="ends_date">31.12.2019</span>
+      </div> -->
+      </div>
+  
+    </div>
+  </div>
+  <div  class="col-md-12 mt-3">
+    <label for="toReservationDate" class="required">{{'Car.Deposit' | translate}}</label>
+    <input type="number" name="securityDeposit" id="securityDeposit"
+  
+     [(ngModel)]="currentCar.securityDeposit" #securityDeposit="ngModel"
+     disabled 
+      class="form-control" min="0" (ngModelChange)="TotalPrice()" required>
+   
+  </div>
+  
+  <div  class="col-md-12 mt-3">
+    <label for="toReservationDate" class="required">{{'Car.AdvancedPayment' | translate}}</label>
+    <input type="number" name="depositeAmount" id="depositeAmount"
+  
+     [(ngModel)]="this.carReservationService.iCarReservation.depositeAmount" #depositeAmount="ngModel"
+      class="form-control" min="0" (ngModelChange)="TotalPrice()" required>
+    <div class="alert alert-danger my-1" *ngIf="depositeAmount?.invalid && (form.submitted|| depositeAmount?.dirty ||depositeAmount?.touched)">
+      <p *ngIf="depositeAmount?.invalid||depositeAmount.errors?.required">{{"DefaultRequired"|translate}}</p>
+    </div>
+  </div>
+  
+  <br>
+  <div class="col-md-12">
+    <label for="selectedFeature" class="col-sm-4 form-label labelStyle">
+      {{"Car.AddService"|translate}} </label>
+        <div class="form-group has-search" style="position: relative;">
+      <ng-multiselect-dropdown  name="selectedFeature" placeholder="{{'Car.AddService'|translate}} "
+      [settings]="dropdownSettingsFeature"  [data]="this.featureArray" (onSelect)="onFeatureSelect($event)"
+  (onSelectAll)="onSelectAllFeature($event)" (onDeSelectAll)="onDeSelectAllFeature()"
+  
+    (onDeSelect)="onFeaturetDeselected($event)"  >
+    </ng-multiselect-dropdown>
+  </div>
+  </div>
+  <!-- *ngIf="showLocationBtn" -->
+  <ng-container>
+    <hr class="mx-n4 text-black-50">
+  <button class="btn" (click)="LocationPopOpen()">
+  {{checkLang ? "Pick Location":"اختر موقعك"}}
+    <i class="fa-solid fa-location-dot mx-1 iconChange" style="font-size: 1.3rem;"></i>
+  </button>
+  </ng-container>
+  
+  
+  <!-- <p class="fs-6 mb-4 like_h4">Rental rate</p> -->
+  <hr  class="mx-n4 text-black-50">
+                  <div class="mb-3 small font-second rent-item-price d-flex align-items-center justify-content-between" data-price="1490" data-max="365" data-min="29">
+  <div  class="text-black-80 fw-bold">
+    {{"Car.pricePerDay"|translate}} 				</div>
+  <div  class="price-col-rent text-black fw-medium text-end ">
+            {{currentCar.pricePerDay |number}}
+            
+            <!-- {{checkLang? " AED/day	":"درهم  / يوم"}}		 -->
+            {{''|currencyTranslate}} {{checkLang?'/Day':"/يوم"}}
+                    </div>
+  
+  
+  
+  </div>
+  
+   <!-- <div class="mb-3 small font-second rent-item-price d-flex align-items-center justify-content-between" data-price="1890" data-max="28" data-min="8">
+  <div class="text-black-50">
+  8—28 days								</div>
+  <div class="price-col-rent text-black fw-medium text-end ">
+    1890 AED/day								</div>
+  </div> -->
+  
+  <hr  class="mx-n4 text-black-50">
+  <p  class="fs-6 mb-4 like_h4">{{checkLang ?"Add-Ons Service":"الخدمات المطلوبة"}}</p>
+                  <div *ngFor="let feature of selectedFeature " class="mb-3 small font-second rent-item-price d-flex align-items-center justify-content-between" data-price="1490" data-max="365" data-min="29">
+  <div  class="text-black-50">
+  {{checkLang? feature.featureLatName:feature.featureName}}						</div>
+  <div
+   class="price-col-rent text-black fw-medium text-end ">
+    {{feature.featureCost |number}}		
+    
+    <!-- {{checkLang? " AED/day	":"درهم / يوم"}}	
+      -->
+      {{''|currencyTranslate}} {{checkLang?'/Day':"/يوم"}}
+  
+  </div>
+  
+  
+  
+  </div>
+  
+  <div  class="mb-3 small font-second d-flex align-items-center justify-content-between">
+    <div
+     class="text-black-100 fw-bold">
+  {{checkLang ?"  Total Add-On Service" :"اجمالى تكلفة الخدمات"}}						</div>
+    <div
+     class="text-black fw-medium text-end">
+      {{featurePrice}}
+    </div>
+    </div>
+  
+  </form>
+  <hr  class="mx-n4 text-black-50">
+  <div  class="mb-3 small font-second d-flex align-items-center justify-content-between">
+  <div  class="text-black-50">
+  {{"Car.Deposit"|translate}}						</div>
+  <div  class="text-black fw-medium text-end">
+            {{currentCar.securityDeposit |number}}
+            <!-- {{"AED"|translate}}		 -->
+            {{''|currencyTranslate}}
+  
+  </div>
+  </div>
+  <hr  class="mx-n4 text-black-50">
+  
+  <div  class="mb-3 small font-second d-flex align-items-center justify-content-between">
+    <div  class="text-black-50">
+    {{"Car.AdvancedPayment"|translate}}						</div>
+    <div  class="text-black fw-medium text-end">
+              {{this.carReservationService.iCarReservation.depositeAmount}}
+              <!-- {{"AED"|translate}}		 -->
+            {{''|currencyTranslate}}
+  
+    </div>
+    </div>
+  
+  <hr   class="mx-n4 text-black-50">
+  <div  class="mb-3 small font-second d-flex align-items-center justify-content-between">
+  <div   class="text-black-50 pe-3">
+        {{checkLang?"Total cost":"اجمالى السعر"}} " {{checkLang ? currentCar.carLatName!:currentCar.carName!}}"
+  </div>
+  <div   class="text-black fw-medium text-nowrap fs-5 rent-price-total text-end">
+    {{this.totalPrice |number}}
+     <!-- {{"AED"|translate}}			 -->
+     {{''|currencyTranslate}}
+    
+    </div>
+  </div>
+  
+  
+  <!--
+  <hr class="mx-n4 text-black-50">
+  <div class="mb-4 small font-second d-flex align-items-center justify-content-between">
+  <div class="text-black-50 d-flex position-repative">
+  Club price<a class="ms-2 tooltip_span rounded-circle border border-secondary-subtle position-relative" data-bs-html="true" data-bs-toggle="tooltip" data-bs-title="Special price for DEIZ regular customers. For details, please contact a manager." data-bs-custom-class="custom-tooltip">
+  <svg class="d-flex" width="21" height="21">
+  <use xlink:href="#icon-note-circle"></use>
+  </svg>
+  <svg class="position-absolute top-50 start-50 translate-middle" width="5" height="11">
+  <use xlink:href="#icon-note-letter"></use>
+  </svg>
+  </a>
+  </div>
+  <div class="text-black fw-medium text-nowrap fs-5 rent-price-club text-end">
+  6453 AED								</div>
+  </div> -->
+  
+  <div class="row">
+    <div class="form-check form-check-custom form-check-solid">
+    <div>
+      <label
+     
+      for="kt_login_toc_agree2"
+      class="form-check-label fw-bold text-gray-700 fs-6 terms mt-1"
+    >
+  
+   <p  ><span style="display: inline;"> {{checkLang? terms.termLatConditions:terms.termConditions}}</span>
+    @if (termsLongText > 200) {
+      <a style="display:  inline-block;color :#ed1c26" (click)="ShowTerms()" style="cursor: pointer;"><span>...  </span>{{checkLang?" Read More":'قراءة المزيد'}}</a>
+    
+    }
+  </p>  
+  
+   
+  
+    <!-- I Agree <a target="_blank" href="/TermsAndConditions" class="agreeTerms">Terms</a>  & <a target="_blank"href="/TermsAndConditions" class="agreeTerms" >Conditions</a> -->
+    </label>
+  
+  </div>
+    <div class="fv-row mb-10 mt-3">
+      <div class="checkbox-wrapper-31">
+        <input  name="userAgreement"
+        [(ngModel)]="userAgreement"
+        id="kt_login_toc_agree"
+         type="checkbox">
+        <svg viewBox="0 0 35.6 35.6">
+          <circle class="background" cx="17.8" cy="17.8" r="17.8"></circle>
+          <circle class="stroke" cx="17.8" cy="17.8" r="14.37"></circle>
+          <polyline class="check" points="11.78 18.12 15.55 22.23 25.17 12.87"></polyline>
+        </svg>
+      </div>
+  
+  
+  </div>
+      <!-- <div class="form-check form-check-custom form-check-solid">
+        <input
+          id="kt_login_toc_agree"
+          type="checkbox"
+          name="userAgreement"
+          [(ngModel)]="userAgreement"
+          class="form-check-input mt-2"
+        />
+  
+  
+      </div> -->
+    </div>
+  </div>
+  <!-- style="background-color: #21422F" -->
+  <button (click)="onBooking(form)" [disabled]="!userAgreement" type="button"  class="btn btn-dark py-3 px-4 text-uppercase little fw-medium w-100 mb-3 mt-5">
+    {{checkLang?"Book":"احجز"}}							</button>
+    <div class="text-center">
+  
+      <a class="float-button mt-2 pointer" (click)="onSendWhatsApp()" >
+        <i class="fa-brands fa-whatsapp"></i>
+        <span>{{"Car.BookWhats"|translate}}</span>
+      </a>
+    </div>
+  
+  
+  <!-- <button type="button" data-bs-toggle="modal" data-bs-target="#requestModal" class="btn btn-dark py-3 px-4 text-uppercase little fw-medium w-100 mb-5">Request a callback							</button> -->
+  <p class="fw-medium mt-5">{{checkLang?"Terms":'الشروط'}} </p>
+  <hr class="mx-n4 text-black-50">
+  <!-- <div class="mb-2 small font-second d-flex align-items-center justify-content-between">
+  <div class="text-black-50">
+  Your age								</div>
+  <div class="text-black fw-medium text-end">
+  25+ y.o.								</div>
+  </div>
+  <div class="mb-3 small font-second d-flex align-items-center justify-content-between">
+  <div class="text-black-50">
+  Your driving experience								</div>
+  <div class="text-black fw-medium text-end">
+  3+ years of driving experience								</div>
+  </div>
+  <hr class="mx-n4 text-black-50"> -->
+  <div class="row mx-n2 font-second">
+  <div class="col px-2">
+  <a [routerLink]="'/TermsAndConditions'" class="btn btn-dark text-nowrap w-100 small">{{"termsMore"|translate}}</a>
+  </div>
+  <div hidden class="col-auto px-2">
+  <a href="#" class="btn btn-dark px-3 small">FAQ</a>
+  </div>
+  
+  </div>
+  </div>
+  </div>
+  </div>
+   

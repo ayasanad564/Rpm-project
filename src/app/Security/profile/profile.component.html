@@ -1,0 +1,202 @@
+
+<app-navbar></app-navbar>
+<section role="main" class="content-wrapper">
+  <section id="profile-wrapper">
+  <aside class="profile-sidebar">
+  <div class="profile-menu-level-box">
+  <div class="profileImageMobile hoverChangeImage">
+  <div>
+  <form id="desktopUpdatePic" >
+  <input  #img_btn (change)="onFileChanged($event)" type="file" id="profile-pic" name="profilePic">
+  <label class="form-control-label" for="profile-pic">
+  <img class="profile-changer"
+  [src]="this.customerService.vCustomer.imageUrl?
+  (globals.URLAPI 
+ +'../'+this.customerService.vCustomer.imageUrl) :
+ this.formFile?
+ ('data:image/png;base64,'+this.formFile):
+ 'assets/profile/profile-default.webp'"
+
+alt="Profile Picture"
+
+alt="">
+<!-- src="assets/profile/profile-default.webp"  -->
+  <span  (click)="fileClickButton(img_btn)"  class="change">Change</span>
+  </label>
+  </form>
+  </div>
+  </div>
+  <h4>{{this.customerService.vCustomer.customerName}}</h4>
+  <h6>{{this.customerService.vCustomer.email}}</h6>
+  </div>
+  <ul class="profile-menu-links">
+  <li><a [routerLink]="['/security/profile']">
+  <span><img src="/assets/profile/personal.png" alt="" width="17"></span>
+  {{checkLang?"Personal Details":"البيانات الشخصية"}}
+  <img class="menu-arrow" src="/assets/profile/newarrow.png" alt="" width="6">
+  </a></li>
+  <li><a [routerLink]="['/security/profile/location']">
+    <span><img src="/assets/profile/location.png" alt="" width="20"></span>
+  {{checkLang? 'My Locations':'المواقع الخاص بى'}}
+    <img class="menu-arrow" src="/assets/profile/newarrow.png" alt="" width="6">
+    </a></li>
+  <!-- <li><a (click)="DevolpmentMessage()" class="pointer">
+  <span><img src="/assets/profile/favourites.png" alt="" width="18"></span>
+  Wishlist
+  <img class="menu-arrow" src="/assets/profile/newarrow.png" alt="" width="6">
+  </a></li> -->
+  <!-- <li><a (click)="DevolpmentMessage()" class="pointer">
+  <span><img src="/assets/profile/ipoints.png" alt="" width="20"></span>
+  Wallet
+  <div class="new-label">New</div>
+  <img class="menu-arrow" src="/assets/profile/newarrow.png" alt="" width="6">
+  </a></li> -->
+  <li>
+  <a [routerLink]="['/offers']"  class="pointer">
+  <span>
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <path d="M20.8063 24C14.933 24 9.05961 24 3.18624 24C3.1745 23.9902 3.16417 23.9742 3.15103 23.9714C2.08002 23.7755 1.38559 22.8253 1.39545 21.6839C1.42456 18.2423 1.40484 14.8008 1.40859 11.3592C1.40859 11.2022 1.37338 11.1169 1.21562 11.0461C0.678473 10.8042 0.318812 10.3861 0.113157 9.83531C0.074186 9.72937 0.038032 9.6225 0 9.51562C0 8.8125 0 8.10938 0 7.40625C0.0136164 7.37953 0.0328672 7.35422 0.0399102 7.32562C0.306134 6.25078 1.09589 5.62734 2.19788 5.62547C3.04022 5.62406 3.88302 5.62547 4.72536 5.62453C4.79063 5.62453 4.85636 5.61703 4.94557 5.61141C4.8958 5.5275 4.86247 5.4675 4.82584 5.40984C3.65671 3.55969 4.38261 1.16156 6.3861 0.289687C6.68049 0.161719 7.00165 0.0951563 7.31013 0C7.63834 0 7.96607 0 8.29427 0C8.32057 0.0145313 8.34545 0.0379688 8.37268 0.0417188C9.17652 0.142969 9.82307 0.525469 10.3442 1.13672C10.826 1.70156 11.1316 2.36625 11.4256 3.03656C11.6171 3.47438 11.7932 3.91875 11.9937 4.40297C12.0425 4.29187 12.0717 4.22438 12.1017 4.15688C12.4135 3.45328 12.6994 2.7375 13.0436 2.05031C13.4577 1.22297 14.0399 0.540469 14.9424 0.209063C15.187 0.119063 15.4457 0.0689063 15.6983 0C16.0265 0 16.3542 0 16.6824 0C16.8895 0.0567188 17.0999 0.103125 17.3032 0.171563C19.5109 0.915469 20.4068 3.44297 19.1639 5.415C19.1264 5.475 19.0916 5.53687 19.0517 5.60437C19.0944 5.6175 19.1019 5.62219 19.1095 5.62219C20.0382 5.62359 20.9674 5.61797 21.8961 5.62734C23.0549 5.63906 23.9724 6.55313 23.9907 7.70813C23.9987 8.20781 24.0081 8.70844 23.9879 9.20719C23.9536 10.0528 23.5367 10.6659 22.7845 11.0428C22.6408 11.115 22.5812 11.1834 22.5821 11.3503C22.5896 12.7092 22.5863 14.0677 22.5863 15.4266C22.5863 17.5664 22.5868 19.7058 22.5863 21.8456C22.5863 22.5736 22.306 23.1759 21.7083 23.5889C21.4412 23.7745 21.1092 23.8659 20.8063 24ZM2.81155 11.2542C2.81155 11.3353 2.81155 11.3958 2.81155 11.4567C2.81155 14.8936 2.81108 18.33 2.81202 21.7669C2.81202 22.3195 3.0928 22.5938 3.6553 22.5942C5.4198 22.5952 7.18477 22.5947 8.94927 22.5942C9.02392 22.5942 9.09905 22.5877 9.16619 22.5844C9.16619 18.7941 9.16619 15.0267 9.16619 11.2547C7.04814 11.2542 4.94839 11.2542 2.81155 11.2542ZM14.824 11.2608C14.824 15.0459 14.824 18.8138 14.824 22.5942C14.925 22.5942 15.01 22.5942 15.095 22.5942C16.8205 22.5942 18.5465 22.5942 20.272 22.5942C20.9275 22.5942 21.1815 22.342 21.1815 21.6914C21.1815 18.3014 21.1815 14.9119 21.1815 11.5219C21.1815 11.4384 21.1815 11.3545 21.1815 11.2608C19.0522 11.2608 16.9468 11.2608 14.824 11.2608ZM13.3859 22.5839C13.3859 17.3902 13.3859 12.2166 13.3859 7.04203C12.4506 7.04203 11.5322 7.04203 10.603 7.04203C10.603 12.2264 10.603 17.4 10.603 22.5839C11.534 22.5839 12.4524 22.5839 13.3859 22.5839ZM9.17464 7.04719C9.13426 7.03969 9.1122 7.03219 9.08966 7.03219C6.77862 7.03125 4.46759 7.02844 2.15703 7.03312C1.70487 7.03406 1.41611 7.33266 1.40766 7.78687C1.40014 8.17734 1.40578 8.56781 1.40578 8.95828C1.40625 9.58125 1.66637 9.84375 2.28521 9.84375C4.50234 9.84422 6.71993 9.84375 8.93706 9.84375C9.01265 9.84375 9.08825 9.84375 9.17417 9.84375C9.17464 8.90109 9.17464 7.98234 9.17464 7.04719ZM14.8189 9.84375C17.1806 9.84375 19.5147 9.84656 21.8487 9.84094C22.2887 9.84 22.5755 9.54094 22.5854 9.09891C22.5943 8.70094 22.5877 8.3025 22.5873 7.90406C22.5863 7.29797 22.322 7.03172 21.7186 7.03125C19.5015 7.03078 17.2839 7.03125 15.0668 7.03125C14.9846 7.03125 14.902 7.03125 14.8189 7.03125C14.8189 7.98281 14.8189 8.90156 14.8189 9.84375ZM10.9246 5.58C10.8762 5.45391 10.8297 5.32266 10.7767 5.19469C10.3696 4.21781 10.0301 3.21141 9.45824 2.30859C8.9333 1.48031 8.11303 1.28953 7.26083 1.48641C6.32647 1.70203 5.55409 2.67094 5.70434 3.80672C5.81562 4.64953 6.56499 5.52703 7.397 5.56594C8.56378 5.62078 9.73526 5.58 10.9246 5.58ZM13.0431 5.62078C14.1451 5.62078 15.1992 5.63531 16.2524 5.61141C16.5397 5.60484 16.8487 5.53125 17.1055 5.40422C18.5667 4.68188 18.7428 2.80922 17.4422 1.82063C16.6538 1.22156 15.2673 1.20234 14.5977 2.21484C13.908 3.25734 13.5436 4.44656 13.0431 5.62078Z" fill="black"></path>
+  </svg>
+  </span>
+  {{"Car.Offers"|translate}}
+  <img class="menu-arrow" src="/assets/profile/newarrow.png" alt="" width="6">
+  </a>
+  </li>
+
+  <li>
+    <a [routerLink]="['/ReservationView']"  class="pointer">
+    <span>
+<img src="../../../assets/images/booking_562674.png" width="22" alt="">
+      
+    <!-- <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M20.8063 24C14.933 24 9.05961 24 3.18624 24C3.1745 23.9902 3.16417 23.9742 3.15103 23.9714C2.08002 23.7755 1.38559 22.8253 1.39545 21.6839C1.42456 18.2423 1.40484 14.8008 1.40859 11.3592C1.40859 11.2022 1.37338 11.1169 1.21562 11.0461C0.678473 10.8042 0.318812 10.3861 0.113157 9.83531C0.074186 9.72937 0.038032 9.6225 0 9.51562C0 8.8125 0 8.10938 0 7.40625C0.0136164 7.37953 0.0328672 7.35422 0.0399102 7.32562C0.306134 6.25078 1.09589 5.62734 2.19788 5.62547C3.04022 5.62406 3.88302 5.62547 4.72536 5.62453C4.79063 5.62453 4.85636 5.61703 4.94557 5.61141C4.8958 5.5275 4.86247 5.4675 4.82584 5.40984C3.65671 3.55969 4.38261 1.16156 6.3861 0.289687C6.68049 0.161719 7.00165 0.0951563 7.31013 0C7.63834 0 7.96607 0 8.29427 0C8.32057 0.0145313 8.34545 0.0379688 8.37268 0.0417188C9.17652 0.142969 9.82307 0.525469 10.3442 1.13672C10.826 1.70156 11.1316 2.36625 11.4256 3.03656C11.6171 3.47438 11.7932 3.91875 11.9937 4.40297C12.0425 4.29187 12.0717 4.22438 12.1017 4.15688C12.4135 3.45328 12.6994 2.7375 13.0436 2.05031C13.4577 1.22297 14.0399 0.540469 14.9424 0.209063C15.187 0.119063 15.4457 0.0689063 15.6983 0C16.0265 0 16.3542 0 16.6824 0C16.8895 0.0567188 17.0999 0.103125 17.3032 0.171563C19.5109 0.915469 20.4068 3.44297 19.1639 5.415C19.1264 5.475 19.0916 5.53687 19.0517 5.60437C19.0944 5.6175 19.1019 5.62219 19.1095 5.62219C20.0382 5.62359 20.9674 5.61797 21.8961 5.62734C23.0549 5.63906 23.9724 6.55313 23.9907 7.70813C23.9987 8.20781 24.0081 8.70844 23.9879 9.20719C23.9536 10.0528 23.5367 10.6659 22.7845 11.0428C22.6408 11.115 22.5812 11.1834 22.5821 11.3503C22.5896 12.7092 22.5863 14.0677 22.5863 15.4266C22.5863 17.5664 22.5868 19.7058 22.5863 21.8456C22.5863 22.5736 22.306 23.1759 21.7083 23.5889C21.4412 23.7745 21.1092 23.8659 20.8063 24ZM2.81155 11.2542C2.81155 11.3353 2.81155 11.3958 2.81155 11.4567C2.81155 14.8936 2.81108 18.33 2.81202 21.7669C2.81202 22.3195 3.0928 22.5938 3.6553 22.5942C5.4198 22.5952 7.18477 22.5947 8.94927 22.5942C9.02392 22.5942 9.09905 22.5877 9.16619 22.5844C9.16619 18.7941 9.16619 15.0267 9.16619 11.2547C7.04814 11.2542 4.94839 11.2542 2.81155 11.2542ZM14.824 11.2608C14.824 15.0459 14.824 18.8138 14.824 22.5942C14.925 22.5942 15.01 22.5942 15.095 22.5942C16.8205 22.5942 18.5465 22.5942 20.272 22.5942C20.9275 22.5942 21.1815 22.342 21.1815 21.6914C21.1815 18.3014 21.1815 14.9119 21.1815 11.5219C21.1815 11.4384 21.1815 11.3545 21.1815 11.2608C19.0522 11.2608 16.9468 11.2608 14.824 11.2608ZM13.3859 22.5839C13.3859 17.3902 13.3859 12.2166 13.3859 7.04203C12.4506 7.04203 11.5322 7.04203 10.603 7.04203C10.603 12.2264 10.603 17.4 10.603 22.5839C11.534 22.5839 12.4524 22.5839 13.3859 22.5839ZM9.17464 7.04719C9.13426 7.03969 9.1122 7.03219 9.08966 7.03219C6.77862 7.03125 4.46759 7.02844 2.15703 7.03312C1.70487 7.03406 1.41611 7.33266 1.40766 7.78687C1.40014 8.17734 1.40578 8.56781 1.40578 8.95828C1.40625 9.58125 1.66637 9.84375 2.28521 9.84375C4.50234 9.84422 6.71993 9.84375 8.93706 9.84375C9.01265 9.84375 9.08825 9.84375 9.17417 9.84375C9.17464 8.90109 9.17464 7.98234 9.17464 7.04719ZM14.8189 9.84375C17.1806 9.84375 19.5147 9.84656 21.8487 9.84094C22.2887 9.84 22.5755 9.54094 22.5854 9.09891C22.5943 8.70094 22.5877 8.3025 22.5873 7.90406C22.5863 7.29797 22.322 7.03172 21.7186 7.03125C19.5015 7.03078 17.2839 7.03125 15.0668 7.03125C14.9846 7.03125 14.902 7.03125 14.8189 7.03125C14.8189 7.98281 14.8189 8.90156 14.8189 9.84375ZM10.9246 5.58C10.8762 5.45391 10.8297 5.32266 10.7767 5.19469C10.3696 4.21781 10.0301 3.21141 9.45824 2.30859C8.9333 1.48031 8.11303 1.28953 7.26083 1.48641C6.32647 1.70203 5.55409 2.67094 5.70434 3.80672C5.81562 4.64953 6.56499 5.52703 7.397 5.56594C8.56378 5.62078 9.73526 5.58 10.9246 5.58ZM13.0431 5.62078C14.1451 5.62078 15.1992 5.63531 16.2524 5.61141C16.5397 5.60484 16.8487 5.53125 17.1055 5.40422C18.5667 4.68188 18.7428 2.80922 17.4422 1.82063C16.6538 1.22156 15.2673 1.20234 14.5977 2.21484C13.908 3.25734 13.5436 4.44656 13.0431 5.62078Z" fill="black"></path>
+    </svg> -->
+    </span>
+    {{checkLang?"My Booking":"حجوزاتى"}}
+    </a>
+    </li>
+  <!-- <li><a  (click)="DevolpmentMessage()" class="pointer">
+  <span><img src="/assets/profile/tickets.png" alt="" width="20"></span>
+  Active Tickets
+  <img class="menu-arrow" src="/assets/profile/newarrow.png" alt="" width="6">
+  </a></li> -->
+  <!-- <li><a (click)="DevolpmentMessage()" class="pointer">
+  <span><img src="/assets/profile/savedcard.png" alt="" width="20"></span>
+  Payment Options
+  <img class="menu-arrow" src="/assets/profile/newarrow.png" alt="" width="6">
+  </a></li> -->
+  <!-- <li><a (click)="DevolpmentMessage()" class="pointer">
+  <span><img src="/assets/profile/settings.png" alt="" width="20"></span>
+  Settings
+  <img class="menu-arrow" src="/assets/profile/newarrow.png" alt="" width="6">
+  </a></li> -->
+  <!-- <li><a (click)="DevolpmentMessage()" class="pointer">
+  <span><img src="/assets/profile/notification.webp" alt="" width="20"></span>
+  Notifications Preference
+  <img class="menu-arrow" src="/assets/profile/newarrow.png" alt="" width="6">
+  </a></li> -->
+  <!-- <li><a (click)="ResetPassword()" class="pointer">
+    <span><img src="/assets/profile/forgot.png" alt="" width="20">
+    </span>
+    Reset Password
+    <i class="fa-brands fa-square-whatsapp mx-1" style="color: green; font-size: 1.3rem;"></i>
+
+    <img class="menu-arrow" src="/assets/profile/newarrow.png" alt="" width="6">
+    </a></li> -->
+  <li>
+  <a (click)="logout()" class="logout-btn">
+  <span><img src="/assets/profile/logout.png" alt="" width="20"></span>
+  {{"AUTH2.GENERAL2.logout" |translate}}
+  <img class="menu-arrow" src="/assets/profile/newarrow.png" alt="" width="6">
+  </a>
+  </li>
+  </ul>
+  </aside>
+  <section class="profile-container mx-3">
+    <router-outlet></router-outlet>
+  </section>
+  </section>
+  </section>
+
+
+
+
+<!--
+
+  <section class="profile-container">
+    <header class="mainTitle">
+    <h1>Personal Details</h1>
+    </header>
+    <div class="profile-wrapper profile-update-section">
+    <form id="update-profile-form"(ngSubmit)="onEditInfo()" [formGroup]="EditInformationForm" name="dwfrm_profile" novalidate="novalidate">
+    <div id="registeration-step-1">
+    <div class="doubleColumn">
+    <div class="input-field">
+    <input type="text" id="name"
+    name="dwfrm_profile_customer_firstname"
+     [(ngModel)]="  this.customerService.vCustomer.customerName"
+      formControlName="name" aria-required="true"
+      [value]=" this.customerService.vCustomer.customerName">
+    <label class="form-control-label active" for="firstName" data-label="First Name">
+  Name
+    </label>
+    </div>
+    <div class="input-field">
+    <input type="text" id="userName" maxlength="50"
+    formControlName="userName"
+     name="dwfrm_profile_customer_lastname"
+    required>
+    <label class="form-control-label active" for="userName" data-label="Last Name">
+    Login Name
+    </label>
+    </div>
+    </div>
+    <div class="doubleColumn">
+    <div class="input-field" >
+    <input disabled id="email"
+    type="email"
+
+    [(ngModel)]=" this.customerService.vCustomer.email"
+    formControlName="email"
+     >
+    <label for="email" data-label="Email" class="active">
+    Email
+    </label>
+    </div>
+    <div class="input-field">
+      <input type="hidden" id="birthdayPrev" value="2000-01-01">
+      <span class="jq-dte">
+        <input type="text"   name="dwfrm_profile_personalInfo_birthday" required="" aria-required="true" class="datepicker" value="2000-01-01" maxlength="10" style="display: none;">
+        <span class="jq-dte-inner"><input type="text" class="jq-dte-day"  [(ngModel)]="this.customDate.Day" aria-label="Day (DD)" formControlName="Day"  inputmode="numeric" style="width: 27px;"><span class="separator">/</span>
+        <input type="text"[(ngModel)]="this.customDate.Month"  class="jq-dte-month" aria-label="Month (MM)" inputmode="numeric" formControlName="Month"  style="width: 27px;"><span class="separator">/</span>
+        <input type="text" value="" class="jq-dte-year" [(ngModel)]="this.customDate.Year"aria-label="Year (YYYY)"   formControlName="Year"  inputmode="numeric" style="width: 225px;"></span><span class="jq-dte-tooltip" style="display: none;">
+        </span><span class="jq-dte-errorbox" style="display: none;"></span></span>
+      <label class="form-control-label date-label" for="lastName" data-label="Date of Birth">Date of Birth</label>
+      </div>
+
+  </div>
+  <div class="form-group row mt-3">
+    <label for="mobile" class="col-sm-3 col-form-label">{{"MobileNumber"}}</label>
+    <div class="col-sm-12">
+
+        <ngx-intl-tel-input  [cssClass]="{'form-control form-control-solid defualtInput': 1,
+            'is-invalid': EditInformationForm.controls['mobile'].invalid && EditInformationForm.controls['mobile'].touched
+            ,
+            'is-valid': EditInformationForm.controls['mobile'].valid && EditInformationForm.controls['mobile'].touched
+           }" [enableAutoCountrySelect]="true" [enablePlaceholder]="false"
+            [searchCountryFlag]="true"
+            [searchCountryField]="[SearchCountryField.Iso2, SearchCountryField.Name]"
+            [maxLength]="15" [selectedCountryISO]="CountryISO.Egypt" [phoneValidation]="true"
+            [separateDialCode]="true" (ngModelChange)="onMobileChange($event)"
+            [selectFirstCountry]="false" formControlName="mobile" name="mobile">
+        </ngx-intl-tel-input>
+    </div>
+  </div>
+
+    </div>
+    <div class="form-action-box action-box mt-4">
+      <a id="mobile-update-button " (click)="onEditInfo()" style="cursor: pointer;" class="global-btn mobile-button js-profile-update" href="javascript:;" data-verification-url="/on/demandware.store/Sites-Idealz-ae-Site/en/SmsVerification-Start">Update</a>
+      </div>
+    </form>
+    </div>
+    </section> -->

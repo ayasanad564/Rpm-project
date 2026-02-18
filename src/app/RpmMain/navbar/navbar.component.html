@@ -1,0 +1,438 @@
+<div class="mbViewSideMenu  mobile-only">
+
+  <div class="sidebar noo" [ngClass]="!collapsed?'closeWithAnmation':'' ">
+    <div class="in-sidebar">
+
+      <div class="menu-icons close-me mobile-only" [style]="checkLang?'':'right:1rem'" (click)="collapsed=false">
+        <label for="check-close">
+          <i class="fa fa-times iconClose" aria-hidden="true"></i>
+
+
+        </label>
+      </div>
+
+      <ul class="nav-list list-unstyled">
+
+        <li *ngIf="isAuthenticated" class="link--kukuri login-header-status  activeLinkM">
+          <a (click)="collapsed=false" style="cursor: pointer;" class="d-flex flex-column align-items-center"
+            [routerLink]="['/security/profile']">
+            <div class="imgNEw m-3">
+              <img width="100" height="100" style="border-radius: 50%;background-color: white;" [src]="this.currentUser.imageUrl?
+      (globals.URLAPI+'../'+this.currentUser.imageUrl) :'/assets/profile/user.webp'">
+            </div>
+
+            <div class=" ProfileName text-center col-12 mt-2 ">
+              <h4 class="ProfileName">{{currentUser.customerName}}</h4>
+            </div>
+
+          </a>
+        </li>
+        <li
+          class="linkMenu menu-item menu-item menu-item-type-custom menu-item-object-custom menu-item-home menu-item-152 special  ">
+          <a (click)="collapsed=false" *ngIf="isAuthenticated" routerLinkActive="activeLinkM"
+            [routerLink]="['/security/profile']"
+            class="link--kukuri gtm-login-register js-open-popup-register fontMoblie setting_text"
+            data-letters="Setting">
+            <i class="fa-solid fa-gear mobileIcon mx-2"></i>
+            {{("AUTH2.GENERAL2.setting"|translate)}}
+          </a>
+        </li>
+        <li *ngIf="checkLang"
+          class="linkMenu menu-item menu-item menu-item-type-custom menu-item-object-custom menu-item-home menu-item-152 special">
+          <a (click)="changeLang('ar')" class="link--kukuri dropdown-item lang-link" style="cursor: pointer;"
+            data-locale="ar" data-letters="العربية">
+            <i class="fa-solid fa-language  mobileIcon mx-2"></i>
+
+            <span class="mx-2 lang_text">
+              العربية</span> </a>
+        </li>
+        <li *ngIf="!checkLang"
+          class="linkMenu menu-item menu-item menu-item-type-custom menu-item-object-custom menu-item-home menu-item-152 special  ">
+
+          <a (click)="changeLang('en')" class="link--kukuri dropdown-item lang-link " style="cursor: pointer;"
+            data-locale="En" data-letters="English">
+
+            <i class="fa-solid fa-language  mobileIcon mx-2"></i>
+
+            <span class="lang_text">
+              English </span>
+
+          </a>
+        </li>
+
+        <li
+          class="linkMenu menu-item menu-item menu-item-type-custom menu-item-object-custom menu-item-home menu-item-152 special  ">
+          <a (click)="collapsed=false" *ngIf="!isAuthenticated" routerLinkActive="activeLinkM" style="color: white;"
+            routerLink="/security/login-register"
+            class="link--kukuri gtm-login-register js-open-popup-register fontMoblie auth-link "
+            data-letters="Register/Login">
+            <i class="fa-solid fa-lock mobileIcon mx-2 auth-icon"></i> {{("Register"|translate )+ "/" +
+            ("SignIn"|translate)}}
+          </a>
+        </li>
+      </ul>
+
+      <ul class="mobile-menu-custom">
+        <li
+          class="linkMenu menu-item menu-item menu-item-type-custom menu-item-object-custom menu-item-home menu-item-152 special ">
+          <a (click)="collapsed=false" class="link--kukuri NavA fontMoblie" [routerLink]="['/home']"
+            [routerLinkActiveOptions]="{exact: true}" routerLinkActive="activeLinkM">
+            <span class="mx-2"></span>
+            <i class="fa-solid fa-house mobileIcon mx-2"></i> {{"AUTH2.GENERAL2.home"|translate}}</a>
+        </li>
+        <li
+          class="linkMenu menu-item menu-item menu-item-type-post_type_archive menu-item-object-services menu-item-2619 special">
+          <a (click)="collapsed=false" class="link--kukuri fontMoblie" [routerLink]="['/Competition']"
+            routerLinkActive="activeLinkM">
+            <span class="mx-2"></span>
+            <i class="fa-solid fa-trophy mobileIcon mx-2"></i>
+            {{"Car.Competitions"|translate}}
+          </a>
+
+        </li>
+
+        <li
+          class="linkMenu menu-item menu-item menu-item-type-custom menu-item-object-custom menu-item-home menu-item-152 special mt-4 k">
+          <a (click)="collapsed=false" class="link--kukuri NavA fontMoblie" [routerLink]="['/cars']"
+            routerLinkActive="activeLinkM">
+            <span class="mx-2"></span>
+            <i class="fa-solid fa-car mobileIcon mx-2"></i> {{"Car.Cars"|translate}}</a>
+        </li>
+
+        <li class="linkMenu menu-item menu-item menu-item-type-post_type menu-item-object-page menu-item-2605 special">
+          <a (click)="collapsed=false" class="link--kukuri fontMoblie" [routerLink]="['/offers']"
+            routerLinkActive="activeLinkM"> <span class="mx-2"></span>
+            <i class="fa-solid fa-gift mobileIcon mx-2"></i> {{"Car.Offers"|translate}} </a>
+        </li>
+        <li class="linkMenu menu-item menu-item menu-item-type-post_type menu-item-object-page menu-item-2612 special">
+          <a (click)="collapsed=false" class="link--kukuri fontMoblie" [routerLink]="['/article']"
+            routerLinkActive="activeLinkM"> <span class="mx-2"></span>
+            <i class="fa-solid fa-newspaper mobileIcon mx-2"></i> {{"Car.Articles"|translate}} </a>
+        </li>
+        <li class="linkMenu menu-item menu-item menu-item-type-post_type menu-item-object-page menu-item-1334 special">
+          <a class="link--kukuri fontMoblie" (click)="collapsed=false" [routerLink]="['/ContactUs']"
+            routerLinkActive="activeLinkM"> <span class="mx-2"></span>
+            <i class="fa-solid fa-phone mobileIcon mx-2"></i> {{"Car.ContactUs"|translate}} </a>
+        </li>
+        <li
+          class="linkMenu menu-item menu-item menu-item-type-post_type_archive menu-item-object-services menu-item-2619 special">
+          <a (click)="collapsed=false" class="link--kukuri fontMoblie" [routerLink]="['/AboutUs']"
+            routerLinkActive="activeLinkM"> <span class="mx-2"></span>
+            <i class="fa-solid fa-info mobileIcon mx-2"></i> {{"Car.AboutUs"|translate}}</a>
+
+        </li>
+        <li
+          class="linkMenu menu-item menu-item menu-item-type-post_type_archive menu-item-object-services menu-item-2619 special">
+          <a (click)="collapsed=false" class="link--kukuri fontMoblie" [routerLink]="['/TermsAndConditions']"
+            routerLinkActive="activeLinkM"> <span class="mx-2"></span>
+            <i class="fa-solid fa-file-contract mobileIcon mx-2"></i> {{"Car.TermsAndCondtition"|translate}}</a>
+
+        </li>
+
+      </ul>
+    </div>
+  </div>
+</div>
+
+
+<header class="main-header ">
+  <div class="mobile-top-bar mobile-only">
+
+    <!-- LOGO -->
+    <div class="logo">
+      <a [routerLink]="['/home']">
+        <img src="/assets/home/rpm_logo_web.webp" width="90" alt="RPM">
+      </a>
+    </div>
+
+    <!-- CURRENCY -->
+    <div class="currencyMobile fontHeader mobile-only">
+
+      <!-- BUTTON -->
+      <div class="currency-wrapper" (click)="currencyList = !currencyList">
+
+        <span class="currency-switch fontHeader Mcurrency">
+          <i [ngClass]="'flag-sm flag-sm-' + iconSelectedCurre"></i>
+          {{ '' | currencyTranslate }}
+        </span>
+        <i class="arrow-down" [class.open]="currencyList"></i>
+
+
+      </div>
+
+      <!-- DROPDOWN -->
+      <ul class="generated-list" *ngIf="currencyList">
+
+        <li (click)="setCurrency(Currency.AED)">
+          <i class="flag-sm flag-sm-AE mx-2"></i>
+          {{ "Currency.AED"|translate }}
+        </li>
+
+        <li (click)="setCurrency(Currency.KWD)">
+          <i class="flag-sm flag-sm-KW mx-2"></i>
+          {{ "Currency.KWD"|translate }}
+        </li>
+
+        <li (click)="setCurrency(Currency.OMR)">
+          <i class="flag-sm flag-sm-OM mx-2"></i>
+          {{ "Currency.OMR"|translate }}
+        </li>
+
+        <li (click)="setCurrency(Currency.QAR)">
+          <i class="flag-sm flag-sm-QA mx-2"></i>
+          {{ "Currency.QAR"|translate }}
+        </li>
+
+        <li (click)="setCurrency(Currency.SAR)">
+          <i class="flag-sm flag-sm-SA mx-2"></i>
+          {{ "Currency.SAR"|translate }}
+        </li>
+
+        <li (click)="setCurrency(Currency.USD)">
+          <i class="flag-sm flag-sm-US mx-2"></i>
+          {{ "Currency.USD"|translate }}
+        </li>
+
+        <li (click)="setCurrency(Currency.INR)">
+          <i class="flag-sm flag-sm-IN mx-2"></i>
+          {{ "Currency.INR"|translate }}
+        </li>
+
+      </ul>
+
+    </div>
+
+    <!-- MENU ICON -->
+    <div class="menu-icons" (click)="collapsed = !collapsed">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+
+  </div>
+
+
+  <!-- ===== TOP BAR ===== -->
+  <div class="top-bar desktop-only">
+
+
+    <!-- Logo -->
+    <div class="logo">
+      <a [routerLink]="['/home']" title="Rpm" class="idealz-logo">
+        <img class="white-logo" src="/assets/home/rpm_logo_web.webp" alt="RPM" width="96">
+      </a>
+
+    </div>
+
+
+
+    <div class="top-actions desktop-only">
+
+      <div class="dropdown  flagSelect" (click)="currencyList = !currencyList">
+
+        <div class="custom-select-flag">
+
+          <span class="currency-switch fontHeader" id="dropdownCurrencySelector" style="background:transparent;">
+            <i [ngClass]="'flag-sm flag-sm-'+iconSelectedCurre"></i>
+            {{ '' | currencyTranslate }}
+            <span class="arrow" [class.open]="currencyList"></span>
+          </span>
+
+          <input id="current-currency" type="hidden" value="AED">
+
+          <!-- Dropdown list -->
+          <ul class="generated-list" [style.display]="currencyList ? 'block' : 'none'">
+            <li (click)="setCurrency(Currency.AED)">
+              <i class="flag-sm flag-sm-AE mx-2"></i>
+              {{ "Currency.AED" | translate }}
+            </li>
+            <li (click)="setCurrency(Currency.KWD)">
+              <i class="flag-sm flag-sm-KW mx-2"></i>
+              {{ "Currency.KWD" | translate }}
+            </li>
+            <li (click)="setCurrency(Currency.OMR)">
+              <i class="flag-sm flag-sm-OM mx-2"></i>
+              {{ "Currency.OMR" | translate }}
+            </li>
+            <li (click)="setCurrency(Currency.QAR)">
+              <i class="flag-sm flag-sm-QA mx-2"></i>
+              {{ "Currency.QAR" | translate }}
+            </li>
+            <li (click)="setCurrency(Currency.SAR)">
+              <i class="flag-sm flag-sm-SA mx-2"></i>
+              {{ "Currency.SAR" | translate }}
+            </li>
+            <li (click)="setCurrency(Currency.USD)">
+              <i class="flag-sm flag-sm-US mx-2"></i>
+              {{ "Currency.USD" | translate }}
+            </li>
+            <li (click)="setCurrency(Currency.INR)">
+              <i class="flag-sm flag-sm-IN mx-2"></i>
+              {{ "Currency.INR" | translate }}
+            </li>
+          </ul>
+
+        </div>
+      </div>
+
+
+
+
+
+      <div class="dropdown country-selector">
+
+        <a *ngIf="checkLang" (click)="changeLang('ar')" class="link--kukuri dropdown-item fontHeader"
+          style="cursor:pointer;" data-locale="ar" data-letters="العربية">
+
+          <span class="mx-2">العربية</span>
+          <i class="flag-sm flag-sm-AE"></i>
+
+        </a>
+
+        <a *ngIf="!checkLang" (click)="changeLang('en')" class="link--kukuri dropdown-item fontHeader"
+          style="cursor:pointer;" data-locale="En" data-letters="English">
+
+          <i class="flag-sm flag-sm-US mx-2"></i>
+          English
+
+        </a>
+
+      </div>
+
+
+      <a *ngIf="!isAuthenticated" routerLink="/security/login-register" class="auth-btn login-btn"
+        title="{{ 'SignIn' | translate }}">
+        <i class="fas fa-user"></i>{{ "SignIn" | translate }}
+      </a>
+
+      <!-- Register Button -->
+      <a *ngIf="!isAuthenticated" routerLink="/security/login-register" class="auth-btn register-btn"
+        title="{{ 'Register' | translate }}">
+        <i class="fas fa-user-plus"></i>{{ "Register" | translate }}
+      </a>
+
+
+
+      <div *ngIf="isAuthenticated" class="login-header-status">
+
+        <a style="cursor:pointer;" [routerLink]="['/security/profile']">
+
+          <div class="wallet-info text-center">
+            <h4>{{currentUser.customerName}}</h4>
+          </div>
+
+          <span class="profile-picture">
+            <img [src]="this.currentUser.imageUrl ?
+      (globals.URLAPI+'../'+this.currentUser.imageUrl)
+      : '/assets/profile/user.webp'">
+          </span>
+
+        </a>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- ===== BOTTOM NAV ===== -->
+  <nav class="nav-bar">
+
+    <ul class="nav-links">
+
+      <li class="NavLinks">
+        <a class="link--kukuri" [routerLink]="['/Competition']" routerLinkActive="activeLink">
+
+          <span class="mx-2">
+            <i class="fa-solid fa-trophy"></i>
+          </span>
+
+          {{"Car.Competition"|translate}}
+
+        </a>
+      </li>
+
+
+      <li class="NavLinks">
+        <a class="link--kukuri NavA" [routerLink]="['/cars']" routerLinkActive="activeLink">
+
+          <span class="mx-2">
+            <i class="fa-solid fa-car"></i>
+          </span>
+
+          {{"Car.Cars"|translate}}
+
+        </a>
+      </li>
+
+
+      <li class="NavLinks">
+        <a class="link--kukuri" [routerLink]="['/offers']" routerLinkActive="activeLink">
+
+          <span class="mx-2">
+            <i class="fa-solid fa-gift"></i>
+          </span>
+
+          {{"Car.Offers"|translate}}
+
+        </a>
+      </li>
+
+
+      <li class="NavLinks">
+        <a class="link--kukuri" [routerLink]="['/article']" routerLinkActive="activeLink">
+
+          <span class="mx-2">
+            <i class="fa-solid fa-newspaper"></i>
+          </span>
+
+          {{"Car.Articles"|translate}}
+
+        </a>
+      </li>
+
+
+      <li class="NavLinks">
+        <a class="link--kukuri" [routerLink]="['/ContactUs']" routerLinkActive="activeLink">
+
+          <span class="mx-2">
+            <i class="fa-solid fa-phone"></i>
+          </span>
+
+          {{"Car.ContactUs"|translate}}
+
+        </a>
+      </li>
+
+
+      <li class="NavLinks">
+        <a class="link--kukuri" [routerLink]="['/AboutUs']" routerLinkActive="activeLink">
+
+          <span class="mx-2">
+            <i class="fa-solid fa-user-group"></i>
+          </span>
+
+          {{"Car.AboutUs"|translate}}
+
+        </a>
+      </li>
+
+
+      <li class="NavLinks">
+        <a class="link--kukuri" [routerLink]="['/TermsAndConditions']" routerLinkActive="activeLink">
+
+          <span class="mx-2">
+            <i class="fa-solid fa-file-contract"></i>
+          </span>
+
+          {{"Car.TermsAndCondtition"|translate}}
+
+        </a>
+      </li>
+
+    </ul>
+
+  </nav>
+
+
+</header>

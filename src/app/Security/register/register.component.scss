@@ -1,0 +1,107 @@
+label{
+  color:black;
+  font-weight: 800;
+
+}
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.loginForm{
+ color:transparent
+}
+:host {
+  width: 100%;
+  @media (min-width: 992px) {
+    .login-form {
+      width: 100%;
+      max-width: 450px;
+
+      .mat-form-field {
+        width: 100%;
+      }
+    }
+  }
+}
+
+.input-field label {
+  font-size: 16px;
+  color: #000;
+  padding: 20px 16px 15px;
+  height: 61px;
+  position: absolute;
+  left: 0;
+  top: 0;
+  letter-spacing: -.6px;
+  width: 100%;
+  -webkit-transition: all .2s ease;
+  transition: all .2s ease;
+  z-index: 1;
+  white-space: nowrap
+}
+
+.input-field label.active,.input-field label.date-label,.input-field label.open-label {
+  padding: 14px 16px 15px;
+  font-size: 10px;
+  letter-spacing: -.19px
+}
+
+.input-field label.active:lang(ar),.input-field label.date-label:lang(ar),.input-field label.open-label:lang(ar) {
+  top: -3px
+}
+
+.input-field label.invalid {
+  color: #ff6262
+}
+
+.input-field label:lang(ar) {
+  line-height: 14px
+}
+
+@media(max-width: 1360px) {
+  .input-field label {
+      font-size:12px
+  }
+}
+
+.global-btn#mobile-register-button:not(.is-disabled),.registerBox .global-btn#mobile-register-button:not(.is-disabled) {
+  background: -webkit-gradient(linear,left top,left bottom,from(#3cc4ff),to(#1888eb));
+  background: linear-gradient(180deg,#3cc4ff,#1888eb)
+}
+.global-btn {
+  width: 171px;
+  float: right
+}
+.global-btn:disabled {
+  background: #e3e3e3;
+  pointer-events: none;
+  color: #fff
+}
+
+.global-btn.bordered {
+  border: 1px solid #ccc;
+  background: 0 0;
+  color: #000
+}
+
+.nextBtnSlide{
+  background-color: #d50d0d;
+  color: #ffffff;
+  border: none;
+  padding: 10px 20px;
+  font-size: 17px;
+  cursor: pointer;
+}
+.NotvalidBtn
+{
+  background-color:gray !important;
+
+}
+
+#register{
+  font-weight: bold;
+  font-size: 2rem;
+  text-align: center;
+}

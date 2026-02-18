@@ -1,0 +1,51 @@
+@if (!isSocial) {
+<app-navbar></app-navbar>
+
+}
+<section role="main" class="content-wrapper">
+
+  <section class="animatedReveal newBoxLoginRegiser" >
+    <ul class="new-login-tabs" style="cursor: pointer;">
+      <li (click)="loginBox()" [ngClass]="step==1 ? 'active':''">
+        <a data-open="login-box">{{"SignIn"|translate}}</a>
+      </li>
+      <li (click)="resgisterBox()" [ngClass]="step==2 ? 'active':''">
+        <a data-open="register-box">{{"Register"|translate}}</a>
+      </li>
+    </ul>
+    <div class="login-box" *ngIf="step==1">
+      <app-login></app-login>
+    </div>
+    <div class="register-box" *ngIf="step ==2">
+      <app-register></app-register>
+    </div>
+    <!-- <div class="modalBox forgotBox close">
+  <div class="toCenterModalBox">
+  <div class="modalBoxWrapper">
+  <div class="forgot-password">
+
+
+  <h2>Forgot Password </h2>
+  <form class="reset-password-form" action="/on/demandware.store/Sites-Idealz-ae-Site/en/Account-PasswordResetDialogForm?mobile=" method="POST" name="email-form" id="forgot-password-form" novalidate="novalidate">
+  <div class="input-field">
+  <input id="reset-password-email" type="email" class="form-control" name="loginEmail" aria-describedby="emailHelp">
+  <label for="Email" data-label="Email"> Email</label>
+  </div>
+  <p class="label centered">Provide your account email address to receive an email to reset your password.</p>
+  <div class="action-box">
+  <button type="submit" id="submitEmailButton" class="global-btn js-form-submit is-disabled">
+  Send
+  </button>
+  </div>
+  </form>
+  </div>
+  <div class="forgot-password-success">
+  <h2>Check your email <a href="javascript:;" class="closeModalBox js-close-modal-box-trigger"><img src="/on/demandware.static/Sites-Idealz-ae-Site/-/default/dw8bc718bc/images/newdesktop/arrow-down-sign-to-navigate@2x.png" alt=""></a></h2>
+  <p></p>
+  </div>
+  </div>
+  </div>
+  </div> -->
+  </section>
+
+</section>

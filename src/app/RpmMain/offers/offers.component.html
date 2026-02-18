@@ -1,0 +1,82 @@
+<div class="container">
+  <h2 class="sec-tit text-center">
+{{"Car.rpmOffers"|translate}}    </h2>
+
+@if (Offers.length>0) {
+
+  <div class="row"*ngFor="let offer of Offers;let i=index;let last=last;">
+    <h2 class="OfferTitleName text-center mt-4">{{offer[0].offerLatName}} </h2>
+    <div class="col-xl-4 col-md-6 col-12" *ngFor="let offerCars of offer ;let i2=index " >
+
+      <div class="in-ccar in-sale">
+          <a  class="wow bounceInLeft" data-wow-delay="0.1s" style="visibility: visible; animation-delay: 0.1s; animation-name: bounceInLeft;">
+              </a>
+              <div class="car-card"><a class="wow bounceInLeft" data-wow-delay="0.1s" style="visibility: visible; animation-delay: 0.1s; animation-name: bounceInLeft;">
+                  <div class="car-card-img mt-3 ">
+                      <!-- <img src="https://rpmformotors.com/wp-content/uploads/2024/02/4-removebg-preview.png"> -->
+                      <!-- <img [src]="this.gService.SrcApi+offerCars._CarImage[0].imageUrl" width="80%" height="70%" > -->
+                      <ng-container class="img-fluid img-thumbnail " >
+                        <ng-image-slider  [imageSize]="{width: '100%', height: '35%', space: 12}"    [lazyLoading]="true" [autoSlide]="{interval:0,stopOnHover:false}"  (lightboxClose)="OnCloseImage($event)"  (imageClick)="OnClickImage($event)"[images]="imageObject[i2]" #nav></ng-image-slider>
+
+                      </ng-container>
+                  </div>
+                  </a><div class="car-container"><a class="wow bounceInLeft" data-wow-delay="0.1s" style="visibility: visible; animation-delay: 0.1s; animation-name: bounceInLeft;">
+                      </a><div class="car-card-body text-center"><a  class="wow bounceInLeft " data-wow-delay="0.1s" style="visibility: visible; animation-delay: 0.1s; animation-name: bounceInLeft;">
+                          <h3 class="car-card-tit">    {{offerCars._car.carLatName}}</h3>
+                          <div  class="cars-new-price">
+                                                                                      <div class="cars-price-current line-through">
+                                      <span class="cars-price-added-tax ">
+                                        {{offerCars._car.pricePerDay}} </span>
+                                      <span >
+                                        AED                                                        </span>
+                                  </div>
+                                                                                  <div class="afterTax">
+                                      <span class="cars-price-added-tax priceColor">
+                                      {{offerCars.pricePerDay}} </span>
+                                  <span class="priceColor">
+                                    AED
+                                  </span>
+                              </div>
+                          </div>
+                                                                          </a><a
+                                                                          (click)="onBooking(offerCars)"
+                                                                          class="live-btn pointer mt-2">
+                              <span class="button__text mx-2"> Read More</span>
+                              <span class="button__icon" style="right: 0;">
+                                  <svg style="transform: scaleX(-1); " viewBox="0 0 448 512" xmlns="http://www.w3.org/2000/svg"><path d="M134.059 296H436c6.627 0 12-5.373 12-12v-56c0-6.627-5.373-12-12-12H134.059v-46.059c0-21.382-25.851-32.09-40.971-16.971L7.029 239.029c-9.373 9.373-9.373 24.569 0 33.941l86.059 86.059c15.119 15.119 40.971 4.411 40.971-16.971V296z"></path></svg>
+                                                                                      </span>
+                          </a>
+
+                      </div>
+                  </div>
+              </div>
+
+      </div>
+  </div>
+  <div class="EndLineOffer" *ngIf="!last"></div>
+  
+  </div>}@else {
+    <div class="row  justify-content-center mt-3">
+
+      <div class="col-md-6 col-sm-12">
+        <div class="SM_f06d4876" style=" background-color: #ffffff">
+          <div data-testid="no-results-container" class="SM_b848800a SM_f3e8ea89 SM_6e9e6a44"
+            style="--bui_stack_spaced_gap--s: 2;border:1px solid #e7e7e7;  ">
+            <div class="SM_1d3aafe8 p-3" style="line-height: 3rem;">No Offers  available</div>
+            <div class="SM_b848800a SM_f3e8ea89 SM_6e9e6a44" style="--bui_stack_spaced_gap--s: 4;line-height: 3rem;">
+              <div class="SM_b8de4613 p-3">Sorry, but there aren’t any Offers .</div>
+              <div class="SM_b8de4613 p-3">Please Follow the latest news to find out if there are any upcoming Offers.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      </div>
+  }
+
+</div>
+
+<br>
+<app-custom-paging [hidden]="Offers.length<1"
+[BasePage]="this.BasePage"
+ (ChangePage)="OnChangePage($event)"
+ ></app-custom-paging>

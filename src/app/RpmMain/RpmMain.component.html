@@ -1,0 +1,24 @@
+
+<app-loader></app-loader>
+<app-navbar></app-navbar>
+
+<router-outlet>
+  @if (!isCompetition) {
+    
+  <div  class="floating_btn fly-icon">
+    <!--        <a target="_blank" href="tel: --><!--">-->
+    <!--            <div class="contact_icon">-->
+    <!--                <i class="fa-solid fa-phone my-float"></i>-->
+    <!--            </div>-->
+    <!--        </a>-->
+    <a target="_blank" [href]="'https://wa.me/'+this.iCompany.whatsappNo">
+                <div class="contact_icon">
+                    <i class="fa-brands fa-whatsapp my-float"></i>
+                </div>
+            </a>
+        </div>
+        
+  }
+</router-outlet>
+<!-- <app-footer></app-footer> -->
+<app-new-footer></app-new-footer>

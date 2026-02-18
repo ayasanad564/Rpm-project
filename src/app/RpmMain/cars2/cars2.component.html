@@ -1,0 +1,570 @@
+
+
+<div class="newNavSearch">
+  <div class="serachBorder" [class]="smallIcon&& Scrolled?'anmSmall':''">
+    <div class="box"  >
+ 
+      <input [checked]="!Scrolled" type="checkbox" id="checkSearch"  >
+      <div class="search-box" >
+
+        <input type="text" [(ngModel)]="Search" name="search" dir="ltr" [placeholder]="checkLang?'Search':'ابحث'">
+        <!-- <label for="checkSearch" class="icon">
+          <i class="fas fa-search"></i>
+
+        </label> -->
+        <label for="" class="icon" (click)="OpenFilter()">
+          <!-- <i class="fas fa-search"></i> -->
+          <i class="fa-solid fa-filter"></i>
+        </label>
+        @if (Scrolled&& smallIcon==false) {
+          <span class="deleteSpanIcon" (click)="smallIcon=true"  > 
+            <i class="fa-solid fa-delete-left"></i>
+          </span>
+        }@else if(Scrolled&& smallIcon==true) {
+          <span class="deleteSpanIcon" (click)="smallIcon=false"  > 
+          <i class="fa-solid fa-eye"></i>
+        </span>
+        }
+     
+      </div>
+    </div>
+  </div>
+</div>
+<!-- 
+<section style="" class=" text-center px-xl-5 px-3 py-3 py-md-5 text-dark px-7 px-3 px-md-5 py-3">
+  <h2 class="sec-title my-0">{{"Car.Brands"|translate}}</h2>
+  <div class="position-relative my-3 mt-5 top-projects" style="direction: ltr;">
+    <div
+
+      class="top-real-estate-projects swiper-container autoplayIt swiper-container-initialized swiper-container-horizontal">
+      <div class="swiper-wrapper" (mouseleave)="slideAnmaite()" (mouseover)="onHover()" [style]="'transition-duration: 1800ms; transform: translate3d'+transformNum()">
+     
+        @for (brand of carBrands; track brand) {
+          @defer (on viewport ; prefetch on idle ){
+
+        <div class="swiper-slide text-center swiper-slide-duplicate" data-swiper-slide-index="33"
+          style="width: 120.375px; margin-right: 20px;"><span class="d-inline-block p-2 text-center">
+           
+            <a
+            (click)="OnfilterBrand(brand)"
+             class="d-inline-block p-2 pointer"
+              data-toggle="tooltip">
+              <img
+              alt="Rpm Image Not Found" itemprop="image"
+              priority
+              [ngSrc]="brand.imageUrl!='' ? this.gService.SrcApi + brand.imageUrl:'/assets/home/Defaultimg.png' " 
+              class="sm-shadow w-shadow mx-auto img-fluid bg-white rounded-circle p-md-2 p-1 img-fluid "
+              alt="Rpm Image Not Found" fill  placeholder disableOptimizedSrcset   style="position:block; width:100%;height: auto;">
+             
+              
+                <div class="tooltip-inner">    {{checkLang?brand.carBrandLatName:brand.carBrandName}}</div>
+
+              </a>
+              
+              </span>
+                   
+         
+        </div>
+      }
+      @loading(after 200ms;minimum 1s) {
+        <div 
+        class="skeleton skeleton-circle" 
+        style="--c-s: 60px;"
+      ></div>    
+      }
+      
+      @placeholder(minimum 1s) {
+    <div>
+      <div 
+      class="skeleton skeleton-circle" 
+      style="--c-s: 70px;"
+    ></div>    
+    </div>
+      }
+      
+      }
+       
+   
+      </div>
+     <span class="swiper-notification"
+        aria-live="assertive" aria-atomic="true"></span>
+    </div>
+    <div (click)="Next()" class="swiper-button-next d-md-block d-none" tabindex="0" role="button" aria-label="Next slide"></div>
+    <div (click)="perv()" class="swiper-button-prev d-md-block d-none" tabindex="0" role="button" aria-label="Previous slide"></div>
+  </div>
+</section> -->
+
+
+<!-- cards Section -->
+
+
+<button (click)="ScrollUp()" class="button Backup d-none">
+  <svg class="svgIcon" viewBox="0 0 384 512">
+    <path
+      d="M214.6 41.4c-12.5-12.5-32.8-12.5-45.3 0l-160 160c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L160 141.2V448c0 17.7 14.3 32 32 32s32-14.3 32-32V141.2L329.4 246.6c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3l-160-160z"
+    ></path>
+  </svg>
+</button>
+<!-- new Section -->
+<!-- text-center -->
+<div class=" px-xl-2 px-1 py-1 py-md-2 text-dark px-2 px-2 px-md-3 py-2">
+  <div *ngIf="isAuthenticated" class="d-flex justify-content-between align-content-center mt-3">
+      <h2 class="sec-title my-0">{{(favMode? 'Car.Favourit':"Car.Cars") |translate}}</h2>
+
+      <h2   (click)="ToggalShowFav()" class="fav mx-4 mt-2" style="color: #e61414;cursor: pointer;">{{ favMode?
+        checkLang?'See ALl Cars'
+        :'عرض جميع السيارات' : this.checkLang? 
+        "Favourite ":
+        ' المفضلة' 
+        
+        }}
+        <i *ngIf="!favMode" class="fa-regular fa-heart mx-1" style="color: #e61414;"></i></h2>
+  <!-- <button class="FavBtn" (click)="ToggalShowFav()">
+    <svg height="32" width="32" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" class="empty">
+      <path d="M0 0H24V24H0z" fill="none"></path>
+      <path
+        d="M16.5 3C19.538 3 22 5.5 22 9c0 7-7.5 11-10 12.5C9.5 20 2 16 2 9c0-3.5 2.5-6 5.5-6C9.36 3 11 4 12 5c1-1 2.64-2 4.5-2zm-3.566 15.604c.881-.556 1.676-1.109 2.42-1.701C18.335 14.533 20 11.943 20 9c0-2.36-1.537-4-3.5-4-1.076 0-2.24.57-3.086 1.414L12 7.828l-1.414-1.414C9.74 5.57 8.576 5 7.5 5 5.56 5 4 6.656 4 9c0 2.944 1.666 5.533 4.645 7.903.745.592 1.54 1.145 2.421 1.7.299.189.595.37.934.572.339-.202.635-.383.934-.571z">
+      </path>
+    </svg>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="32" height="32" class="filled">
+      <path fill="none" d="M0 0H24V24H0z"></path>
+      <path
+        d="M16.5 3C19.538 3 22 5.5 22 9c0 7-7.5 11-10 12.5C9.5 20 2 16 2 9c0-3.5 2.5-6 5.5-6C9.36 3 11 4 12 5c1-1 2.64-2 4.5-2z">
+      </path>
+    </svg>
+ {{ favMode?
+checkLang?'See ALl Cars'
+:'عرض جميع السيارات' : this.checkLang? 
+"See My Favourit Cars":
+' عرض السيارات المفضلة' 
+
+}}
+
+</button> -->
+</div>
+
+<div class="container-fluid mt-2 position-relative" >
+  @if (filterLoader) {
+
+  <div id="page">
+    <div id="container">
+        <div id="ring"></div>
+        <div id="ring"></div>
+        <div id="ring"></div>
+        <div id="ring"></div>
+        <div id="h3">loading</div>
+    </div>
+  </div>  
+  
+}
+
+<!-- New Car View -->
+@if (this.carArray.length<1) {
+
+<div class="row   justify-content-center">
+
+    <div class="col-md-6 col-sm-12">
+      <div class="SM_f06d4876" style=" background-color: #ffffff">
+        <div data-testid="no-results-container" class="SM_b848800a SM_f3e8ea89 SM_6e9e6a44"
+          style="--bui_stack_spaced_gap--s: 2;border:1px solid #e7e7e7;  ">
+          <div class="SM_1d3aafe8 p-3" style="line-height: 3rem;">No cars available</div>
+          <div class="SM_b848800a SM_f3e8ea89 SM_6e9e6a44" style="--bui_stack_spaced_gap--s: 4;line-height: 3rem;">
+            <div class="SM_b8de4613 p-3">Sorry, but there aren’t any cars that match all your requirements.</div>
+            <div class="SM_b8de4613 p-3">Please use the filters to expand your search.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    </div>
+  }
+
+<div class="row justify-content-center">
+
+  @for( car of carArray|appFilter:Search:checkLang?'carLatName':'carName' ; track car; let i=$index;){
+
+  
+    <div   aria-label="3 / 6"
+   class="swiper-slide sliderReveal swiper-slide-visible swiper-slide-active col-md-5 col-sm-12 m-3 carBoxContainer"
+   [lang]="checkLang?'en':'ar'"
+  style="width: 340.333px;">
+  @defer (on viewport ; prefetch on idle ){
+  <section
+
+    class="campaign-box-ui closing-soon__item product-detail carBox">
+    <span  *ngIf="car.offerPrice>0" class="offerSpan"><img src="/assets/home/preview.png" width="100" height="100" alt=""></span>
+   <div class="image-container">
+    <div class="col-auto Fav mt-1"  role="button" (click)="ToggleFav(car)">
+      <!-- <img src="/assets/Car/heart.svg" class="img-fluid ${3|rounded-top,rounded-right,rounded-bottom,rounded-left,rounded-circle,|}" width="25" height="25" alt=""> -->
+       @if(favMode){
+        <i class="fa-solid fa-trash trashD" (click)="tempDelete(car);" ></i>
+       }@else {
+   <i class="fa-solid fa-heart"  [class]="car.favoriteCars.length==1 ?'heartActive':'heart'"  ></i>
+
+       }
+    </div>
+  
+      
+      <span    (click)="onBoogking(car)" 
+       class="js-analytics-track quickview">
+       @if (!car.isImageCompleted) {
+        <div  class="skeleton skeleton-youtube"></div>
+           }
+        <img
+         alt="Rpm Image Not Found" itemprop="image"
+         priority
+         (load)="car.isImageCompleted=true"
+         [hidden]="!car.isImageCompleted"
+         [ngSrc]="car.carImage.length>0 ? this.gService.SrcApi + car.carImage[0].imageUrl:'/assets/home/Defaultimg.png' " 
+         
+         alt="Rpm Image Not Found" fill  placeholder disableOptimizedSrcset   style="position:block">
+        </span>
+  
+ </div>
+    <div class="row d-flex align-items-center flex-wrap mb-3">
+      <div class="">
+        <div class="d-flex justify-content-between">
+          <!-- <span class="CarName">{{checkLang?  car.carLatName:car.carName}}</span> -->
+          <span class="carBrand">{{checkLang?  car.carBrand.carBrandLatName:car.carBrand.carBrandName}}</span>
+          <span class="mt-2">
+
+
+      <div *ngIf="car.offerPrice>0"   class="cars-price-current line-through" style="display: inline-block;">
+        <span class="cars-price-added-tax ">
+          {{ car.offerPrice |number }}    </span>
+        <span >
+          <!-- {{"AED"|translate}}  -->
+          {{''|currencyTranslate}}
+        </span>
+    </div>
+          </span>
+
+          </div>
+          <div class="d-flex justify-content-between mt-2">
+            <span class="CarName">{{checkLang?  car.carLatName:car.carName}}</span>
+            <!-- <span class="carBrand">{{checkLang?  car.carBrand.carBrandLatName:car.carBrand.carBrandName}}</span> -->
+            <span class="">
+<span style="color:#ff6262" >{{ car.pricePerDay |number }}
+  {{''|currencyTranslate}} {{checkLang?'/Day':"/يوم"}}
+  <!-- {{checkLang ? "  AED/DAY	":"درهم / يوم"  }} -->
+
+
+</span>
+
+            </span>
+
+            </div>
+
+
+      </div>
+      <div class="line mt-3"></div>
+
+
+      <div class="col-auto d-flex flex-row align-items-center mt-2"  [style]="checkLang?'':'flex-direction: row-reverse !important'">
+
+<div class="me-2 d-flex">
+<img class="img"    loading="lazy"   src="/assets/Car/engine.png" width="25" height="25">
+
+</div>
+<div class="text-black small">
+{{car.carEngine}}
+               </div>
+</div>
+
+
+<div class="col-auto d-flex flex-row align-items-center"  [style]="checkLang?'':'flex-direction: row-reverse !important'">
+<div class="me-2 d-flex">
+<img class="img"    loading="lazy" src="/assets/Car/steering-wheel.png" width="25" height="25">
+
+
+</div>
+
+<div class="text-black small">
+{{checkLang? car.carGearbox.carGearboxLatName:car.carGearbox.carGearboxName}}                     </div>
+</div>
+<div class="col-auto d-flex flex-row align-items-center"  [style]="checkLang?'':'flex-direction: row-reverse !important'">
+<div class="me-2 d-flex">
+<img class="img"    loading="lazy" src="/assets/Car/racing-car.png" width="30" height="30">
+</div>
+<div class="text-black small">
+         {{checkLang?car.carType.carTypeLatName:car.carType.carTypeName}}        </div>
+</div>
+
+              </div>
+
+
+    <!-- <h2 class="closing-soon__item-title col-md-3 col-sm-12" style="font-weight: 400;">
+      {{checkLang?  car.carLatName:car.carName}}</h2> -->
+
+      <!-- <div  *ngIf="car.offerPrice>0" class="cars-price-current line-through" style="display: inline-block;">
+        <span class="cars-price-added-tax ">
+          {{ car.offerPrice}}    </span>
+        <span >
+          {{"AED"|translate}} </span>
+    </div> -->
+      <!-- <h2  class="closing-soon__item-title">
+  <span  >{{"Car.pricePerDay"|translate}} </span> <span style="color:#ff6262" >{{ car.pricePerDay +  " "+ ("AED"|translate)}}</span>
+        </h2> -->
+    <div class="campaign-action">
+      <button
+      type="button" class="minus-from-cart-btn icon-minus-2 js-minus">
+    </button>
+    <button
+    (click)="onBoogking(car)"
+      class="global-btn add-to-cart-global add-to-cart-btn js-plus add-to-cart-button">
+      {{"Car.BookNow" |translate}}
+    </button></div>
+  </section>
+}
+  @loading(after 200ms;minimum 2s) {
+    <div class="skeleton skeleton-youtube"></div>
+
+  }
+  
+  @placeholder(minimum 2.5s) {
+<div>
+<div class="skeleton skeleton-youtube"></div>
+
+</div>
+  }
+</div>
+
+  }
+  
+</div>
+
+
+</div>
+
+<!-- oldViewCar -->
+<!--
+
+  <div  class="row container-fluid mt-5" >
+    <div class="col-12 col-md-4 px-2 mb-3" style="position: relative;"  *ngFor="let car of carArray let i=index">
+
+      <span  *ngIf="car.offerPrice>0" class="offerSpan"><img src="/assets/home/preview.png" width="100" height="100" alt=""></span>
+      <a class="border rounded-4 p-4 d-flex flex-column text-decoration-none h-100 justify-content-between card-auto">
+          <div class="row mb-2" style="z-index: 10;">
+              <div class="col mt-2">
+                  <p class="fs-6 fw-medium text-black">{{checkLang? car.carLatName:car.carName}}</p>
+              </div>
+              <div class="col-auto Fav mt-1"  role="button" (click)="ToggleFav(car)">
+                <img src="/assets/Car/heart.svg" class="img-fluid ${3|rounded-top,rounded-right,rounded-bottom,rounded-left,rounded-circle,|}" width="25" height="25" alt="">
+             <i class="fa-solid fa-heart "  [class]="car.favoriteCars.length==1 ?'heartActive':'heart'"  ></i>
+              </div>
+                              <div class="col-auto">
+                      <p class="fw-medium little pt-1" style="color: #21422F">
+                          NEW
+                      </p>
+                  </div>
+                      </div>
+
+          <div class="w-100">
+    <div class="ratio ratio-16x9 mb-3">
+                  <div class="z-index-0 rounded-3 bg-image position-absolute op-1 z-index-0 top-0 start-0 overflow-hidden bg-body w-100 h-100 "  style="  background-color: transparent !important;direction: ltr;">
+                      <img data-src="https://deiz.ae/wp-content/uploads/2024/01/dodge-challenger-classic-1970-01.webp" class="lazyload entered loaded" data-ll-status="loaded" src="https://deiz.ae/wp-content/uploads/2024/01/dodge-challenger-classic-1970-01.webp">
+                      <ng-container class="img-fluid img-thumbnail" >
+                        <ng-image-slider
+                        [lazyLoading]="true"
+                        class="ourRoute"
+                         [imageSize]="{width: '100%', space: 12 }"   [autoSlide]="{interval:0,stopOnHover:false}"  (lightboxClose)="OnCloseImage($event)"  (imageClick)="OnClickImage($event)"[images]="imageObject[i]"
+                         [manageImageRatio]="true" [ngClass]="ImageCs"
+                         #nav></ng-image-slider>
+
+                      </ng-container>
+                  </div>
+              </div>
+                          <div class="row d-flex align-items-center flex-wrap mb-3">
+                                      <div class="col-auto d-flex flex-row align-items-center "  [style]="checkLang?'':'flex-direction: row-reverse !important'">
+                          <div class="me-2 d-flex">
+                            <img class="img"  src="/assets/Car/engine.png" width="25" height="25">
+
+                          </div>
+                          <div class="text-black small">
+                            {{car.carEngine}}
+                                               </div>
+                      </div>
+                        <div class="col-auto d-flex flex-row align-items-center"  [style]="checkLang?'':'flex-direction: row-reverse !important'">
+                          <div class="me-2 d-flex">
+                            <img class="img"  src="/assets/Car/steering-wheel.png" width="25" height="25">
+
+
+                          </div>
+                          <div class="text-black small">
+                            {{checkLang? car.carGearbox.carGearboxLatName:car.carGearbox.carGearboxName}}                     </div>
+                      </div>
+                     <div class="col-auto d-flex flex-row align-items-center"  [style]="checkLang?'':'flex-direction: row-reverse !important'">
+                          <div class="me-2 d-flex">
+                            <img class="img"  src="/assets/Car/racing-car.png" width="30" height="30">
+                          </div>
+                          <div class="text-black small">
+                                         {{checkLang?car.carType.carTypeLatName:car.carType.carTypeName}}        </div>
+                      </div>
+
+                                              </div>
+                          <button (click)="onBoogking(car)" class="btn w-100 py-3 btn-outline-dark text-uppercase little fw-medium rentButton " type="button">
+                         {{ checkLang?  "Rent is from":"ايجار يبدأ من "}}
+                            <div *ngIf="car.offerPrice>0" class="cars-price-current line-through" style="display: inline-block;">
+                              <span class="cars-price-added-tax ">
+                                {{ car.offerPrice}}    </span>
+                              <span >
+                                {{"AED"|translate}} </span>
+                          </div>
+                          <br>
+                            <span class="rentSpan"> {{ car.pricePerDay+" "+ ("AED"|translate)}} </span> {{checkLang ? "per day":"فى اليوم"}}
+                            <span class="">   {{checkLang? "Rent Now":'احجز الان'}}</span>
+                          </button>
+          </div>
+      </a>
+  </div>
+
+
+
+
+  </div>
+</div> -->
+
+
+<br>
+<app-custom-paging
+[BasePage]="this.BasePage"
+ (OnEnterClick)="OnEnter($event)"
+ (ChangePage)="OnChangePage($event)"
+
+ ></app-custom-paging>
+
+
+
+<br>
+      <!-- <div class="col-md-4 mt-2" *ngFor="let car of carArray let i=index">
+        <div class="card" >
+        <div class="mt-2 " >
+          <ng-container class="img-fluid img-thumbnail" >
+            <ng-image-slider  [imageSize]="{width: '77%', height: '35%', space: 12}"  [infinite]="true" [autoSlide]="{interval:0,stopOnHover:false}"  (lightboxClose)="OnCloseImage($event)"  (imageClick)="OnClickImage($event)"[images]="imageObject[i]" #nav></ng-image-slider>
+
+          </ng-container>
+      </div>
+          <div class="card-body mt-2">
+            <h5 class="card-title carTitle mx-3">{{car.carLatName}}
+              <i class="fa-solid fa-palette mx-2"></i><span style="font-size: medium;" *ngFor="let color of car.carColor let i=index; let last=last" >
+                 {{color.carColorLatName }} {{last?"":","}}</span>
+            </h5>
+
+            <div class="row">
+              <div class="col-6">
+                <p class="card-text">
+                  <img height="20" width="20" class="mt-2" src="/assets/media/logos/car.png" style="display: inline;" alt="">
+                  <span style="font-family: fantasy;">
+                    Price Per Day :   <span class="value" content="35.00">
+
+                      {{ car.pricePerDay+"  AED"}}
+
+                            </span>
+                  </span>
+                </p>
+              </div>
+            </div>
+
+            <a href="#" class="btn btn-primary">Go somewhere</a>
+          </div>
+        </div>
+      </div> -->
+
+
+
+
+      
+
+
+<ng-template #Filter>
+  <div class="modal" id="staticBackdrop" data-bs-backdrop="static" [style.display]=" 'block'" data-bs-keyboard="false"
+      tabindex="-1" aria-labelledby="staticBackdropLabel">
+      <div class="modal-dialog modal-lg">
+          <div class="modal-content">
+              <div class="modal-header">
+              
+                  <h5 class="modal-title text-capitalize" id="staticBackdropLabel">
+                    {{checkLang?'Filter Search':'تصفية البحث'}}</h5>
+                  <button type="button" class="btn btn-danger" data-bs-dismiss="modal" aria-label="Close"
+                  (click)="hide()">X</button>
+              </div>
+              <div class="modal-body">
+                <div class="d-flex justify-content-center align-content-center">
+                  <button class="setting-btn" (click)="resetAndGetAll()">
+                    <span class="bar bar1"></span>
+                    <span class="bar bar2"></span>
+                    <span class="bar bar1"></span>
+                  </button>
+                  <span class="mx-2 mt-2" style="font-weight: bold;">{{checkLang?"Defualt Setting":"الاعدادات الافتراضية"}}</span>
+                </div>
+           
+        <label for="" class="mt-3">{{checkLang?"Car Type":"نوع السيارة"}}</label>
+<div class="row MCarType mt-1">
+  @for (cartype of carTypeArray; track cartype) {
+    
+<div class="col-3 col-md-2 mt-2 mx-1">
+  <div id="circle"
+  [class]="cartype.carTypeId==this.carService._carFilter.carTypeId ?'activeSelectFilter':''"
+  (click)="this.carService._carFilter.carTypeId=cartype.carTypeId"> 
+    <span>{{cartype.carTypeLatName}}</span></div>
+
+</div>
+}
+</div>
+
+<br>
+<label for="" class="mt-2">{{checkLang?"Car Price Range (Daily)" : 'متوسط السعر اليومى'}}</label>
+<div class="mt-1">
+
+  <ngx-slider
+
+   [(value)]=" this.carService._carFilter.fromPricePerDay" [(highValue)]="this.carService._carFilter.toPricePerDay" [options]="options"></ngx-slider>
+
+
+</div>
+
+<br>
+<label for="" class="mt-1">{{checkLang?'GearBox':'ناقل الحركه'}}</label>
+<div class="row MCarType mt-2">
+  @for (Gearbox of carGearBoxArray; track Gearbox) {
+<div class="col-3 col-md-2 mx-1">
+  <div id="circle" 
+  [class]="Gearbox.carGearboxId==this.carService._carFilter.carGearboxId ?'activeSelectFilter':''"
+  
+  (click)="this.carService._carFilter.carGearboxId=Gearbox.carGearboxId">
+    <span>{{this.checkLang? Gearbox.carGearboxLatName:Gearbox.carGearboxName}}
+
+    </span></div>
+
+</div>
+}
+</div>
+<br>
+
+<label for="">{{checkLang?'Trademarks':'العلامة التجارية '}}</label>
+<div class="row MCarType mt-1">
+  @for (brand of carBrands; track brand) {
+<div class="col-3 col-md-2 mt-2 mx-1 ">
+  <div (click)="this.carService._carFilter.carBrandId=brand.carBrandId"
+   id="circle"
+   [class]="brand.carBrandId==this.carService._carFilter.carBrandId ?'activeSelectFilter':''">
+    <span>  {{checkLang?brand.carBrandLatName:brand.carBrandName}}
+      
+    </span></div>
+
+</div>
+}
+</div>
+<br>
+<div class="row">
+<div class="btnContainerFilter">
+  <button class="btnCancel" (click)="hide()">{{checkLang?"Cancel":"الغاء الامر"}}</button>
+  <button class="btnSearch" (click)="OnfilterBrand()">{{checkLang?"Search":"بحث"}}</button>
+</div>
+
+</div>
+
+              </div>
+          </div>
+      </div>
+  </div>
+</ng-template>

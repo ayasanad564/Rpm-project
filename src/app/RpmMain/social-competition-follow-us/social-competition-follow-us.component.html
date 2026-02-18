@@ -1,0 +1,457 @@
+<ng-template #Socail>
+
+    <br>
+<div class="row m-3">
+    <h1 id="register" >{{checkLang?this.descEn:this.descAr}}
+        
+    </h1>
+
+</div>
+<br>
+<div class="container contM mt-3">
+
+    <div class="row">
+    
+    <div class="module-border-wrap col-lg-4 col-md-4 col-sm-6 MWidth" style="position: relative;">
+      <img src="/assets/socailImages/insta.png" width="80" class="instaIcon" alt="">
+      <div class="instaBox">
+      
+    <div class="row Details mt-2" >
+      <div class="col-md-4 col-4">
+        <img src="/assets/socailImages/insta.png" width="80" class="rounder" alt="">
+      </div>
+      <div class="col-8">
+      <div class="Name p-2 mt-2">
+        <span> 
+    
+       {{" @rpmcar"}} <span><div style="display: inline;" class="x9f619 xjbqb8w x78zum5 x168nmei x13lgxp2 x5pf9jr xo71vjh x1gslohp x1i64zmx x1n2onr6 x1plvlek xryxfnj x1c4vz4f x2lah0s xdt5ytf xqjyukv x1qjc9v5 x1oa3qoh x1nhvcw1"><svg aria-label="Verified" class="x1lliihq x1n2onr6 iconVerfiy" fill="rgb(0, 149, 246)" height="18" role="img" viewBox="0 0 40 40" width="18"><title>Verified</title><path d="M19.998 3.094 14.638 0l-2.972 5.15H5.432v6.354L0 14.64 3.094 20 0 25.359l5.432 3.137v5.905h5.975L14.638 40l5.36-3.094L25.358 40l3.232-5.6h6.162v-6.01L40 25.359 36.905 20 40 14.641l-5.248-3.03v-6.46h-6.419L25.358 0l-5.36 3.094Zm7.415 11.225 2.254 2.287-11.43 11.5-6.835-6.93 2.244-2.258 4.587 4.581 9.18-9.18Z" fill-rule="evenodd"></path></svg></div></span>
+          <span class="followers">1.1M {{checkLang? 'Followers':'متابعون'}}</span>
+          </span>
+        </div>
+      </div>
+    <div class="continerBtnFollow row mx-1 mt-2" style="z-index: 15;">
+     
+        <button (click)="OpenWebsite('https://www.instagram.com/rpmcar/');this.SocailForm.controls['insta'].setValue(true);"class="followUsBtn"> {{checkLang? 'Follow Now!' :' تابعنا الان  !' }} <i class="fab fa-instagram" style="color: #ffffff;"></i></button>
+    
+</div>
+    
+    </div>
+    <!-- <div id="rss"></div> -->
+      </div>
+    </div>
+    
+    
+    <!-- 2 -->
+    
+    <div class="module-border-wrap MMobile col-lg-4 col-md-4 col-sm-6 MWidth" style="position: relative;">
+      <img src="/assets/socailImages/snapChat.png" width="80" class="instaIcon" style="border-radius: 50px;" alt="">
+      <div class="instaBoxSnap">
+      
+    <div class="row Details mt-2">
+      <div class="col-4">
+        <img src="/assets/socailImages/snapChat.png" width="80" class="rounderSnap" alt="">
+      </div>
+      <div class="col-8">
+      <div class="NameSnap p-2">
+        <span> 
+    
+          محمد المرزوقي🇦🇪🚗
+          <span>
+            <div class="PublicProfileDetailsCard_inlineIcon__k3tb6" style="display: inline;"><svg width="16" height="16" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M2.464 9.535a5 5 0 107.072-7.07 5 5 0 00-7.072 7.07z" fill="#FFE300"></path><path d="M2.464 2.464a5 5 0 000 7.071l7.072-7.07a5 5 0 00-7.072 0z" fill="#FFFC80"></path><circle cx="6" cy="6" r="4.75" transform="rotate(45 6 6)" stroke="#FFE300"></circle><path d="M2.464 9.464a5 5 0 107.072-7.071 5 5 0 00-7.072 7.071z" fill="#FFE300"></path><path d="M2.464 2.393a5 5 0 000 7.071l7.072-7.071a5 5 0 00-7.072 0z" fill="#FFFC80"></path><circle cx="6" cy="5.928" r="4.75" transform="rotate(45 6 5.928)" stroke="#FFE300"></circle><path d="M8.531 5.238a.178.178 0 00-.144-.121l-1.512-.22-.676-1.37a.178.178 0 00-.32 0l-.676 1.37-1.512.22a.178.178 0 00-.097.303l1.094 1.067-.264 1.507a.178.178 0 00.258.186l1.352-.71 1.353.71a.178.178 0 00.264-.186l-.258-1.506L8.487 5.42a.178.178 0 00.044-.183z" fill="#2C3137"></path><defs><clipPath id="Medium_svg__clip0"><path fill="#fff" d="M0 0h12v12H0z"></path></clipPath><clipPath id="Medium_svg__clip1"><path fill="#fff" transform="translate(0 -.071)" d="M0 0h12v12H0z"></path></clipPath></defs></svg></div>
+          </span>
+          <span class="followers Marz mt-1" style="  font-size: 0.8rem;"> Mr88888 
+            <!-- <span class="Entrepreneur">&#x2022; Entrepreneur</span -->
+           </span>
+          </span>
+        </div>
+      </div>
+    <div class="continerBtnFollow row mx-1 mt-2" style="z-index: 15;">
+        <button  (click)="OpenWebsite('https://www.snapchat.com/add/mr88888');this.SocailForm.controls['snapChat'].setValue(true)" class="followUsBtnSnap">{{checkLang? 'Follow Now!' :' تابعنا الان  !' }}<i class="fa-brands fa-snapchat"></i></button>
+      </div>
+    
+    </div>
+    <!-- <div id="rssSnap"></div> -->
+      </div>
+    </div>
+    
+    <!-- 3 -->
+    <div class="module-border-wrap MMobile col-lg-4 col-md-4 col-sm-12  MWidth mraginInM" style="position: relative;">
+      <img src="/assets/socailImages/tiktok.webp" width="80" class="instaIcon" alt="">
+      <div class="instaBoxTik">
+      
+    <div class="row Details mt-2">
+      <div class="col-4">
+        <img src="/assets/socailImages/tiktok.webp" width="80" class="rounderSnap" alt="">
+      </div>
+      <div class="col-8">
+      <div class="Name p-2 mt-2">
+        <span> 
+    
+          {{"@rpmcar"}}          <span><div style="display: inline;" class="x9f619 xjbqb8w x78zum5 x168nmei x13lgxp2 x5pf9jr xo71vjh x1gslohp x1i64zmx x1n2onr6 x1plvlek xryxfnj x1c4vz4f x2lah0s xdt5ytf xqjyukv x1qjc9v5 x1oa3qoh x1nhvcw1"><svg aria-label="Verified" class="x1lliihq x1n2onr6 iconVerfiy" fill="rgb(0, 149, 246)" height="18" role="img" viewBox="0 0 40 40" width="18"><title>Verified</title><path d="M19.998 3.094 14.638 0l-2.972 5.15H5.432v6.354L0 14.64 3.094 20 0 25.359l5.432 3.137v5.905h5.975L14.638 40l5.36-3.094L25.358 40l3.232-5.6h6.162v-6.01L40 25.359 36.905 20 40 14.641l-5.248-3.03v-6.46h-6.419L25.358 0l-5.36 3.094Zm7.415 11.225 2.254 2.287-11.43 11.5-6.835-6.93 2.244-2.258 4.587 4.581 9.18-9.18Z" fill-rule="evenodd"></path></svg></div></span>
+          <span class="followers"><span style="font-weight: bold;">3.2M </span>{{checkLang?'Followers':"متابعون" }} <span><span style="font-weight: bold;">35.5M</span>  {{checkLang?"Likes":'اعجاب'}}</span></span>
+          </span>
+        </div>
+      </div>
+    <div class="continerBtnFollow row mx-1 mt-2" style="z-index: 15;">
+        <button  (click)="OpenWebsite('https://www.tiktok.com/@rpmcar');this.SocailForm.controls['ticktok'].setValue(true)"  class="btn  FollowUsBtnTickTook">{{checkLang? 'Follow Now!' :' تابعنا الان  !'  }}<i class="fa-brands fa-tiktok mx-2"></i></button>
+      </div>
+    
+    </div>
+    <!-- <div id="rssTick"></div> -->
+      </div>
+    </div>
+    <div class="module-border-wrap MMobile col-lg-4 col-md-4 col-sm-12 mt-2 mraginInM MWidth DeskD-none" hidden style="position: relative;">
+      <img src="/assets/socailImages/google.webp" width="80" class="instaIcon" alt="">
+      <div class="instaGoogle">
+      
+    <div class="row Details mt-2">
+      <!-- <div class="col-4">
+        <img src="/assets/socailImages/TickTook.jpeg" width="80" class="rounderSnap" alt="">
+      </div> -->
+      <div class="col-12">
+      <div class="Name mt-2 p-2">
+        <span> 
+    
+    
+RPM Rent a Car - Abu Hail Branch
+ <span><div style="display: inline;" class="x9f619 xjbqb8w x78zum5 x168nmei x13lgxp2 x5pf9jr xo71vjh x1gslohp x1i64zmx x1n2onr6 x1plvlek xryxfnj x1c4vz4f x2lah0s xdt5ytf xqjyukv x1qjc9v5 x1oa3qoh x1nhvcw1"><svg aria-label="Verified" class="x1lliihq x1n2onr6 iconVerfiy" fill="rgb(0, 149, 246)" height="18" role="img" viewBox="0 0 40 40" width="18"><title>Verified</title><path d="M19.998 3.094 14.638 0l-2.972 5.15H5.432v6.354L0 14.64 3.094 20 0 25.359l5.432 3.137v5.905h5.975L14.638 40l5.36-3.094L25.358 40l3.232-5.6h6.162v-6.01L40 25.359 36.905 20 40 14.641l-5.248-3.03v-6.46h-6.419L25.358 0l-5.36 3.094Zm7.415 11.225 2.254 2.287-11.43 11.5-6.835-6.93 2.244-2.258 4.587 4.581 9.18-9.18Z" fill-rule="evenodd"></path></svg></div></span>
+          <!-- <span class="followers"><span style="font-weight: bold;">3.2M </span>Followers <span><span style="font-weight: bold;">35.5M</span>  Likes</span></span> -->
+          </span>
+        </div>
+      </div>
+    <div class="continerBtnFollow row mx-1 mt-2" style="z-index: 15;">
+        <button  (click)="OpenWebsite('https://www.google.com/search?client=ms-android-xiaomi-terr1-rso2&sca_esv=91e3e3360bc36966&sxsrf=ADLYWIIwyxh_8VNmfepluD5OLo2qNT727Q:1726155979757&q=rpm+rent+a+car+reviews&uds=ADvngMhnrUOoVTvk7ce-7X150YPoVEO6gSIwDTlxzCTKW0VxyhWIrnDXu16OEcyR02_JPckUu8HzeKetYhT5f9EC3oOqHg7COlXNb62y2TVq6D21e7SiFxnN_0NNl59Sw_17bVSXiFFscyXClJwKjf8U-iU5VHI2FKCNKT4z06lzvA60Qsu-fz16C0bBkAPG6hfLeP2djUEHljhhnTA11eHLov_vR4vY3bG32N0vs5inIKrd6bz1JYxsqZPfPzjMXt0A0IWZFJEudHTgrGYxnkC63vOU6w1QEi5zkYjpiVaiFJIvGYv1f4vR0SERalG8n1NeGeYzpOIJeZRIMiRmoV_A3R04pxU4qqYRC-x0tzDhm1Y9nlk0j_WQyT9Q6VnKp96JbTl0n2JliXdGEgSFh0iCTnqLfxXsRYD1iI7kYhJ6rZ53PBes2r4&si=ACC90nzZwgO0P4Qu3-A0NldYnwAKwrAmvjJXmiihL2mEqps3A4ITW03vM3Ha3JJl945BpA74RHUEXwDQnPZRQwvHlU19R2-oKG1-QNPABKSZPsD2e2-LFfNB2Kkxqnf8_shCuEBppnxX&sa=X&ved=2ahUKEwiCgICQ4L2IAxV-BtsEHSEjEXAQk8gLegQIIBAB&ictx=1&biw=393&bih=767&dpr=2.75');this.SocailForm.controls['google'].setValue(true)" class="btn  FollowUsBtnGoogle">{{checkLang? 'Review' :'تقييم'}}!<i class="fa-brands fa-google mx-2"></i></button>
+      </div>
+    
+    </div>
+    <!-- <div id="rssGoogle"></div> -->
+      </div>
+    </div>
+    
+    </div>
+      </div>
+
+      <div class="container DeskMarginLast">
+      <div class="row">
+        <div class="module-border-wrap MMobile col-lg-4 col-md-4 col-sm-12 mt-2 MWidth dnone" hidden style="position: relative;">
+            <img src="/assets/socailImages/google.webp" width="80" class="instaIcon" alt="">
+            <div class="instaGoogle">
+            
+          <div class="row Details mt-2">
+            <!-- <div class="col-4">
+              <img src="/assets/socailImages/TickTook.jpeg" width="80" class="rounderSnap" alt="">
+            </div> -->
+            <div class="col-12">
+            <div class="Name mt-2 p-2">
+              <span> 
+          
+          
+RPM Rent a Car - Abu Hail Branch
+       <span><div style="display: inline;" class="x9f619 xjbqb8w x78zum5 x168nmei x13lgxp2 x5pf9jr xo71vjh x1gslohp x1i64zmx x1n2onr6 x1plvlek xryxfnj x1c4vz4f x2lah0s xdt5ytf xqjyukv x1qjc9v5 x1oa3qoh x1nhvcw1"><svg aria-label="Verified" class="x1lliihq x1n2onr6 iconVerfiy" fill="rgb(0, 149, 246)" height="18" role="img" viewBox="0 0 40 40" width="18"><title>Verified</title><path d="M19.998 3.094 14.638 0l-2.972 5.15H5.432v6.354L0 14.64 3.094 20 0 25.359l5.432 3.137v5.905h5.975L14.638 40l5.36-3.094L25.358 40l3.232-5.6h6.162v-6.01L40 25.359 36.905 20 40 14.641l-5.248-3.03v-6.46h-6.419L25.358 0l-5.36 3.094Zm7.415 11.225 2.254 2.287-11.43 11.5-6.835-6.93 2.244-2.258 4.587 4.581 9.18-9.18Z" fill-rule="evenodd"></path></svg></div></span>
+                <!-- <span class="followers"><span style="font-weight: bold;">3.2M </span>Followers <span><span style="font-weight: bold;">35.5M</span>  Likes</span></span> -->
+                </span>
+              </div>
+            </div>
+          <div class="continerBtnFollow row mx-1 mt-2" style="z-index: 15;">
+              <button  (click)="OpenWebsite('https://www.google.com/search?client=ms-android-xiaomi-terr1-rso2&sca_esv=91e3e3360bc36966&sxsrf=ADLYWIIwyxh_8VNmfepluD5OLo2qNT727Q:1726155979757&q=rpm+rent+a+car+reviews&uds=ADvngMhnrUOoVTvk7ce-7X150YPoVEO6gSIwDTlxzCTKW0VxyhWIrnDXu16OEcyR02_JPckUu8HzeKetYhT5f9EC3oOqHg7COlXNb62y2TVq6D21e7SiFxnN_0NNl59Sw_17bVSXiFFscyXClJwKjf8U-iU5VHI2FKCNKT4z06lzvA60Qsu-fz16C0bBkAPG6hfLeP2djUEHljhhnTA11eHLov_vR4vY3bG32N0vs5inIKrd6bz1JYxsqZPfPzjMXt0A0IWZFJEudHTgrGYxnkC63vOU6w1QEi5zkYjpiVaiFJIvGYv1f4vR0SERalG8n1NeGeYzpOIJeZRIMiRmoV_A3R04pxU4qqYRC-x0tzDhm1Y9nlk0j_WQyT9Q6VnKp96JbTl0n2JliXdGEgSFh0iCTnqLfxXsRYD1iI7kYhJ6rZ53PBes2r4&si=ACC90nzZwgO0P4Qu3-A0NldYnwAKwrAmvjJXmiihL2mEqps3A4ITW03vM3Ha3JJl945BpA74RHUEXwDQnPZRQwvHlU19R2-oKG1-QNPABKSZPsD2e2-LFfNB2Kkxqnf8_shCuEBppnxX&sa=X&ved=2ahUKEwiCgICQ4L2IAxV-BtsEHSEjEXAQk8gLegQIIBAB&ictx=1&biw=393&bih=767&dpr=2.75');this.SocailForm.controls['google'].setValue(true)" class="btn  FollowUsBtnGoogle">{{checkLang? 'Review' :'تقييم'}}!<i class="fa-brands fa-google mx-2"></i></button>
+            </div>
+          
+          </div>
+          <!-- <div id="rssGoogle"></div> -->
+            </div>
+          </div>
+          
+          <!-- new SOcial media Icons  -->
+          <div class="col-12">
+            <div class="main " style="align-items: center;">     
+<div class="social-login-icons">
+  <div class="socialcontainer" hidden>
+    <div class="icon social-icon-1-1">
+      <svg
+        viewBox="0 0 512 512"
+        height="1.7em"
+        xmlns="http://www.w3.org/2000/svg"
+        class="svgIcontwit"
+        fill="white"
+      >
+        <path
+          d="M389.2 48h70.6L305.6 224.2 487 464H345L233.7 318.6 106.5 464H35.8L200.7 275.5 26.8 48H172.4L272.9 180.9 389.2 48zM364.4 421.8h39.1L151.1 88h-42L364.4 421.8z"
+        ></path>
+      </svg>
+    </div>
+    <div class="social-icon-1">
+      <svg
+        viewBox="0 0 512 512"
+        height="1.7em"
+        xmlns="http://www.w3.org/2000/svg"
+        class="svgIcontwit"
+        fill="white"
+      >
+        <path
+          d="M389.2 48h70.6L305.6 224.2 487 464H345L233.7 318.6 106.5 464H35.8L200.7 275.5 26.8 48H172.4L272.9 180.9 389.2 48zM364.4 421.8h39.1L151.1 88h-42L364.4 421.8z"
+        ></path>
+      </svg>
+    </div>
+  </div>
+  <div class="socialcontainer" [ngClass]="this.SocailForm.controls['insta'].value ? 'ActiveS' :''">
+    <div class="icon social-icon-2-2">
+      
+      <svg
+        fill="white"
+        class="svgIcon SvgSocialIcons"
+        viewBox="0 0 448 512"
+        height="1.5em"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <path
+          d="M224.1 141c-63.6 0-114.9 51.3-114.9 114.9s51.3 114.9 114.9 114.9S339 319.5 339 255.9 287.7 141 224.1 141zm0 189.6c-41.1 0-74.7-33.5-74.7-74.7s33.5-74.7 74.7-74.7 74.7 33.5 74.7 74.7-33.6 74.7-74.7 74.7zm146.4-194.3c0 14.9-12 26.8-26.8 26.8-14.9 0-26.8-12-26.8-26.8s12-26.8 26.8-26.8 26.8 12 26.8 26.8zm76.1 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM398.8 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z"
+        ></path>
+      </svg>
+    </div>
+    <div class="social-icon-2">
+      <svg
+        fill="white"
+        class="svgIcon SvgSocialIcons"
+        viewBox="0 0 448 512"
+        height="1.5em"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <path
+          d="M224.1 141c-63.6 0-114.9 51.3-114.9 114.9s51.3 114.9 114.9 114.9S339 319.5 339 255.9 287.7 141 224.1 141zm0 189.6c-41.1 0-74.7-33.5-74.7-74.7s33.5-74.7 74.7-74.7 74.7 33.5 74.7 74.7-33.6 74.7-74.7 74.7zm146.4-194.3c0 14.9-12 26.8-26.8 26.8-14.9 0-26.8-12-26.8-26.8s12-26.8 26.8-26.8 26.8 12 26.8 26.8zm76.1 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM398.8 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z"
+        ></path>
+      </svg>
+    </div>
+  </div>
+  <div class="socialcontainer"[ngClass]="this.SocailForm.controls['snapChat'].value ? 'ActiveS' :''" >
+    <div class="icon social-icon-3-3">
+      <svg fill="white"
+      class="svgIcon SvgSocialIcons"
+    
+      height="1.5em"
+
+       viewBox="0 0 48 48" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+        <title>Snapchat</title>
+        <g id="Icon/Social/snapchat-black" stroke="black" stroke-width="2" fill="none" fill-rule="evenodd">
+            <path d="M24.1978264,37.8555472 C24.1169208,37.8555472 24.0378264,37.853434 23.9584302,37.8495094 C23.9077132,37.853434 23.854883,37.8555472 23.8017509,37.8555472 C21.9454491,37.8555472 20.7539019,37.0102642 19.6016,36.1924528 C18.8061283,35.6282264 18.0553358,35.0953962 17.1708075,34.9477736 C16.7391094,34.8762264 16.3095245,34.8396981 15.8941283,34.8396981 C15.1463547,34.8396981 14.5564679,34.9556226 14.1253736,35.0401509 C13.8636377,35.0914717 13.6378264,35.1355472 13.4660528,35.1355472 C13.2867321,35.1355472 13.092317,35.0966038 13.0080906,34.8070943 C12.9344302,34.5562264 12.8816,34.3135094 12.8305811,34.0780377 C12.6989585,33.4730566 12.6053736,33.1011321 12.3529962,33.0621887 C9.40839245,32.605434 8.56582642,31.9832453 8.37775094,31.5415849 C8.35118491,31.4784906 8.33609057,31.4150943 8.33246792,31.3523019 C8.32310943,31.1826415 8.4426566,31.0329057 8.6096,31.0057358 C13.1357887,30.2573585 15.1656755,25.6140377 15.2499019,25.4169057 C15.252317,25.4114717 15.2547321,25.4063396 15.2571472,25.4006038 C15.5342792,24.837283 15.588317,24.3482264 15.4189585,23.9473208 C15.1086189,23.2125283 14.0951849,22.8895094 13.4246943,22.6760755 C13.2607698,22.6238491 13.1049962,22.5746415 12.9824302,22.5260377 C11.6444679,21.9950189 11.5327698,21.4498113 11.5856,21.1720755 C11.6752604,20.6990189 12.3052981,20.3690566 12.814883,20.3690566 C12.9546566,20.3690566 13.0778264,20.3938113 13.1813736,20.4424151 C13.7833358,20.7255849 14.3258264,20.8686792 14.7940528,20.8686792 C15.4406943,20.8686792 15.7229585,20.5960755 15.7573736,20.5601509 C15.7410717,20.2528302 15.7205434,19.9316226 15.7000151,19.6001509 C15.5647698,17.4522264 15.3981283,14.7835472 16.0749585,13.2599245 C18.1039396,8.69358491 22.4067321,8.33886792 23.6770717,8.33886792 C23.7099774,8.33886792 24.2343547,8.33313208 24.2343547,8.33313208 L24.3095245,8.33283019 C25.582883,8.33283019 29.895034,8.68845283 31.9255245,13.2575094 C32.6026566,14.781434 32.4348075,17.4528302 32.300166,19.5989434 L32.2944302,19.6922264 C32.2757132,19.9910943 32.2576,20.2815094 32.2425057,20.5598491 C32.2748075,20.5927547 32.5344302,20.8436226 33.1209962,20.866566 L33.1216,20.866566 C33.5671849,20.8493585 34.0791849,20.706566 34.6412981,20.4424151 C34.8061283,20.3651321 34.9890717,20.3491321 35.1134491,20.3491321 C35.3036377,20.3491321 35.4965434,20.3859623 35.6565434,20.4529811 L35.6662038,20.4569057 C36.1208453,20.6184151 36.4185057,20.9384151 36.4251472,21.2726038 C36.430883,21.5871698 36.1914868,22.0605283 35.0177509,22.5260377 C34.8960906,22.5740377 34.740317,22.6235472 34.5754868,22.6760755 C33.9040906,22.8898113 32.8915623,23.2125283 32.5812226,23.9470189 C32.4115623,24.3479245 32.4659019,24.8366792 32.743034,25.4003019 C32.7451472,25.4060377 32.7478642,25.4111698 32.7502792,25.4169057 C32.8342038,25.6137358 34.8622792,30.2558491 39.3905811,31.0051321 C39.5578264,31.0326038 39.6770717,31.1823396 39.6680151,31.352 C39.6640906,31.4156981 39.6489962,31.48 39.6218264,31.5421887 C39.4349585,31.9805283 38.5929962,32.6024151 35.6474868,33.0591698 C35.406883,33.0963019 35.3136,33.4108679 35.1702038,34.0710943 C35.1176755,34.3110943 35.0648453,34.5468679 34.9920906,34.7950189 C34.9292981,35.0102642 34.7955623,35.1110943 34.5706566,35.1110943 L34.5341283,35.1110943 C34.3783547,35.1110943 34.156166,35.0830189 33.8751094,35.0277736 C33.3763925,34.9299623 32.8176,34.8396981 32.1060528,34.8396981 C31.6906566,34.8396981 31.2607698,34.8762264 30.8287698,34.9477736 C29.9451472,35.0953962 29.1949585,35.6273208 28.4009962,36.1906415 C27.2465811,37.0102642 26.0547321,37.8555472 24.1978264,37.8555472" id="Icon" fill="white"></path>
+        </g>
+    </svg>
+    </div>
+    <div class="social-icon-3">
+      <svg   class="svgIcon SvgSocialIcons"
+      height="1.7em" viewBox="0 0 48 48"  version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+        <title>Snapchat</title>
+        <g id="Icon/Social/snapchat-black" stroke="black" stroke-width="2" fill="none" fill-rule="evenodd">
+            <path d="M24.1978264,37.8555472 C24.1169208,37.8555472 24.0378264,37.853434 23.9584302,37.8495094 C23.9077132,37.853434 23.854883,37.8555472 23.8017509,37.8555472 C21.9454491,37.8555472 20.7539019,37.0102642 19.6016,36.1924528 C18.8061283,35.6282264 18.0553358,35.0953962 17.1708075,34.9477736 C16.7391094,34.8762264 16.3095245,34.8396981 15.8941283,34.8396981 C15.1463547,34.8396981 14.5564679,34.9556226 14.1253736,35.0401509 C13.8636377,35.0914717 13.6378264,35.1355472 13.4660528,35.1355472 C13.2867321,35.1355472 13.092317,35.0966038 13.0080906,34.8070943 C12.9344302,34.5562264 12.8816,34.3135094 12.8305811,34.0780377 C12.6989585,33.4730566 12.6053736,33.1011321 12.3529962,33.0621887 C9.40839245,32.605434 8.56582642,31.9832453 8.37775094,31.5415849 C8.35118491,31.4784906 8.33609057,31.4150943 8.33246792,31.3523019 C8.32310943,31.1826415 8.4426566,31.0329057 8.6096,31.0057358 C13.1357887,30.2573585 15.1656755,25.6140377 15.2499019,25.4169057 C15.252317,25.4114717 15.2547321,25.4063396 15.2571472,25.4006038 C15.5342792,24.837283 15.588317,24.3482264 15.4189585,23.9473208 C15.1086189,23.2125283 14.0951849,22.8895094 13.4246943,22.6760755 C13.2607698,22.6238491 13.1049962,22.5746415 12.9824302,22.5260377 C11.6444679,21.9950189 11.5327698,21.4498113 11.5856,21.1720755 C11.6752604,20.6990189 12.3052981,20.3690566 12.814883,20.3690566 C12.9546566,20.3690566 13.0778264,20.3938113 13.1813736,20.4424151 C13.7833358,20.7255849 14.3258264,20.8686792 14.7940528,20.8686792 C15.4406943,20.8686792 15.7229585,20.5960755 15.7573736,20.5601509 C15.7410717,20.2528302 15.7205434,19.9316226 15.7000151,19.6001509 C15.5647698,17.4522264 15.3981283,14.7835472 16.0749585,13.2599245 C18.1039396,8.69358491 22.4067321,8.33886792 23.6770717,8.33886792 C23.7099774,8.33886792 24.2343547,8.33313208 24.2343547,8.33313208 L24.3095245,8.33283019 C25.582883,8.33283019 29.895034,8.68845283 31.9255245,13.2575094 C32.6026566,14.781434 32.4348075,17.4528302 32.300166,19.5989434 L32.2944302,19.6922264 C32.2757132,19.9910943 32.2576,20.2815094 32.2425057,20.5598491 C32.2748075,20.5927547 32.5344302,20.8436226 33.1209962,20.866566 L33.1216,20.866566 C33.5671849,20.8493585 34.0791849,20.706566 34.6412981,20.4424151 C34.8061283,20.3651321 34.9890717,20.3491321 35.1134491,20.3491321 C35.3036377,20.3491321 35.4965434,20.3859623 35.6565434,20.4529811 L35.6662038,20.4569057 C36.1208453,20.6184151 36.4185057,20.9384151 36.4251472,21.2726038 C36.430883,21.5871698 36.1914868,22.0605283 35.0177509,22.5260377 C34.8960906,22.5740377 34.740317,22.6235472 34.5754868,22.6760755 C33.9040906,22.8898113 32.8915623,23.2125283 32.5812226,23.9470189 C32.4115623,24.3479245 32.4659019,24.8366792 32.743034,25.4003019 C32.7451472,25.4060377 32.7478642,25.4111698 32.7502792,25.4169057 C32.8342038,25.6137358 34.8622792,30.2558491 39.3905811,31.0051321 C39.5578264,31.0326038 39.6770717,31.1823396 39.6680151,31.352 C39.6640906,31.4156981 39.6489962,31.48 39.6218264,31.5421887 C39.4349585,31.9805283 38.5929962,32.6024151 35.6474868,33.0591698 C35.406883,33.0963019 35.3136,33.4108679 35.1702038,34.0710943 C35.1176755,34.3110943 35.0648453,34.5468679 34.9920906,34.7950189 C34.9292981,35.0102642 34.7955623,35.1110943 34.5706566,35.1110943 L34.5341283,35.1110943 C34.3783547,35.1110943 34.156166,35.0830189 33.8751094,35.0277736 C33.3763925,34.9299623 32.8176,34.8396981 32.1060528,34.8396981 C31.6906566,34.8396981 31.2607698,34.8762264 30.8287698,34.9477736 C29.9451472,35.0953962 29.1949585,35.6273208 28.4009962,36.1906415 C27.2465811,37.0102642 26.0547321,37.8555472 24.1978264,37.8555472" id="Icon" fill="white"></path>
+        </g>
+    </svg>
+    </div>
+  </div>
+  <div class="socialcontainer" [ngClass]="this.SocailForm.controls['ticktok'].value ? 'ActiveS' :''">
+    <div class="icon social-icon-4-4">
+      <svg  class="SvgSocialIcons"  height="1.7em" viewBox="0 0 48 48" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+        <title>Tiktok</title>
+        <g id="Icon/Social/tiktok-black" stroke="black" stroke-width="2" fill="none" fill-rule="evenodd">
+            <path d="M38.0766847,15.8542954 C36.0693906,15.7935177 34.2504839,14.8341149 32.8791434,13.5466056 C32.1316475,12.8317108 31.540171,11.9694126 31.1415066,11.0151329 C30.7426093,10.0603874 30.5453728,9.03391952 30.5619062,8 L24.9731521,8 L24.9731521,28.8295196 C24.9731521,32.3434487 22.8773693,34.4182737 20.2765028,34.4182737 C19.6505623,34.4320127 19.0283477,34.3209362 18.4461858,34.0908659 C17.8640239,33.8612612 17.3337909,33.5175528 16.8862248,33.0797671 C16.4386588,32.6422142 16.0833071,32.1196657 15.8404292,31.5426268 C15.5977841,30.9658208 15.4727358,30.3459348 15.4727358,29.7202272 C15.4727358,29.0940539 15.5977841,28.4746337 15.8404292,27.8978277 C16.0833071,27.3207888 16.4386588,26.7980074 16.8862248,26.3604545 C17.3337909,25.9229017 17.8640239,25.5791933 18.4461858,25.3491229 C19.0283477,25.1192854 19.6505623,25.0084418 20.2765028,25.0219479 C20.7939283,25.0263724 21.3069293,25.1167239 21.794781,25.2902081 L21.794781,19.5985278 C21.2957518,19.4900128 20.7869423,19.436221 20.2765028,19.4380839 C18.2431278,19.4392483 16.2560928,20.0426009 14.5659604,21.1729264 C12.875828,22.303019 11.5587449,23.9090873 10.7814424,25.7878401 C10.003907,27.666593 9.80084889,29.7339663 10.1981162,31.7275214 C10.5953834,33.7217752 11.5748126,35.5530237 13.0129853,36.9904978 C14.4509252,38.4277391 16.2828722,39.4064696 18.277126,39.8028054 C20.2711469,40.1991413 22.3382874,39.9951517 24.2163416,39.2169177 C26.0948616,38.4384508 27.7002312,37.1209021 28.8296253,35.4300711 C29.9592522,33.7397058 30.5619062,31.7522051 30.5619062,29.7188301 L30.5619062,18.8324027 C32.7275484,20.3418321 35.3149087,21.0404263 38.0766847,21.0867664 L38.0766847,15.8542954 Z" id="Fill-1" fill="#ffff"></path>
+        </g>
+    </svg>
+   
+    </div>
+    <div class="social-icon-4">
+      <svg  class="SvgSocialIcons"  height="1.6em"viewBox="0 0 48 48" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+        <title>Tiktok</title>
+        <g id="Icon/Social/tiktok-black" stroke="black" stroke-width="3" fill="none" fill-rule="evenodd">
+            <path d="M38.0766847,15.8542954 C36.0693906,15.7935177 34.2504839,14.8341149 32.8791434,13.5466056 C32.1316475,12.8317108 31.540171,11.9694126 31.1415066,11.0151329 C30.7426093,10.0603874 30.5453728,9.03391952 30.5619062,8 L24.9731521,8 L24.9731521,28.8295196 C24.9731521,32.3434487 22.8773693,34.4182737 20.2765028,34.4182737 C19.6505623,34.4320127 19.0283477,34.3209362 18.4461858,34.0908659 C17.8640239,33.8612612 17.3337909,33.5175528 16.8862248,33.0797671 C16.4386588,32.6422142 16.0833071,32.1196657 15.8404292,31.5426268 C15.5977841,30.9658208 15.4727358,30.3459348 15.4727358,29.7202272 C15.4727358,29.0940539 15.5977841,28.4746337 15.8404292,27.8978277 C16.0833071,27.3207888 16.4386588,26.7980074 16.8862248,26.3604545 C17.3337909,25.9229017 17.8640239,25.5791933 18.4461858,25.3491229 C19.0283477,25.1192854 19.6505623,25.0084418 20.2765028,25.0219479 C20.7939283,25.0263724 21.3069293,25.1167239 21.794781,25.2902081 L21.794781,19.5985278 C21.2957518,19.4900128 20.7869423,19.436221 20.2765028,19.4380839 C18.2431278,19.4392483 16.2560928,20.0426009 14.5659604,21.1729264 C12.875828,22.303019 11.5587449,23.9090873 10.7814424,25.7878401 C10.003907,27.666593 9.80084889,29.7339663 10.1981162,31.7275214 C10.5953834,33.7217752 11.5748126,35.5530237 13.0129853,36.9904978 C14.4509252,38.4277391 16.2828722,39.4064696 18.277126,39.8028054 C20.2711469,40.1991413 22.3382874,39.9951517 24.2163416,39.2169177 C26.0948616,38.4384508 27.7002312,37.1209021 28.8296253,35.4300711 C29.9592522,33.7397058 30.5619062,31.7522051 30.5619062,29.7188301 L30.5619062,18.8324027 C32.7275484,20.3418321 35.3149087,21.0404263 38.0766847,21.0867664 L38.0766847,15.8542954 Z" id="Fill-1" fill="#ffff"></path>
+        </g>
+    </svg>
+    </div>
+  </div>
+</div>
+</div>
+</div>
+
+<!-- end New Social media new  -->
+
+
+    <div class="col-md-6 col-lg-6 col-sm-12" hidden>
+    <div class="main mt-2" style="align-items: center;">
+      <div class="up" [lang]="checkLang?'en':'ar'">
+        <button class="card1"[ngClass]="this.SocailForm.controls['insta'].value ? 'card1Active' :''">
+          <svg class="instagram" fill-rule="nonzero" height="30px" width="30px" viewBox="0,0,256,256"
+            xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg">
+            <g style="mix-blend-mode: normal" text-anchor="none" font-size="none" font-weight="none" font-family="none"
+              stroke-dashoffset="0" stroke-dasharray="" stroke-miterlimit="10" stroke-linejoin="miter" stroke-linecap="butt"
+              stroke-width="1" stroke="none" fill-rule="nonzero">
+              <g transform="scale(8,8)">
+                <path
+                  d="M11.46875,5c-3.55078,0 -6.46875,2.91406 -6.46875,6.46875v9.0625c0,3.55078 2.91406,6.46875 6.46875,6.46875h9.0625c3.55078,0 6.46875,-2.91406 6.46875,-6.46875v-9.0625c0,-3.55078 -2.91406,-6.46875 -6.46875,-6.46875zM11.46875,7h9.0625c2.47266,0 4.46875,1.99609 4.46875,4.46875v9.0625c0,2.47266 -1.99609,4.46875 -4.46875,4.46875h-9.0625c-2.47266,0 -4.46875,-1.99609 -4.46875,-4.46875v-9.0625c0,-2.47266 1.99609,-4.46875 4.46875,-4.46875zM21.90625,9.1875c-0.50391,0 -0.90625,0.40234 -0.90625,0.90625c0,0.50391 0.40234,0.90625 0.90625,0.90625c0.50391,0 0.90625,-0.40234 0.90625,-0.90625c0,-0.50391 -0.40234,-0.90625 -0.90625,-0.90625zM16,10c-3.30078,0 -6,2.69922 -6,6c0,3.30078 2.69922,6 6,6c3.30078,0 6,-2.69922 6,-6c0,-3.30078 -2.69922,-6 -6,-6zM16,12c2.22266,0 4,1.77734 4,4c0,2.22266 -1.77734,4 -4,4c-2.22266,0 -4,-1.77734 -4,-4c0,-2.22266 1.77734,-4 4,-4z">
+                </path>
+              </g>
+            </g>
+          </svg>
+        </button>
+        <button class="card2" [ngClass]="this.SocailForm.controls['snapChat'].value ? 'card2Active' :''">
+          <svg width="35px" height="35px" viewBox="0 0 48 48" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+            <title>Snapchat</title>
+            <g id="Icon/Social/snapchat-black" stroke="yellow" stroke-width="2" fill="none" fill-rule="evenodd">
+                <path d="M24.1978264,37.8555472 C24.1169208,37.8555472 24.0378264,37.853434 23.9584302,37.8495094 C23.9077132,37.853434 23.854883,37.8555472 23.8017509,37.8555472 C21.9454491,37.8555472 20.7539019,37.0102642 19.6016,36.1924528 C18.8061283,35.6282264 18.0553358,35.0953962 17.1708075,34.9477736 C16.7391094,34.8762264 16.3095245,34.8396981 15.8941283,34.8396981 C15.1463547,34.8396981 14.5564679,34.9556226 14.1253736,35.0401509 C13.8636377,35.0914717 13.6378264,35.1355472 13.4660528,35.1355472 C13.2867321,35.1355472 13.092317,35.0966038 13.0080906,34.8070943 C12.9344302,34.5562264 12.8816,34.3135094 12.8305811,34.0780377 C12.6989585,33.4730566 12.6053736,33.1011321 12.3529962,33.0621887 C9.40839245,32.605434 8.56582642,31.9832453 8.37775094,31.5415849 C8.35118491,31.4784906 8.33609057,31.4150943 8.33246792,31.3523019 C8.32310943,31.1826415 8.4426566,31.0329057 8.6096,31.0057358 C13.1357887,30.2573585 15.1656755,25.6140377 15.2499019,25.4169057 C15.252317,25.4114717 15.2547321,25.4063396 15.2571472,25.4006038 C15.5342792,24.837283 15.588317,24.3482264 15.4189585,23.9473208 C15.1086189,23.2125283 14.0951849,22.8895094 13.4246943,22.6760755 C13.2607698,22.6238491 13.1049962,22.5746415 12.9824302,22.5260377 C11.6444679,21.9950189 11.5327698,21.4498113 11.5856,21.1720755 C11.6752604,20.6990189 12.3052981,20.3690566 12.814883,20.3690566 C12.9546566,20.3690566 13.0778264,20.3938113 13.1813736,20.4424151 C13.7833358,20.7255849 14.3258264,20.8686792 14.7940528,20.8686792 C15.4406943,20.8686792 15.7229585,20.5960755 15.7573736,20.5601509 C15.7410717,20.2528302 15.7205434,19.9316226 15.7000151,19.6001509 C15.5647698,17.4522264 15.3981283,14.7835472 16.0749585,13.2599245 C18.1039396,8.69358491 22.4067321,8.33886792 23.6770717,8.33886792 C23.7099774,8.33886792 24.2343547,8.33313208 24.2343547,8.33313208 L24.3095245,8.33283019 C25.582883,8.33283019 29.895034,8.68845283 31.9255245,13.2575094 C32.6026566,14.781434 32.4348075,17.4528302 32.300166,19.5989434 L32.2944302,19.6922264 C32.2757132,19.9910943 32.2576,20.2815094 32.2425057,20.5598491 C32.2748075,20.5927547 32.5344302,20.8436226 33.1209962,20.866566 L33.1216,20.866566 C33.5671849,20.8493585 34.0791849,20.706566 34.6412981,20.4424151 C34.8061283,20.3651321 34.9890717,20.3491321 35.1134491,20.3491321 C35.3036377,20.3491321 35.4965434,20.3859623 35.6565434,20.4529811 L35.6662038,20.4569057 C36.1208453,20.6184151 36.4185057,20.9384151 36.4251472,21.2726038 C36.430883,21.5871698 36.1914868,22.0605283 35.0177509,22.5260377 C34.8960906,22.5740377 34.740317,22.6235472 34.5754868,22.6760755 C33.9040906,22.8898113 32.8915623,23.2125283 32.5812226,23.9470189 C32.4115623,24.3479245 32.4659019,24.8366792 32.743034,25.4003019 C32.7451472,25.4060377 32.7478642,25.4111698 32.7502792,25.4169057 C32.8342038,25.6137358 34.8622792,30.2558491 39.3905811,31.0051321 C39.5578264,31.0326038 39.6770717,31.1823396 39.6680151,31.352 C39.6640906,31.4156981 39.6489962,31.48 39.6218264,31.5421887 C39.4349585,31.9805283 38.5929962,32.6024151 35.6474868,33.0591698 C35.406883,33.0963019 35.3136,33.4108679 35.1702038,34.0710943 C35.1176755,34.3110943 35.0648453,34.5468679 34.9920906,34.7950189 C34.9292981,35.0102642 34.7955623,35.1110943 34.5706566,35.1110943 L34.5341283,35.1110943 C34.3783547,35.1110943 34.156166,35.0830189 33.8751094,35.0277736 C33.3763925,34.9299623 32.8176,34.8396981 32.1060528,34.8396981 C31.6906566,34.8396981 31.2607698,34.8762264 30.8287698,34.9477736 C29.9451472,35.0953962 29.1949585,35.6273208 28.4009962,36.1906415 C27.2465811,37.0102642 26.0547321,37.8555472 24.1978264,37.8555472" id="Icon" fill="white"></path>
+            </g>
+        </svg>
+        </button>
+      </div>
+      <div class="down"[lang]="checkLang?'en':'ar'">
+        <button class="card3" [ngClass]="this.SocailForm.controls['ticktok'].value ? 'card3Active' :''"> 
+          <svg width="35px" height="35px" viewBox="0 0 48 48" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+            <title>Tiktok</title>
+            <g id="Icon/Social/tiktok-black" stroke="#12e2e2" stroke-width="2" fill="none" fill-rule="evenodd">
+                <path d="M38.0766847,15.8542954 C36.0693906,15.7935177 34.2504839,14.8341149 32.8791434,13.5466056 C32.1316475,12.8317108 31.540171,11.9694126 31.1415066,11.0151329 C30.7426093,10.0603874 30.5453728,9.03391952 30.5619062,8 L24.9731521,8 L24.9731521,28.8295196 C24.9731521,32.3434487 22.8773693,34.4182737 20.2765028,34.4182737 C19.6505623,34.4320127 19.0283477,34.3209362 18.4461858,34.0908659 C17.8640239,33.8612612 17.3337909,33.5175528 16.8862248,33.0797671 C16.4386588,32.6422142 16.0833071,32.1196657 15.8404292,31.5426268 C15.5977841,30.9658208 15.4727358,30.3459348 15.4727358,29.7202272 C15.4727358,29.0940539 15.5977841,28.4746337 15.8404292,27.8978277 C16.0833071,27.3207888 16.4386588,26.7980074 16.8862248,26.3604545 C17.3337909,25.9229017 17.8640239,25.5791933 18.4461858,25.3491229 C19.0283477,25.1192854 19.6505623,25.0084418 20.2765028,25.0219479 C20.7939283,25.0263724 21.3069293,25.1167239 21.794781,25.2902081 L21.794781,19.5985278 C21.2957518,19.4900128 20.7869423,19.436221 20.2765028,19.4380839 C18.2431278,19.4392483 16.2560928,20.0426009 14.5659604,21.1729264 C12.875828,22.303019 11.5587449,23.9090873 10.7814424,25.7878401 C10.003907,27.666593 9.80084889,29.7339663 10.1981162,31.7275214 C10.5953834,33.7217752 11.5748126,35.5530237 13.0129853,36.9904978 C14.4509252,38.4277391 16.2828722,39.4064696 18.277126,39.8028054 C20.2711469,40.1991413 22.3382874,39.9951517 24.2163416,39.2169177 C26.0948616,38.4384508 27.7002312,37.1209021 28.8296253,35.4300711 C29.9592522,33.7397058 30.5619062,31.7522051 30.5619062,29.7188301 L30.5619062,18.8324027 C32.7275484,20.3418321 35.3149087,21.0404263 38.0766847,21.0867664 L38.0766847,15.8542954 Z" id="Fill-1" fill="#ffff"></path>
+            </g>
+        </svg>
+        </button>
+        <button  class="card4" [ngClass]="this.SocailForm.controls['google'].value ? 'card4Active' :''">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" height="24" class="gmail" width="24">
+            <path d="M6 12C6 15.3137 8.68629 18 12 18C14.6124 18 16.8349 16.3304 17.6586 14H12V10H21.8047V14H21.8C20.8734 18.5645 16.8379 22 12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C15.445 2 18.4831 3.742 20.2815 6.39318L17.0039 8.68815C15.9296 7.06812 14.0895 6 12 6C8.68629 6 6 8.68629 6 12Z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+</div>
+    </div>
+      </div>
+
+
+    </ng-template>
+
+
+    <div class="container">
+      @if (loader) {
+        <div class="mt-6" style="    display: flex; position: absolute;
+        position: absolute;
+    justify-content: center;
+    left: 50%;
+    top: 90%;
+      justify-content: center;">
+        
+          <div id="page">
+              <div id="container">
+                  <div id="ring"></div>
+                  <div id="ring"></div>
+                  <div id="ring"></div>
+                  <div id="ring"></div>
+                  <div id="h3">loading</div>
+              </div>
+            </div>  
+        </div>
+         
+      }
+        <h2 class="sec-tit text-center">
+            {{checkLang?"Participate and Win":"شارك واربح"}}  
+          </h2>
+          <br>
+          <br>
+
+      <!-- <button mat-raised-button (click)="isLinear = !isLinear" id="toggle-linear">
+        {{!isLinear ? 'Enable linear mode' : 'Disable linear mode'}}
+      </button> -->
+      <mat-stepper class="Socail " [linear]="isLinear" #stepper>
+        <mat-step [stepControl]="SocailForm">
+
+          <form [formGroup]="SocailForm">
+            <input type="checkbox" formControlName="insta" hidden>
+            <input type="checkbox" formControlName="snapChat" hidden>
+            <input type="checkbox" formControlName="ticktok" hidden>
+            <input type="checkbox" formControlName="google" hidden>
+
+            <ng-template matStepLabel>{{checkLang?'Follow Us':'متابعة'}}</ng-template>
+            <ng-container  [ngTemplateOutlet]="Socail" ></ng-container>
+            
+            <div class="row mt-5 justify-content-center mt-2">
+              <button style="width: fit-content;" mat-button matStepperNext (click)="submit()" class="nextBtnSlide btn"[ngClass]="!SocailForm.valid?'NotvalidBtn':''">    @if (isAuthenticated) {
+                {{checkLang ?"Submit":"الاشتراك"}}
+            }@else {
+                {{checkLang ?"Next" :"التالى" }}
+            }</button>
+            </div>
+          </form>
+        </mat-step>
+        @if (!isAuthenticated ) {
+            <mat-step [stepControl]="LoginForm"  [linear]="isLinear">
+                <form [formGroup]="LoginForm" class="container-fluid">
+                 
+                  <ng-template matStepLabel>{{checkLang? "SignIn":'تسجيل دخول'}}</ng-template>
+     <!-- <app-login-register [isSocial]="true"></app-login-register> -->
+     <app-register (RunSignCompAfterSucess)="OnRunSignCompAfterSucess($event)"   [isSocial]="true"></app-register>
+     <div class="row mt-5 justify-content-center mt-2">
+        @if (isAuthenticated) {
+            
+        
+        <button style="width: fit-content;" (click)="submit()" hidden id="" mat-button matStepperNext  class="nextBtnSlide btn" [ngClass]="!LoginForm.valid?'NotvalidBtn':''">
+          {{  checkLang ?"Submit":"الاشتراك"}}
+          
+      
+        </button>
+    }@else {
+        <button style="width: fit-content;" id="" hidden mat-button matStepperNext  class="nextBtnSlide btn" [ngClass]="!LoginForm.valid?'NotvalidBtn':''">
+        
+      
+            {{checkLang ?"Next" :"التالى" }}    </button>
+    }
+ 
+         
+      
+    
+      </div>
+                </form>
+              </mat-step>
+        }
+     
+       
+     
+        <mat-step>
+
+          <ng-template matStepLabel>{{checkLang ? "Done":'تم '}}</ng-template>
+          @if (loader) {
+            <div class="mt-6" style="    display: flex;
+          justify-content: center;">
+            
+              <div id="page">
+                  <div id="container">
+                      <div id="ring"></div>
+                      <div id="ring"></div>
+                      <div id="ring"></div>
+                      <div id="ring"></div>
+                      <div id="h3">loading</div>
+                  </div>
+                </div>  
+            </div>
+             
+          }  @else {
+            @if (submitStatus) {
+                <div class="row justify-content-center mt-2">
+                    <span style="display: flex;
+                justify-content: center;">   <img src="../../../assets/socailImages/correct.png" width="120" alt=""> </span>
+                    </div>
+                      <p class="row justify-content-center DoneClass mt-3 p-3" style="font-size: 1.5rem;">{{checkLang? 'You have successfully subscribed':'لقد تم دخول السحب  بنجاح'}} {{currentUser?currentUser.customerName?currentUser.customerName:'':'' }} <span class="text-center" style="font-size: 1rem;">{{checkLang? 'Your Register Mobile Is' :'الموبايل المسجل بالسحب' }} <span style="color: #ef1b28;direction: ltr;">{{customerRegReturend.mobile}}</span></span></p>
+              }@else {
+                <div class="row justify-content-center mt-2 p-3 ">
+                    <span style="display: flex;
+                justify-content: center;">   <img src="../../../assets/socailImages/incorrect.png" width="120" alt=""> </span>
+                    </div>
+                <p class="row justify-content-center DoneClass mt-3" style="font-size: 1.5rem;">{{checkLang? 'An error occurred while subscribing. Please speak to customer service.':'حدث خطأ اثناء الاشتراك يرجى التحدث مع خدمة العملاء'}} </p>
+    
+              }
+          }
+        
+      
+          <div class="row mt-5 justify-content-center">
+            <button [routerLink]="['/home']"   style="width: fit-content;" mat-button matStepperNext  class="nextBtnSlide  btn" >{{checkLang?"Back To home":'العودة الى الرئيسية'}}</button>
+          </div>
+          <div>
+            <!-- <button mat-button matStepperPrevious>Back</button>
+            <button mat-button (click)="stepper.reset()">Reset</button> -->
+          </div>
+        </mat-step>
+      </mat-stepper>
+    </div>
+
+    <br>
+    <br>

@@ -1,0 +1,38 @@
+
+
+<div class="block-27 text-center" >
+  <ul>
+    <li class="pointer mx-1" (click)="Pervious()"><a >&lt;</a></li>
+    <li class="mx-1 pointer" [ngClass]="First?'active':''" [id]="'Num'+num" (click)="onChange(num)"   *ngFor="let num of numberPagerArray let First=first"><span >{{num}}</span></li>
+    <li class="pointer mx-1" (click)="Next()" > <a>&gt;</a></li>
+  </ul>
+</div>
+<!-- <nav aria-label="Page navigation example  ">
+
+  <ul class="pagination row mt-4 justify-content-between">
+
+<div class="col-5">
+<div class="row" style="">
+
+    <div class="form-group row">
+      <li class="page-item  col-1 "(click)="Next()"  ><a class="fa-solid fa-square-caret-right" style="--fa-primary-color: #75a8ff; --fa-secondary-color: #070d18; font-size: 3rem;" aria-label="Previous"></a></li>
+      <div class="col-sm-5">
+        <input [(ngModel)]="PageProperties.pageNumber" (keyup.enter)="onEnter()" type="number"  max=10000 class="form-control mx-3" id="SizePerPage" placeholder="Current Page">
+      </div>
+      <li (click)="Pervious()" class="page-item col-1"><a class="fa-solid fa-square-caret-left" style="--fa-primary-color: #75a8ff; --fa-secondary-color: #070d18; font-size: 3rem;"  aria-label="Next"> </a></li>
+    </div>
+
+  </div>
+  </div>
+
+<li class="page-item ms-auto col-2 mt-2"><h6  style="color:#365f91;">Current Page: <span style="color: red;">100</span> </h6></li>
+<li class="page-item col-2 mt-2"><h6  style="color:#365f91;">Total Page: <span style="color: red;">{{BasePage.totalPages!}}</span> </h6></li>
+<li class="page-item col-2 mt-2"><h6  style="color:#365f91;">Total Items: <span style="color: red;">{{BasePage.totalItems}}</span> </h6></li>
+<li class="page-item  col-2 mt-2"><h6  style="color:#365f91;">Page Size: <span style="color: red;">{{BasePage.pageSize}}</span> </h6></li>
+<div class="neonText-LightPink">
+ TotalPage {{BasePage.totalPages!}}
+</div>
+
+  </ul>
+
+</nav> -->

@@ -1,0 +1,298 @@
+<ng-container *ngIf="avalibleCompetition">
+
+<div class="row">
+  <div class="col-md-7 col-sm-12 onlineShopContiner" style="z-index: 97;" >
+      <app-cart [invoiceCompetitionMaster]=" this._competitionService._InvoiceCompetitionMaster" 
+    (closingEventEmitter)="OnOpenCart()"
+       [ItemsNumber]="itemlength"></app-cart>
+  </div>
+</div>
+<!-- <div class="container">
+
+
+
+<div class="row justify-content-center">
+
+    @for( competition of competitionArray ; track competition; let i=$index;){
+ <div class="timer" *ngIf="(competition.timerObserv | async) as t;">
+            <h4> Count down timer </h4>
+            <span id="days"> {{t.daysToDday}} </span>Day(s)
+            <span id="hours"> {{t.hoursToDday}} </span>Hrs
+            <span id="minutes"> {{t.minutesToDday}} </span>Min
+            <span id="seconds"> {{t.secondsToDday}} </span>S
+        </div>
+        
+    
+      <div   aria-label="3 / 6"
+     class="swiper-slide sliderReveal swiper-slide-visible swiper-slide-active col-md-5 col-sm-12 m-3 carBoxContainer"
+     [lang]="checkLang?'en':'ar'"
+    style="width: 340.333px;">
+    @defer (on viewport ; prefetch on idle ){
+    <section
+  
+      class="campaign-box-ui closing-soon__item product-detail carBox">
+      <span  *ngIf="carRes.car.offerPrice>0" class="offerSpan"><img src="/assets/home/preview.png" width="100" height="100" alt=""></span>
+     <div class="image-container">
+  
+
+        
+        <span   
+         class="js-analytics-track quickview">
+         @if (!competition.isImageCompleted) {
+            <div  class="skeleton skeleton-youtube"></div>
+               }
+          <img
+           alt="Rpm Image Not Found" itemprop="image"
+           priority
+           (load)="competition.isImageCompleted=true"
+           [hidden]="!competition.isImageCompleted"
+          
+           [ngSrc]="competition.imageUrl? this.gService.SrcApi + competition.imageUrl:'/assets/home/Defaultimg.png' " 
+           
+           alt="Rpm Image Not Found" fill  placeholder disableOptimizedSrcset   style="position:block">
+          </span>
+    
+   </div>
+    
+  
+      <div class="campaign-action">
+        <button
+        type="button" class="minus-from-cart-btn icon-minus-2 js-minus">
+      </button>
+      <button
+  
+        class="global-btn add-to-cart-global add-to-cart-btn js-plus add-to-cart-button">
+        {{"Car.BookNow" |translate}}
+      </button></div>
+    </section>
+  }
+    @loading(after 200ms;minimum 2s) {
+      <div class="skeleton skeleton-youtube"></div>
+  
+    }
+    
+    @placeholder(minimum 4s) {
+  <div>
+  <div class="skeleton skeleton-youtube"></div>
+  
+  </div>
+    }
+  </div>
+  
+    }
+    
+  </div>
+
+    
+</div>
+ -->
+
+ <div  class="px-xl-3 px-3 py-3 py-md-2 text-dark px-7 px-2 px-md-3 py-2">
+  <h2 class="sec-title my-0">{{"Car.Competitions"|translate}}</h2>
+  
+  </div>
+
+
+ <div class="minicartId">
+    <div class="minicart" >
+    <a id="cart-indicator"(click)="OnOpenCart()"  class="newCart-indicator">
+    <span class="wrapperIndicator">
+      <span class="checkMob">
+
+{{checkLang?'Shopping Cart':" سلة التسوق"}}
+
+      </span>
+    <div class="cart-indicator-icon mx-2">
+    <svg width="27" height="27" viewBox="0 0 28 27" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M13.8247 24.5121C13.8247 23.1388 12.7049 22.0254 11.3236 22.0254C9.94212 22.0254 8.82227 23.1386 8.82227 24.5121C8.82227 25.8857 9.94212 26.9991 11.3236 26.9991C12.7041 26.9976 13.8233 25.8849 13.8247 24.5121Z" fill="white"></path>
+    <path d="M23.1034 24.2673C23.2395 25.6338 22.2356 26.8514 20.8608 26.9868C19.4863 27.1221 18.2618 26.1238 18.1256 24.7572C17.9895 23.3907 18.9935 22.173 20.368 22.0377C21.7425 21.9023 22.9673 22.9007 23.1034 24.2673Z" fill="white"></path>
+    <path d="M26.9443 5.02295L8.11464 4.9935L7.85789 3.37137C7.64855 2.01405 7.20015 9.49678e-05 5.10111 9.49678e-05H1.09981C0.37826 9.49678e-05 0.24707 0.664414 0.24707 0.917951C0.24707 1.17149 0.24707 1.96693 1.09981 1.96693H3.50709C4.42876 1.96334 5.21462 2.63407 5.35503 3.54449L7.5722 17.5428C7.78154 18.9001 8.95302 19.9002 10.3272 19.8946L23.1398 19.8651C24.5828 19.8651 24.5448 18.7272 24.5448 18.4737C24.5448 18.2204 24.5586 17.0526 23.1156 17.0526L11.4658 17.0232C10.5441 17.0268 9.75825 16.356 9.61783 15.4456L9.43576 14.9898L22.1384 15.0192C23.3268 15.0187 24.3845 14.2663 24.774 13.1443L27.3781 5.63246C27.4268 5.49212 27.4045 5.33667 27.3181 5.21579C27.232 5.09491 27.0929 5.02295 26.9443 5.02295Z" fill="white"></path>
+    </svg>
+    <span class="minicart-quantity"
+     [ngClass]="this._competitionService._InvoiceCompetitionMaster.
+     
+     invoiceCompetitionTransactionsDetails.length> 0 ? 'show':'' 
+     " 
+     >{{this._competitionService._InvoiceCompetitionMaster.invoiceCompetitionTransactionsDetails.length}}</span>
+    </div>
+    </span>
+    </a>
+    <div>
+    <div class="popover popover-bottom"></div>
+    </div>
+    </div>
+    </div>
+<section class="container text-center">
+    <div class="row draw" [style]="competitionArray.length>0 ?'':'display:grid; grid-template-columns:1fr'">
+      @if (filterLoader) {
+        <div style="    display: flex;
+      justify-content: center;">
+          <img   
+          src="../../../assets/home/RPM-LOGO-GREY.webp" style="width: 40%"
+          alt="RPM-LOGO-GREY"> 
+          <div id="page">
+              <div id="container">
+                  <div id="ring"></div>
+                  <div id="ring"></div>
+                  <div id="ring"></div>
+                  <div id="ring"></div>
+                  <div id="h3">loading</div>
+              </div>
+            </div>  
+        </div>
+       
+             
+      }  
+   @if(competitionArray.length>0){   
+    @for( competition of competitionArray ; track competition; let i=$index;){
+
+        <div class="section_camp">
+            <div class="row" style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 10%;">
+            <div class="column_halal mt-1" [lang]="checkLang?'en':'ar'">
+                {{checkLang? "Halal":'حلال'}}
+            </div>
+            <a (click)="ShowPermit(competition.permitImageUrl)">
+            <div class="column" >
+            
+              <img src="../../../assets/Competition/logo_ded_new.png" width="200" loading="lazy" alt="Ded Logo">
+                <p>
+                    {{checkLang?"Click to view DED PERMIT":'اضغط لعرض التصريح'}}
+                </p>
+                <img 
+                [src]="competition.permitImageUrl? this.gService.SrcApi + competition.permitImageUrl:'/assets/home/Defaultimg.png'" 
+
+                 width="200" loading="lazy" alt="T2 Jetour 2024" class="blink border border-danger"
+                 style="cursor:pointer;"
+                 id="myBtnCashimg2">
+            </div>
+          </a>
+        </div>
+     
+            <div style="margin: -20% 0 1% 0;justify-content: center;
+            display: flex;
+            align-items: center;">
+                @if (!competition.isImageCompleted) {
+                    <img   
+                src="../../../assets/home/RPM-LOGO-GREY.webp" style="width: 80%"
+                alt="RPM-LOGO-GREY"> 
+                    <!-- <div   style="
+                    --i-w: 100%;
+                    --c-bg: #df5151;
+                  "
+                 class="skeleton skeleton-youtube"></div> -->
+                       }
+              <img 
+                  (load)="competition.isImageCompleted=true"
+                [hidden]="!competition.isImageCompleted"
+                [src]="competition.imageUrl? this.gService.SrcApi + competition.imageUrl:'/assets/home/Defaultimg.png'" 
+                style="width: 80%"alt="T2 Jetour 2024"> 
+<!-- 
+                <img   (load)="competition.isImageCompleted=true"
+                [hidden]="!competition.isImageCompleted"
+                src="https://www.rpmcar.it/working/assets/camp_images/new_camp_img/jetour_5.webp" style="width: 80%" loading="lazy" alt="T2 Jetour 2024">  -->
+            </div>
+    
+        
+<div>
+            <p class="mt-2" style="font-size: 20px; font-weight: 999; margin-bottom: 0;">{{checkLang?competition.competitionsLatName: competition.competitionsName}}</p>
+            <!-- <p class="mt-2" style="color: #ed1c24; font-size: 14px; font-weight: 600;text-align: center; margin-bottom: 10px;">{{competition.competitionValue}} {{'AED'|translate}}</p> -->
+        </div>
+            <div [id]="'registerBy'+competition.competitionsId" class="flipdown mt-3" [ngClass]="competition.isTimerEnded?'timeEnd':''"></div>
+
+            <!-- <div id="flipdown2" class="flipdown flipdown__theme-dark" data-wow-delay=".3s" data-date="August 15, 2024 19:00:00 GMT+4" style="display: -webkit-inline-box;"><div class="rotor-group"><div class="rotor-group-heading" data-before="Days"></div><div class="rotor"><div class="rotor-leaf"><figure class="rotor-leaf-rear">0</figure><figure class="rotor-leaf-front">0</figure></div><div class="rotor-top">0</div><div class="rotor-bottom">0</div></div><div class="rotor"><div class="rotor-leaf"><figure class="rotor-leaf-rear">0</figure><figure class="rotor-leaf-front">0</figure></div><div class="rotor-top">0</div><div class="rotor-bottom">0</div></div></div><div class="rotor-group"><div class="rotor-group-heading" data-before="Hours"></div><div class="rotor"><div class="rotor-leaf"><figure class="rotor-leaf-rear">0</figure><figure class="rotor-leaf-front">0</figure></div><div class="rotor-top">0</div><div class="rotor-bottom">0</div></div><div class="rotor"><div class="rotor-leaf"><figure class="rotor-leaf-rear">0</figure><figure class="rotor-leaf-front">0</figure></div><div class="rotor-top">0</div><div class="rotor-bottom">0</div></div></div><div class="rotor-group"><div class="rotor-group-heading" data-before="Minutes"></div><div class="rotor"><div class="rotor-leaf"><figure class="rotor-leaf-rear">0</figure><figure class="rotor-leaf-front">0</figure></div><div class="rotor-top">0</div><div class="rotor-bottom">0</div></div><div class="rotor"><div class="rotor-leaf"><figure class="rotor-leaf-rear">0</figure><figure class="rotor-leaf-front">0</figure></div><div class="rotor-top">0</div><div class="rotor-bottom">0</div></div></div><div class="rotor-group"><div class="rotor-group-heading" data-before="Seconds"></div><div class="rotor"><div class="rotor-leaf"><figure class="rotor-leaf-rear">0</figure><figure class="rotor-leaf-front">0</figure></div><div class="rotor-top">0</div><div class="rotor-bottom">0</div></div><div class="rotor"><div class="rotor-leaf"><figure class="rotor-leaf-rear">0</figure><figure class="rotor-leaf-front">0</figure></div><div class="rotor-top">0</div><div class="rotor-bottom">0</div></div></div></div> -->
+             <div class="row">
+
+              <div class="col-6 mt-3 priceCom">
+              <span style="color: #807e85;font-weight: bold;font-size: 1.2rem;">{{checkLang?'Price':"السعر"}} </span>
+                <span class="mt-2" style="color: #ed1c24;font-size: 1.2rem; font-weight: 600;text-align: center; margin-bottom: 10px;">
+                  {{competition.competitionValue |number}}
+                  <span style="color: #807e85;"> 
+                        
+  {{''|currencyTranslate}} 
+                    <!-- {{'AED'|translate}} -->
+
+
+                  </span>
+                  
+                  </span>
+
+              </div>
+
+              <div class="col-6">
+                <section class="container text-center mt-3">
+                  @if (competition.competitionSocialMedia) {
+                    <a  (click)="Social(competition.competitionsId,competition.competitionsDescription,competition.competitionsLatDescription,competition)" class="swipe-button">{{checkLang? "Participate Now":' الاشتراك الان'}}</a>
+                  }@else {
+                    <a (click)="OnAddToCart(competition)" class="swipe-button">{{checkLang? 'Add To Cart':"اضف الى السلة"}}</a>
+
+                  }
+              </section>
+              </div>
+          
+
+             </div>
+         
+
+            </div>
+        }
+    
+      }
+      @else {
+        <div class="row   justify-content-center">
+
+          <div class="col-md-6 col-sm-12">
+            <div class="SM_f06d4876" style=" background-color: #ffffff">
+              <div data-testid="no-results-container" class="SM_b848800a SM_f3e8ea89 SM_6e9e6a44"
+                style="--bui_stack_spaced_gap--s: 2;border:1px solid #e7e7e7;  ">
+                <div class="SM_1d3aafe8 p-3" style="line-height: 3rem;">{{checkLang?"No Competitions available":'لا توجد مسابقات متاحة'}}</div>
+                <div class="SM_b848800a SM_f3e8ea89 SM_6e9e6a44" style="--bui_stack_spaced_gap--s: 4;line-height: 3rem;">
+                  <div class="SM_b8de4613 p-3">{{checkLang?"Sorry, but there aren’t any Competitions .":"
+                  عذرا، ولكن لا توجد أي مسابقات."}}</div>
+                  <div class="SM_b8de4613 p-3">{{checkLang?"Please Follow the latest news to find out if there are any upcoming Competitions.":"
+                 يرجى متابعة آخر الأخبار لمعرفة ما إذا كانت هناك أي مسابقات قادمة."}}</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          </div>
+      }
+    
+    </div>
+</section>
+
+<br>
+
+<app-custom-paging 
+
+[hidden]="true"
+[BasePage]="this.BasePage"
+ (OnEnterClick)="OnEnter($event)"
+ (ChangePage)="OnChangePage($event)"
+
+ ></app-custom-paging>
+<br>
+
+<ng-template #ShowPermitTemp>
+  <div class="modal" id="staticBackdrop" data-bs-backdrop="static" [style.display]=" 'block'" data-bs-keyboard="false"
+      tabindex="-1" aria-labelledby="staticBackdropLabel">
+      <div class="modal-dialog modal-lg">
+          <div class="modal-content">
+              <div class="modal-header">
+                  <h5 class="modal-title text-capitalize" id="staticBackdropLabel">{{checkLang?'Permit':'تصريح'}}</h5>
+                  <button type="button" class="btn btn-danger" data-bs-dismiss="modal" aria-label="Close"
+                  (click)="hide()">X</button>
+              </div>
+              <div class="modal-body">
+                <img 
+                [src]="currentUrlPermit? this.gService.SrcApi + currentUrlPermit:'/assets/home/Defaultimg.png'" 
+                width="200" loading="lazy" alt="T2 Jetour 2024" class="border border-danger" id="myBtnCashimg2">
+              </div>
+          </div>
+      </div>
+  </div>
+</ng-template>
+
+
+
+
+</ng-container>

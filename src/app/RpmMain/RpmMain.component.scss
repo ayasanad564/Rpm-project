@@ -1,0 +1,56 @@
+.contact_icon {
+  background-color: #42db87;
+  color: #fff;
+  width: 60px;
+  height: 60px;
+  font-size: 30px;
+  border-radius: 50px;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: translatey(0px);
+  box-shadow: 0 0 0 0 #42db87;
+  animation: pulsing 1.25s infinite cubic-bezier(0.66, 0, 0, 1);
+  font-weight: normal;
+  font-family: sans-serif;
+  text-decoration: none !important;
+  transition: all 300ms ease-in-out;
+}
+
+.holdCatHand_header .req {
+  width: 220px;
+  text-align: center;
+}
+
+.holdCatHand_header .req:hover {
+  color: #FFF;
+}
+
+.floating_btn {
+  position: fixed;
+  bottom: 70px;
+  right: 0;
+  width: 100px;
+  height: 100px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  opacity: 0;
+  visibility: hidden;
+  transition: linear .5s;
+}
+
+.floating_btn.fly-icon {
+  opacity: 1;
+  visibility: visible;
+  transition: linear .5s;
+}
+
+@keyframes pulsing {
+  to {
+      box-shadow: 0 0 0 30px rgba(232, 76, 61, 0);
+  }
+}

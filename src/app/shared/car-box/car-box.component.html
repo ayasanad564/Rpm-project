@@ -1,0 +1,167 @@
+
+
+
+<div id="page">
+
+</div>  
+
+<div class="row justify-content-center">
+
+
+  
+    @for( carRes of carResveration ; track carRes; let i=$index;){
+  
+    
+      <div   aria-label="3 / 6"
+     class="swiper-slide sliderReveal swiper-slide-visible swiper-slide-active col-md-5 col-sm-12 m-3 carBoxContainer"
+     [lang]="checkLang?'en':'ar'"
+    style="width: 340.333px;">
+    @defer (on viewport ; prefetch on idle ){
+    <section
+  
+      class="campaign-box-ui closing-soon__item product-detail carBox">
+      <span  *ngIf="carRes.car.offerPrice>0" class="offerSpan"><img src="/assets/home/preview.png" width="100" height="100" alt=""></span>
+     <div class="image-container">
+      <!-- <div class="col-auto Fav mt-1"  role="button" (click)="ToggleFav(car)">
+        <img src="/assets/Car/heart.svg" class="img-fluid ${3|rounded-top,rounded-right,rounded-bottom,rounded-left,rounded-circle,|}" width="25" height="25" alt="">
+     <i class="fa-solid fa-heart "  [class]="car.favoriteCars.length==1 ?'heartActive':'heart'"  ></i>
+      </div>
+     -->
+
+    <div [ngClass]="carRes.paymentYN? 'PaymentStatusPaid':'PaymentStatusNotPaid'" >
+      @if (carRes.paymentYN) {
+        <span  style="font-size: smaller;">Paid</span>
+      }@else {
+        <span style="font-size: smaller;">Not Paid</span>
+
+      }
+  
+    </div>
+        
+        <span    (click)="onBoogking(car)" 
+         class="js-analytics-track quickview">
+         @if (!carRes.car.isImageCompleted) {
+            <div  class="skeleton skeleton-youtube"></div>
+               }
+          <img
+           alt="Rpm Image Not Found" itemprop="image"
+           priority
+           (load)="carRes.car.isImageCompleted=true"
+           [hidden]="!carRes.car.isImageCompleted"
+          
+           [ngSrc]="carRes.car.carImage.length>0 ? this.gService.SrcApi + carRes.car.carImage[0].imageUrl:'/assets/home/Defaultimg.png' " 
+           
+           alt="Rpm Image Not Found" fill  placeholder disableOptimizedSrcset   style="position:block">
+          </span>
+    
+   </div>
+      <div class="row d-flex align-items-center flex-wrap mb-3">
+        <div class="">
+          <div class="d-flex justify-content-between">
+            <!-- <span class="CarName">{{checkLang?  car.carLatName:car.carName}}</span> -->
+            <span class="carBrand">{{checkLang? carRes.car.carBrand.carBrandLatName:carRes.car.carBrand.carBrandName}}</span>
+            <span class="mt-2">
+              <div *ngIf="carRes.car.offerPrice>0"   class="cars-price-current line-through" style="display: inline-block;">
+                <span class="cars-price-added-tax ">
+                  {{ carRes.car.offerPrice |number }}    </span>
+                <span >
+                  <!-- {{"AED"|translate}}  -->
+                  {{''|currencyTranslate}}
+                </span>
+            </div>
+
+            </span>
+  
+            </div>
+            <div class="d-flex justify-content-between mt-2">
+              <span class="CarName">{{checkLang?  carRes.car.carLatName:car.carName}}</span>
+              <!-- <span class="carBrand">{{checkLang?  car.carBrand.carBrandLatName:car.carBrand.carBrandName}}</span> -->
+              <span class="">
+  <span style="color:#ff6262" >
+    {{ carRes.car.pricePerDay |number }}
+  {{''|currencyTranslate}} {{checkLang?'/Day':"/يوم"}}
+</span>
+  
+              </span>
+  
+              </div>
+  
+  
+        </div>
+        <div class="line mt-3"></div>
+  
+  
+        <div class="col-auto d-flex flex-row align-items-center mt-2"  [style]="checkLang?'':'flex-direction: row-reverse !important'">
+  
+  <div class="me-2 d-flex">
+  <img class="img"    loading="lazy"   src="/assets/Car/engine.png" width="25" height="25">
+  
+  </div>
+  <div class="text-black small">
+  {{carRes.car.carEngine}}
+                 </div>
+  </div>
+  
+  
+  <div class="col-auto d-flex flex-row align-items-center"  [style]="checkLang?'':'flex-direction: row-reverse !important'">
+  <div class="me-2 d-flex">
+  <img class="img"    loading="lazy" src="/assets/Car/steering-wheel.png" width="25" height="25">
+  
+  
+  </div>
+  
+  <div class="text-black small">
+  {{checkLang? carRes.car.carGearbox.carGearboxLatName:carRes.car.carGearbox.carGearboxName}}      
+               </div>
+  </div>
+  <div class="col-auto d-flex flex-row align-items-center"  [style]="checkLang?'':'flex-direction: row-reverse !important'">
+  <div class="me-2 d-flex">
+  <img class="img"    loading="lazy" src="/assets/Car/racing-car.png" width="30" height="30">
+  </div>
+  <div class="text-black small">
+           {{checkLang?carRes.car.carType.carTypeLatName:carRes.car.carType.carTypeName}}        </div>
+  </div>
+  
+                </div>
+  
+  
+      <!-- <h2 class="closing-soon__item-title col-md-3 col-sm-12" style="font-weight: 400;">
+        {{checkLang?  car.carLatName:car.carName}}</h2> -->
+  
+        <!-- <div  *ngIf="car.offerPrice>0" class="cars-price-current line-through" style="display: inline-block;">
+          <span class="cars-price-added-tax ">
+            {{ car.offerPrice}}    </span>
+          <span >
+            {{"AED"|translate}} </span>
+      </div> -->
+        <!-- <h2  class="closing-soon__item-title">
+    <span  >{{"Car.pricePerDay"|translate}} </span> <span style="color:#ff6262" >{{ car.pricePerDay +  " "+ ("AED"|translate)}}</span>
+          </h2> -->
+      <div class="campaign-action">
+        <button
+        type="button" class="minus-from-cart-btn icon-minus-2 js-minus">
+      </button>
+      <button
+      (click)="onBoogking(carRes)"
+        class="global-btn add-to-cart-global add-to-cart-btn js-plus add-to-cart-button">
+        {{"Car.BookNow" |translate}}
+      </button></div>
+    </section>
+  }
+    @loading(after 200ms;minimum 2s) {
+      <div class="skeleton skeleton-youtube"></div>
+  
+    }
+    
+    @placeholder(minimum 4s) {
+  <div>
+  <div class="skeleton skeleton-youtube"></div>
+  
+  </div>
+    }
+  </div>
+  
+    }
+    
+  </div>
+  

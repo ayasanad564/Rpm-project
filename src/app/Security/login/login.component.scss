@@ -1,0 +1,67 @@
+:host {
+  width: 100%;
+
+}
+.login__title{
+  font-weight: 700;
+  color: #172A55;
+  font-size: 30px;
+}
+// .btn-custom{
+//   background: #0C3F7D;
+// }
+label{
+  color:black;
+  font-weight: 800;
+}
+.links-container {
+  align-items:center;
+}
+.links-container a{
+  color: purple;
+  text-decoration: underline;
+  align-items: center;
+}
+
+.links-container a {
+  font-size: medium;
+  align-items: center;
+  font-weight: unset;
+  margin-left:50%;
+}
+.link--kukuri {
+  display: inline-block;
+  overflow: hidden;
+  position: relative;
+  text-decoration:none
+}
+
+.link--kukuri:hover {
+  color: #ff6262
+}
+
+.global-btn#mobile-register-button:not(.is-disabled),.registerBox .global-btn#mobile-register-button:not(.is-disabled) {
+  background: -webkit-gradient(linear,left top,left bottom,from(#3cc4ff),to(#1888eb));
+  background: linear-gradient(180deg,#3cc4ff,#1888eb)
+}
+.global-btn {
+  width: 171px;
+  float: right
+}
+.global-btn:disabled {
+  background: #e3e3e3;
+  pointer-events: none;
+  color: #fff
+}
+
+.global-btn.bordered {
+  border: 1px solid #ccc;
+  background: 0 0;
+  color: #000
+}
+@media only screen and (max-width: 768px) {
+  .mobileView{
+    padding: 1rem !important;
+    border: none !important;
+      }
+}

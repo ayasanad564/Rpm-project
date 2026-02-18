@@ -1,0 +1,175 @@
+
+<!-- <div class="login-box" style="display:block">
+  <form action="/on/demandware.store/Sites-Idealz-ae-Site/en/Account-Login?rurl=1" method="POST" name="login-form" id="login-registration" autocomplete="off" class="login" novalidate="novalidate">
+  <div class="input-field "  >
+  <input id="login-form-email" class="form-control" autocomplete="nope" name="loginEmail" type="email" value="">
+  <label class="form-control-label" for="login-form-email" data-label="Email">
+  Email
+  </label>
+  </div>
+  <div class="input-field ">
+  <label class="form-control-label" for="login-form-password" data-label="Password">
+  Password
+  </label>
+  <input type="password" autocomplete="new-password" value="" onpaste="return false;" oncopy="return false" oncut="return false" ondrag="return false" ondrop="return false" id="login-form-password" class="form-control" name="loginPassword">
+  <a href="javascript:;" class="revealPassword"><img src="/on/demandware.static/Sites-Idealz-ae-Site/-/default/dwd702ad02/images/empty/revealeye.png" alt=""></a>
+  </div>
+  <div class="formAction">
+  <div class="d-flex">
+  <input type="hidden" name="csrf_token" value="6kgKWGFI7-y7KTkouw1aFIaXjg09glOv3tERgYfp7nKgQyb4TQ7h10MKzNGlCdlYBDktI86ler4HRLdjpPOP_jExX-O3wUJKjVuaKnx5Rj-tMtSn2p9jZZaTaQ1XMk5mW-o-BF1j4RMAyFddmXNz9EbGROIywFr-YX8TRB06gj1I06XWG6E=">
+  <input type="hidden" name="previousPageUrl" value="https://www.idealz.com/">
+  <button type="submit" class="btn btn-primary js-form-submit is-disabled global-btn">
+  Login
+  </button>
+  </div>
+  <a href="javascript:;" class="js-password-help link--kukuri" data-toggle="modal" data-target="#requestPasswordResetModal">Forgot Password?</a>
+  </div>
+  </form>
+  </div> -->
+
+
+  <!-- <ngx-spinner></ngx-spinner> -->
+<div class=" container-fluid ">
+
+
+  <div class=" d-flex justify-content-center mt-10">
+
+    <div class="border container p-5 mobileView">
+<form [formGroup]="loginForm" (ngSubmit)="login(loginForm)">
+  <div class="mb-8 text-center">
+    <h2 class="h1 login__title text-uppercase ">{{"SignIn" | translate}}</h2>
+  </div>
+
+  <div class="row mt-5">
+    <!-- begin email -->
+
+    <div class="form-group row">
+      <label for="Name" class="col-sm-3 col-form-label required">{{"INPUT.USERNAME"|translate}}</label>
+      <div class="col-sm-9">
+      <input placeholder='{{"INPUT.USERNAME"|translate}}' id="email" class="form-control form-control-solid" formControlName="email"
+      [ngClass]="{
+        'is-invalid': loginForm.controls['email'].invalid && loginForm.controls['email'].touched,
+        'is-valid': loginForm.controls['email'].valid && loginForm.controls['email'].touched
+      }"
+        [(ngModel)]="this.customerService.iCustomerLogin.username">
+        <span
+        *ngIf="!loginForm.controls['email'].valid && loginForm.controls['email'].touched"
+        class="invalid-feedback">{{"DefaultRequired" | translate}} </span>
+      </div>
+    </div>
+    <!-- End email -->
+    <!-- begin password -->
+    <div class="form-group row">
+      <label for="Password " class="col-sm-3 col-form-label required mt-2">{{"INPUT.PASSWORD" |translate}}</label>
+      <div class="col-md-9 col-xl-9 col-sm-12">
+      <input type="password" id="Password" placeholder='{{"INPUT.PASSWORD" |translate}}'
+      autocomplete
+       class="form-control form-control-solid mt-2"
+        formControlName="password" [(ngModel)]="this.customerService.iCustomerLogin.password">
+        <span
+        *ngIf="!loginForm.controls['password'].valid && loginForm.controls['password'].touched"
+        class="invalid-feedback">{{"DefaultRequired" | translate}}</span>
+      </div>
+    </div>
+    <!-- <div class="row mt-4">
+
+    <div class="form-check">
+      <input type="checkbox"
+       class="form-check-input"
+       name="rememberMe"
+       (click)="onRememberMeChange()"
+      id="exampleCheck1">
+      <label class="form-check-label" for="exampleCheck1">RememberMe</label>
+    </div>
+    </div> -->
+
+    <!-- <div class="row">
+    <a type="button" class="btn btn-link link--kukuri" (click)="resetPassword()">Reset Password</a>
+  </div> -->
+  <div class="row">
+    <!-- <a type="button"  class="btn btn-link link--kukuri" (click)="forgotPassword()"> ForgotPassword</a> -->
+  </div>
+  <br>
+
+    <div class="row">
+      <div class="container mt-3 ml-3">
+        <!-- <button type="button"
+        style="float: right;"
+        routerLink="/Home"
+         class="btn btn-danger ">
+        <span class="indicator-label "><span > {{"cancel" | translate}}</span></span>
+  </button> -->
+        <button type="submit"   [disabled]="loginForm.invalid"
+        style="float: right;margin-right:1rem" class="mr-10 btn btn-primary js-form-submit global-btn"
+        > <span class="indicator-label">
+          <span > {{"SignIn" | translate}}</span></span>
+
+  </button>
+</div>
+</div>
+    <!-- End password  -->
+    <!-- <div *ngIf="!trueLogin" class=" d-grid gap-2 mx-auto mt-5">
+      <button type="submit" class="fs-3 text-light btn btn-sm btn-custom mt-5">Log In</button>
+    </div> -->
+    <!-- <div *ngIf="trueLogin" class=" text-center">
+      <button class="fs-3 text-light btn btn-lg btn-custom  mt-5" (click)="Goo()">الذاهب الى لوحة التحكم</button>
+    </div> -->
+
+  </div>
+
+</form>
+</div>
+</div>
+</div>
+
+<ng-template #ForgetPass>
+  <div class="modal" id="staticBackdrop" data-bs-backdrop="static" [style.display]=" 'block'" data-bs-keyboard="false"
+      tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+      <div class="modal-dialog">
+          <div class="modal-content">
+              <div class="modal-header">
+                  <h5 class="modal-title text-capitalize" id="staticBackdropLabel">{{title|translate}}</h5>
+                  <button type="button" class="btn btn-danger" data-bs-dismiss="modal" aria-label="Close"
+                  (click)="hide()">X</button>
+              </div>
+              <div class="modal-body">
+                  <form class="forgetForm" [formGroup]="forgetForm"    (ngSubmit)="OnSubmit()">
+                      <div class="row">
+                        <div class="form-group row mt-3 justify-content-center">
+                          <label for="inputEmail3 "
+                          class="col-sm-8 col-form-label required"><h2>Enter Your Phone Number</h2></label>
+                          <div class="col-sm-8">
+                            <ngx-intl-tel-input [cssClass]="{'form-control form-control-solid' : 1,
+                            'is-invalid': forgetForm.controls['mobile'].invalid && forgetForm.controls['mobile'].touched
+                            ,
+                            'is-valid': forgetForm.controls['mobile'].valid && forgetForm.controls['mobile'].touched
+                           }" [enableAutoCountrySelect]="true" [enablePlaceholder]="false" [searchCountryFlag]="true"
+                              [searchCountryField]="[SearchCountryField.Iso2, SearchCountryField.Name]" [maxLength]="15"
+                              [selectedCountryISO]="CountryISO[this.selectedCountry]" [phoneValidation]="true" [separateDialCode]="true"
+
+                              [selectFirstCountry]="false" formControlName="mobile" name="mobile">
+                            </ngx-intl-tel-input>
+                            <span *ngIf="!forgetForm.controls['mobile'].value && forgetForm.controls['mobile'].touched"
+                              class="invalid-feedback" style="display: block;">
+                              This field Required !</span>
+                            <span *ngIf="forgetForm.controls['mobile'].invalid && forgetForm.controls['mobile'].touched"
+                              class="invalid-feedback" style="display:block">
+                              Please Enter Vaild Number !</span>
+                          </div>
+                        </div>
+
+                      </div>
+                      <div class="modal-footer mt-5">
+                        <button type="submit"   [disabled]="forgetForm.invalid"
+                        style="float: right;margin-right:1rem" class="mr-10 btn btn-primary js-form-submit global-btn"
+                        > <span class="indicator-label">
+                          <span > {{"Send Code" | translate}}</span></span>
+
+                  </button>
+                      </div>
+                  </form>
+              </div>
+          </div>
+      </div>
+  </div>
+</ng-template>

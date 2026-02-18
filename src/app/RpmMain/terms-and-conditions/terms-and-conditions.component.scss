@@ -1,0 +1,164 @@
+.card .primary-heading {
+  text-align: center;
+  font-family:'CairoR';
+  color: rgb(0, 0, 0);
+  padding-top: 1rem ;
+  font-weight: bolder;
+  font-size: 2em;
+}
+
+.paragraph {
+  font-family: 'CairoR';
+  color: rgb(0, 0, 0);
+  margin-left: 50px;
+  margin-right: 25px;
+  padding-top: 1rem;
+  font-size: 1em;
+    white-space: pre-line;
+    line-height: 2.6em;
+  font-weight: 500;
+  padding-bottom: 2rem;
+  font-family: 'Cairo';
+  font-weight: bold;
+}
+
+.bold {
+  font-weight: 700;
+  color: white;
+}
+
+.footer-heading {
+  text-align: center;
+  font-family: josefin sans;
+  color: white;
+  margin-bottom: 50px;
+  font-size: 2em;
+  line-height: 35px;
+}
+
+@media only screen and (max-width: 1218px) {
+  .card {
+      margin-top: 100px;
+      margin-bottom: 100px;
+      height : 2050px;
+      width: 1000px;
+      border-radius: 30px;
+      background-color:#fff;
+      margin-left: auto;
+      margin-right: auto;
+  }
+}
+
+@media only screen and (max-width: 1012px) {
+  .card {
+      margin-top: 100px;
+      margin-bottom: 100px;
+      height :100%;
+      width: 800px;
+      border-radius: 30px;
+      background-color:#fff;
+      margin-left: auto;
+      margin-right: auto;
+  }
+}
+
+@media only screen and (max-width: 832px) {
+  .paragraph{
+    padding: 3px;
+    margin: 2px;
+  }
+  .card {
+      margin-top: 100px;
+      margin-bottom: 100px;
+      height :100%;
+      width: 600px;
+      border-radius: 30px;
+      background-color:#fff;
+      margin-left: auto;
+      margin-right: auto;
+  }
+  .card .primary-heading {
+      font-size: 1.5em;
+  }
+
+  .footer-heading {
+      font-size: 1.5em;
+  }
+}
+
+@media only screen and (max-width: 626px) {
+  .paragraph{
+    padding: 3px;
+    margin: 2px;
+  }
+  .card {
+      margin-top: 100px;
+      margin-bottom: 100px;
+      height :100%;
+      width: 450px;
+      border-radius: 30px;
+      background-color: #fff;
+      margin-left: auto;
+      margin-right: auto;
+  }
+
+  .header-mobile {
+      display: block;
+  }
+
+  .main-header {
+      display: none;
+  }
+
+  .card .primary-heading {
+      font-size: 1em;
+      line-height: 2.6rem;
+  }
+}
+
+@media only screen and (max-width: 480px) {
+  .paragraph{
+    padding: 3px;
+    margin: 2px;
+  }
+  .card {
+      margin-top: 100px;
+      margin-bottom: 100px;
+      height :100%;
+      width: 350px;
+      border-radius: 30px;
+      background-color: #fff;
+      margin-left: auto;
+      margin-right: auto;
+  }
+
+  .card .primary-heading {
+      font-size: 1em;
+      line-height: 2.6rem;
+  }
+}
+
+@media only screen and (max-width: 365px) {
+  .card {
+      margin-top: 100px;
+      margin-bottom: 100px;
+      height :100%;
+      width: 290px;
+      border-radius: 30px;
+      background-color:#fff;
+      margin-left: auto;
+      margin-right: auto;
+  }
+
+  .card .primary-heading {
+      font-size: 1em;
+      line-height: 2.6rem;
+  }
+}
+.card-5 {
+  box-shadow: 0 19px 38px rgba(0,0,0,0.30), 0 15px 12px rgba(0,0,0,0.22);
+}
+
+@media screen {
+  
+}

@@ -1,0 +1,52 @@
+<!-- <section class="banner">
+	<div class="main-car-img">
+    <img src="/assets/home/cash_banner_2000000_ar3.webp" width="100%" alt="">
+	</div>
+    <div class="ss">
+        <div class="banner-content">
+            <h2 class="banner-tit">
+
+                            </h2>
+        </div>
+    </div>
+</section> -->
+
+<div class="row">
+  <div class="col-md-6">
+
+  </div>
+  <div class="col-md-6"></div>
+</div>
+
+
+<h2 *ngIf="this.showHeaderTitle" _ngcontent-lal-c18="" class="sec-tit text-center mt-5">
+	{{"Car.Articles"|translate}}</h2>
+<section [ngClass]="article.color"  class="mt-2" *ngFor="let article of articleArray; let i=index">
+	<div class="container-fluid py-2">
+		<article class="postcard "  [ngClass]="article.color">
+			<a class="postcard__img_link"  target="_blank" style="cursor: pointer;" [href]="gService.SrcApi + article.imageUrl">
+				<img class="postcard__img"  [src]="gService.SrcApi + article.imageUrl" alt="Image Title" />
+			</a>
+			<div class="postcard__text">
+				<h1 class="postcard__title red" style="cursor: pointer;"  ><a  [href]="article.articleUrl" target="_blank">{{checkLang?article.articleLatTitle:article.articleTitle}}</a></h1>
+				<div class="postcard__subtitle small">
+					<time datetime="2020-05-25 12:00:00">
+						<i class="fas fa-calendar-alt mr-3"></i>
+            {{article.dateAndTime|date:'fullDate'}}
+					</time>
+				</div>
+				<div class="postcard__bar"></div>
+				<div class="postcard__preview-txt">
+          {{checkLang? article.articleLatText:article.articleText}}
+        </div>
+				<!-- <ul class="postcard__tagbox">
+					<li class="tag__item"><i class="fas fa-tag mr-2"></i>Podcast</li>
+					<li class="tag__item"><i class="fas fa-clock mr-2"></i>55 mins.</li>
+					<li class="tag__item play red">
+						<a href="#"><i class="fas fa-play mr-2"></i>Play Episode</a>
+					</li>
+				</ul> -->
+			</div>
+		</article>
+	</div>
+</section>

@@ -1,0 +1,36 @@
+
+
+.block-27 ul {
+  padding: 0;
+  margin: 0; }
+  .block-27 ul li {
+    display: inline-block;
+    margin-bottom: 4px;
+    font-weight: 400; }
+    .block-27 ul li a, .block-27 ul li span {
+      color: gray;
+      text-align: center;
+      display: inline-block;
+      width: 40px;
+      height: 40px;
+      line-height: 40px;
+      border-radius: 50%;
+      border: 1px solid #e6e6e6; }
+    .block-27 ul li.active a, .block-27 ul li.active span {
+      background: #c03d3d;
+      color: #fff;
+      border: 1px solid transparent; }
+      .neonText-LightPink{
+        font-size:28px;
+   
+        color:#fff;
+        text-align:center;
+        text-shadow:
+          0 0 5px #ff63a2,
+          0 0 10px #ff63a2,
+          0 0 15px #ff63a2,
+          0 0 20px #ff63a2,
+          0 0 25px #ff63a2,
+          0 0 30px #ff63a2
+          ;
+      }

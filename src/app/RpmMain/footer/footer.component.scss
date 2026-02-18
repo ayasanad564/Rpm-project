@@ -1,0 +1,268 @@
+/* footer */
+footer {
+  background-image: url("/assets/home/footerNew.webp");
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  border-top-left-radius: 15%;
+  border-top-right-radius: 15%;
+  inset: 0;
+  padding: 5rem 0 2rem;
+}
+
+.footer-list li {
+  padding-bottom: 24px;
+  width: 50%;
+  float: inline-start;
+}
+
+footer [class*='col-']:nth-of-type(3) .footer-list li {
+  width: 50%;
+}
+
+html[dir='rtl'] footer [class*='col-']:nth-of-type(3) .footer-list li {
+  float: right;
+}
+
+html[dir='ltr'] footer [class*='col-']:nth-of-type(3) .footer-list li {
+  float: left;
+}
+
+footer [class*='col-'] .footer-list li {
+  padding-bottom: 10px;
+}
+
+footer [class*='col-'] .footer-list li a {
+  color: #FFF;
+}
+
+.footer-tittle {
+  margin-bottom: 18px;
+}
+
+.footer-tittle h3 {
+  font-size: 24px;
+  color: var(--main);
+  font-weight: bold;
+  // color: #e30b1b;
+
+}
+
+.es_caption {
+  font-size: 14px;
+  color: #FFF;
+  margin-bottom: 20px;
+}
+
+.footer-inp .form-control {
+  border-radius: 20px;
+}
+
+.footer-inp .main-button {
+  cursor: pointer;
+}
+
+footer .main-button {
+  min-width: 40px;
+  min-height: 40px;
+  margin-top: 0;
+  border-radius: 20px;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  margin: 0;
+}
+
+html[dir='rtl'] footer .main-button {
+  left: 15px;
+}
+
+html[dir='ltr'] footer .main-button {
+  right: 15px;
+}
+
+footer .main-button:after,
+footer .main-button:before {
+  display: none;
+}
+
+footer .main-button:hover {
+  background: var(--main);
+}
+
+footer .main-button img {
+  position: relative;
+  z-index: 9;
+}
+
+.footer-logo {
+  text-align: center;
+}
+
+.footer-social {
+  margin-top: 10px;
+}
+
+.footer-social a {
+  display: inline-block;
+  width: 50px;
+  height: 50px;
+  line-height: 50px;
+  border-radius: 25px;
+  border: 1px solid #FFF;
+  text-align: center;
+  background: transparent;
+  transition: all .4s ease-in-out;
+}
+
+.footer-social i {
+  font-size: 20px;
+  transition: all .4s ease-in-out;
+}
+
+.footer-social a:hover {
+  background: var(--main);
+  border: 1px solid transparent;
+}
+
+.footer-social a:hover i {
+  transform: scale(2);
+}
+
+.footer-social i {
+  color: #FFF;
+}
+
+.footer-social a:not(:last-child) {
+  margin-inline-end: 5px;
+}
+
+.footer-list li:before {
+  font-family: "Font Awesome 5 free";
+  font-weight: 900;
+  font-size: 12px;
+  width: 15px;
+  height: 15px;
+  line-height: 15px;
+  text-align: center;
+  display: inline-block;
+  color: #FFF;
+  border-radius: 50%;
+  transition: all .35s ease-in-out;
+}
+
+html[dir='rtl'] .footer-list li:before {
+  content: "\f100";
+  margin-left: 5px;
+}
+
+html[dir='ltr'] .footer-list li:before {
+  content: "\f101";
+  margin-right: 5px;
+}
+
+.end-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #FFF;
+  font-size: 14px;
+  font-weight: bold;
+  margin-top: 40px;
+  text-align: center;
+}
+
+.end-footer a {
+  color: var(--main);
+  margin: 0 5px;
+  font-weight: bold;
+}
+
+footer .contact-item {
+  display: flex;
+  align-items: center;
+}
+
+footer .contact-icon {
+  width: 40px;
+  height: 40px;
+  border: 2px solid #FFF;
+  box-sizing: border-box;
+  border-radius: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+footer .contact-icon img {
+  max-width: 100%;
+  max-height: 100%;
+}
+
+footer .contact-detail {
+  color: #FFF;
+  margin-inline-start: 10px;
+}
+
+footer .contact-item:not(:last-child) {
+  margin-bottom: 23px;
+}
+
+/*// footer*/
+@media only screen and (max-width: 768px) {
+
+  .mobileFooterNew{
+    display: block !important;
+  }
+  .googlePlayIcon{
+    display: flex;
+    justify-content: center;
+  }
+.footerMobileRow1{
+  align-items: center;
+}
+.footer-social{
+  display: flex;
+  flex-wrap: nowrap;
+}
+  footer.mobileFooterNew {
+    background-image: none;
+    background-color: #1a1a1a;
+
+    border-top-left-radius:0;
+    border-top-right-radius:0;
+
+    padding: 1rem 0 2rem;
+  }
+.footer-tittle{
+  color:#828287;
+}
+
+.MFooter{
+
+  display: none;
+  // background-color: black;
+  // background-image: url("/assets/home/Fottermobile1.webp") !important;
+  // background-image: none;
+  // .footer-tittle{
+  //   color: white;
+  // }
+// background-size:auto;
+}
+
+
+
+}
+// @media screen and (min-device-width: 421px) and (max-device-width: 768px) {
+//   .MFooter{
+//     display: none;
+//     // background-image: url("/assets/home/f1.png") !important;
+//   // background-size:100% 100%;
+//   }
+// }
+
+
+
+
+.mobileFooterNew{
+  display: none;
+}

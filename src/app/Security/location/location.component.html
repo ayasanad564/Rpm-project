@@ -1,0 +1,68 @@
+<form  #form="ngForm" (ngSubmit)="onSubmit(form)">
+<div class="form-group row">
+
+  <label for="Adreess"
+
+  class="col-sm-2 col-form-label">{{"INPUT.ADDRESS" |translate}}</label>
+  <div class="col-sm-8">
+    <input type="text" class="form-control"
+    [(ngModel)]="custService.iCustomerAddress.address" name="address"
+      #address="ngModel"
+      required
+     id="Adreess" placeholder="{{'INPUT.ADDRESS'|translate}}">
+     <div class="alert alert-danger my-1"
+     *ngIf="address?.invalid && (form.submitted|| address?.dirty ||address?.touched)">
+     <p *ngIf="address?.invalid||address.errors?.required">{{"DefaultRequired"|translate}}</p>
+   </div>
+  </div>
+
+</div>
+<div class="form-group row mt-3">
+<label for="Adress GPS URl" class="col-sm-2 col-form-label">{{"AdressGPSURl"|translate}}</label>
+  <div class="col-sm-8">
+    <input type="text"
+    [(ngModel)]="custService.iCustomerAddress.addressGPS"
+
+    required  #addressGPS="ngModel" name="addressGPS"
+     class="form-control" id="Adress GPS URl" placeholder="{{'AdressGPSURl'|translate}}">
+     <div class="alert alert-danger my-1" *ngIf="addressGPS?.invalid && (form.submitted|| addressGPS?.dirty||addressGPS?.touched)">
+     <p *ngIf="addressGPS?.invalid||addressGPS.errors?.required">{{"DefaultRequired"|translate}}</p>
+   </div>
+</div>
+  <div class="col-md-2 mt-2">
+    <button class="cssbuttons-io-button" type="submit">
+      <img src="/assets/profile/pin.png" width="25" height="25" alt="">
+      <span>{{checkLang? 'Add':'اضف'}}</span>
+    </button>
+  </div>
+</div>
+
+</form>
+
+<div class="table-responsive">
+
+<table class="table table-bordered table-dark mt-2">
+  <thead>
+    <tr class="headTbl">
+      <th class="headTbl" scope="col">#</th>
+      <th class="headTbl" scope="col">{{"INPUT.ADDRESS" |translate}}</th>
+      <th class="headTbl" scope="col">{{"AdressGPSURl"|translate}}</th>
+      <th  class="headTbl" scope="col"> {{checkLang?"Delete":'حذف'}}</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let address of customerAddressArray;let i=index">
+      <th scope="row">{{i+1}}</th>
+      <td>{{address.address}}</td>
+      <td class="text-center" colspan="1">
+        <a target="_blank" [href]="address.addressGPS">
+        <img src="/assets/profile/locationIcon.png" alt="" width="35" height="35">
+      </a>
+      </td>
+      <td>        <img class="pointer" role="button" (click)="onDeleteAdress(address)" src="/assets/profile/trash.png" width="30" height="30" alt="">
+      </td>
+
+    </tr>
+  </tbody>
+</table>
+</div>

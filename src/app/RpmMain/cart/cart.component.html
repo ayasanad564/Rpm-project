@@ -1,0 +1,229 @@
+
+
+<div class="shopping-cart">
+  <div class="cart-closing-icon" style="display: flex; cursor: pointer;">
+    <!-- <div style="width: 100%;">
+        <h4>Shopping Cart</h4>
+        <h6>Add to cart in product list</h6>
+    </div> -->
+    <a id="close1" (click)="Onclosing()"><i class="fa-solid fa-circle-xmark"></i></a>
+</div>    <!-- Title -->
+    <!-- <div class="title">
+   <span style="color: red;" class="mx-2">
+    <span style="color: black;">  {{checkLang?'Shopping Cart':'سلة التسوق '}}</span> {{"("+ItemsNumber+")"}}
+   </span>
+  <span>{{checkLang?"Total Price ":'سعر الاجمالى'}}:<span style="color: red;">{{    invoiceCompetitionMaster.invoiceTotalPrice |number}} {{''|currencyTranslate}}
+
+  </span>  </span>
+
+   <button class="cartBtn" (click)="save()">
+    <svg class="cart" fill="white" viewBox="0 0 576 512" height="1em" xmlns="http://www.w3.org/2000/svg"><path d="M0 24C0 10.7 10.7 0 24 0H69.5c22 0 41.5 12.8 50.6 32h411c26.3 0 45.5 25 38.6 50.4l-41 152.3c-8.5 31.4-37 53.3-69.5 53.3H170.7l5.4 28.5c2.2 11.3 12.1 19.5 23.6 19.5H488c13.3 0 24 10.7 24 24s-10.7 24-24 24H199.7c-34.6 0-64.3-24.6-70.7-58.5L77.4 54.5c-.7-3.8-4-6.5-7.9-6.5H24C10.7 48 0 37.3 0 24zM128 464a48 48 0 1 1 96 0 48 48 0 1 1 -96 0zm336-48a48 48 0 1 1 0 96 48 48 0 1 1 0-96z"></path></svg>
+{{checkLang?"Payment":"شراء"}}
+    <svg xmlns="http://www.w3.org/2000/svg" height="1em" viewBox="0 0 640 512" class="product"><path d="M211.8 0c7.8 0 14.3 5.7 16.7 13.2C240.8 51.9 277.1 80 320 80s79.2-28.1 91.5-66.8C413.9 5.7 420.4 0 428.2 0h12.6c22.5 0 44.2 7.9 61.5 22.3L628.5 127.4c6.6 5.5 10.7 13.5 11.4 22.1s-2.1 17.1-7.8 23.6l-56 64c-11.4 13.1-31.2 14.6-44.6 3.5L480 197.7V448c0 35.3-28.7 64-64 64H224c-35.3 0-64-28.7-64-64V197.7l-51.5 42.9c-13.3 11.1-33.1 9.6-44.6-3.5l-56-64c-5.7-6.5-8.5-15-7.8-23.6s4.8-16.6 11.4-22.1L137.7 22.3C155 7.9 176.7 0 199.2 0h12.6z"></path></svg>
+  </button>
+    </div> -->
+    
+<div class="ItemsCartConainer">
+ <div class="container-MainSection">
+ @for (item of invoiceCompetitionMaster.invoiceCompetitionTransactionsDetails; track item ;) {
+    @if (invoiceCompetitionMaster.invoiceCompetitionTransactionsDetails.length>0) {
+        <div class="item row">
+         
+      <div class="col-6 mt-1">
+        <div class="image mx-1" style="background: rgba(186, 188, 187, 0.212);border-radius: 1rem;">
+          @if (!item.competitions.isImageCompleted) {
+            <img   
+        src="../../../assets/home/RPM-LOGO-GREY.webp" style="width: 80%"
+        alt="RPM-LOGO-GREY"> 
+   
+               }
+      <img 
+          (load)="item.competitions.isImageCompleted=true"
+        [hidden]="!item.competitions.isImageCompleted"
+        [src]="item.competitions.imageUrl? this.gService.SrcApi + item.competitions.imageUrl:'../../../assets/home/RPM-LOGO-GREY.webp'" 
+   alt="Rpm"> 
+          <!-- <img width="90" src="https://dubaiphone.s3.eu-central-1.amazonaws.com/dp-prod/wp-content/uploads/2023/11/ASUS-Zenbook-S13-OLED-UX5304VA-OLED517W-i7-1355U-16GB-512GB-SSD-Iris-Xe-13.3-INCH-3K-OLED_ASUS-Laptop_5325_2-300x300.jpeg" alt="" /> -->
+        </div>
+
+        <div class="mx-1 btnDeleteContainer mt-2">
+          <!-- <button class="remove-button mt-2" id="remove-button-2" 
+          (click)="RemoveItemCart(item)"
+><i class="fa fa-trash"></i>
+             {{checkLang?"Delete":'حذف القسيمة'}}</button> -->
+             <button class="btnCancel "   (click)="RemoveItemCart(item)">  {{checkLang?"Delete":'حذف القسيمة'}}</button>
+
+          <!-- <span class="icons" (click)="RemoveItemCart(item)">
+                <i class="fa-solid fa-trash"></i></span> -->
+         
+        </div>
+      </div>
+           
+     
+        <div class="col-6 disItems">
+
+      
+            <div class="description com-Name-container mt-1">
+              <span style="font-size: 1rem ;font-weight: 500; color: black;
+                  background: rgba(134, 138, 137, 0.2117647059);
+              " class="nameOfCompetition">{{item.competitions.competitionsName
+ }}
+
+                <!-- <span style="    font-size: 1rem;
+    color: black;">{{item.balance}}</span> -->
+
+              </span>
+             
+            </div>
+            <div class="total-price mx-1" style="text-align: start;" >
+              <span style="color: gray;display: block;">{{checkLang?"Price":'العسر'}}</span>
+         <span class="mt-2" style="color: #ff0000; display: inline-flex;"> {{item.totalPrice |number}}
+          <span class="mx-2"  style="color: gray;"> {{''|currencyTranslate}}</span> 
+
+         </span>    
+           
+            </div>
+
+            <div class="quantity centeredItems">
+    
+              <button class="minus-btn centeredItems" style="border-radius: 50%;"
+                
+              (click)="
+              
+         (item.quantity <= 1
+               ? item.quantity 
+              = 1 
+              : item.quantity = item.quantity -1 );
+           (  item.totalPrice=item.competitions.competitionValue * item.quantity);
+          
+           invoiceCompetitionMaster.invoiceTotalPrice=_competitionService.calacAllTotalPrice(invoiceCompetitionMaster.invoiceCompetitionTransactionsDetails);
+           "   type="button" name="button">
+                <!-- <img src="../../../assets/image/93Qutt1Z.png" alt="" /> -->
+      <span class="MinsIcon" style="color: #ee2a35;">
+                <i class="fa-solid fa-minus"></i>
+              </span>
+              </button>
+              
+              <input type="text" name="name" [value]="item.quantity" >
+              <button 
+              (click)="item.quantity = item.quantity + 1;
+              (item.totalPrice=item.competitions.competitionValue * item.quantity );      
+              invoiceCompetitionMaster.invoiceTotalPrice=_competitionService.calacAllTotalPrice(invoiceCompetitionMaster.invoiceCompetitionTransactionsDetails)"
+               class="plus-btn centeredItems" type="button" name="button" style=" border-radius: 50%;">
+                <!-- <img src="../../../assets/image/E2pWQkSE.png" alt="" /> -->
+              <span class="plusIcon" style="color: #09be09;">
+                <i class="fa-solid fa-plus"></i>
+              </span>
+              </button>
+            </div>
+       
+            <!-- <div class="">
+              <button class="remove-button mt-2" id="remove-button-2" 
+              (click)="RemoveItemCart(item)"
+    ><i class="fa fa-trash"></i>
+                 {{checkLang?"Remove Voucher":'حذف القسيمة'}}</button>
+             <span class="icons" (click)="RemoveItemCart(item)">
+                    <i class="fa-solid fa-trash"></i></span>
+             
+            </div> -->
+          </div>
+
+        </div>
+            
+      
+   
+      
+        }
+ }
+</div>
+ <div class="title">
+  <span style="color: red;" class="proInfo">
+   <span style="color: black;">  {{checkLang?'Shopping Cart':'سلة التسوق '}}</span> {{"( "+ItemsNumber+" )"}} 
+  </span>
+ <span class="proInfo">{{checkLang?"Total Price" :'سعر الاجمالى'}}<span style="color: red;">{{ invoiceCompetitionMaster.invoiceTotalPrice |number}} 
+  <span class="mx-2"  style="color: gray;"> {{''|currencyTranslate}}</span> 
+
+ </span> 
+</span>
+  <button class="cartBtn" (click)="save()">
+{{checkLang?"Payment":"شراء"}}
+ </button>
+   </div>
+
+</div>
+
+
+
+
+
+
+  </div>
+
+  <!-- new Temp -->
+
+
+
+
+  
+<ng-template #PaymentMethod>
+  <div class="modal" id="staticBackdrop" data-bs-backdrop="static" [style.display]=" 'block'" data-bs-keyboard="false"
+      tabindex="-1" aria-labelledby="staticBackdropLabel">
+      <div class="modal-dialog modal-lg">
+          <div class="modal-content">
+              <div class="modal-header">
+                  <h5 class="modal-title text-capitalize" id="staticBackdropLabel">{{checkLang?'Permit':'تصريح'}}</h5>
+                  <button type="button" class="btn btn-danger" data-bs-dismiss="modal" aria-label="Close"
+                  (click)="hide()">X</button>
+              </div>
+              <div class="modal-body">
+                <article class="card">
+                  <div class="container">
+                    <div class="card-body">
+                      <div class="payment-type">
+                        <h4>Choose payment method below</h4>
+                        <div class="types flex justify-space-between">
+                          <div class="type selected">
+                            <div class="logo">
+                              <i class="far fa-credit-card"></i>
+                            </div>
+                            <div class="text">
+                              <p>Pay with Credit Card</p>
+                            </div>
+                          </div>
+                          <div class="type">
+                            <div class="logo">
+                              <i class="fab fa-paypal"></i>
+                            </div>
+                            <div class="text">
+                              <p>Pay with PayPal</p>
+                            </div>
+                          </div>
+                          <div class="type">
+                            <div class="logo">
+                              <i class="fab fa-amazon"></i>
+                            </div>
+                            <div class="text">
+                              <p>Pay with Amazon</p>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                
+                    </div>
+                    <div id="card-element"></div>
+
+                    <div class="card-actions flex justify-space-between">
+                    
+                      <div class="flex-end">
+                        <button class="button button-primary">Proceed</button>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+               
+              </div>
+          </div>
+      </div>
+  </div>
+</ng-template>
+
+

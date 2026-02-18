@@ -1,0 +1,110 @@
+<div class="container">
+  <div class="page-form" >
+      <div class="row justify-content-center">
+          <div class="col-md-6 col-sm-12">
+              <div id="contactForm">
+                  <div class="form">
+
+<div class="wpcf7 js" id="wpcf7-f203-o1" [dir]="checkLang?'ltr':'rtl'">
+<div class="screen-reader-response"><p ></p> <ul></ul></div>
+<form class="wpcf7-form init"  class="ContactUs form-group" #form="ngForm" (ngSubmit)="onSubmit(form)">
+
+<div class="row">
+<div class="col-md-6 col-sm-12">
+
+
+              <div class="form-focused form-group cu-input">
+                  <label for="YourName" class="mt-1">{{"INPUT.FULLNAME"|translate}}</label>
+                  <span class="wpcf7-form-control-wrap " data-name="namee">
+                    <input
+                    name="name" id="name"
+                    [(ngModel)]="webSiteService.iContactUs.name"
+                     #name="ngModel"
+                     class="form-control  mt-2"
+                    required
+                     size="40"
+
+                     type="text" ></span>
+                     <div class="alert alert-danger my-1"
+                     *ngIf="name?.invalid && (form.submitted|| name?.dirty ||name?.touched)">
+                     <p *ngIf="name?.invalid||name.errors?.required">{{"DefaultRequired"|translate}}</p>
+                 </div>
+              </div>
+
+</div>
+<div class="col-md-6 col-sm-12">
+              <div class="form-focused form-group cu-input">
+                  <label for="YourTel mt-1"> {{"INPUT.PHONE"|translate}}</label>
+                   <span class="wpcf7-form-control-wrap mt-2" data-name="phone">
+                    <input size="40"
+
+                     name="phone" id="phone"
+                     [(ngModel)]="webSiteService.iContactUs.phone"
+                        #phone="ngModel"
+                        class="form-control mt-2"
+                        pattern="[\+]?[(]?[0-9]{3}[)]?[-\s\.]?[0-9]{3}[-\s\.]?[0-9]{4,6}"
+                         required>
+
+
+                </span>
+              </div>
+              <div class="alert alert-danger my-1"
+              *ngIf="phone?.invalid && (form.submitted|| phone?.dirty ||phone?.touched)">
+              <p *ngIf="phone.errors?.required">{{"DefaultRequired"|translate}}</p>
+              <p *ngIf="phone.errors?.pattern">  {{"ERRORS.ValidPhone"|translate}}</p>
+          </div>
+</div>
+<div class="col-sm-12">
+              <div class="form-focused form-group cu-input">
+                  <label for="YourEmail " class="mt-1">{{"INPUT.EMAIL"|translate}}</label>
+                   <span class="wpcf7-form-control-wrap mt-2" data-name="email">
+                    <input size="40"
+
+                    type="email" name="email" id="email" email="true"
+                    [(ngModel)]="webSiteService.iContactUs.email" #email="ngModel" class="form-control  mt-2"
+                    pattern="^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$" required>
+
+                  </span>
+                  <div class="alert alert-danger my-1"
+                  *ngIf="email?.invalid && (form.submitted|| email?.dirty ||email?.touched)">
+                  <p *ngIf="email.errors?.required">{{"DefaultRequired"|translate}}</p>
+                  <p *ngIf="email.errors?.pattern"> {{"INTERACTIONMESSAGE.ValidEmail" |translate}}</p>
+              </div>
+              </div>
+</div>
+<div class="col-sm-12">
+              <div class="form-focused form-group">
+                  <label for="YourMessagge" class="txtarelabel mt-1">{{"Yourmessage"|translate}}</label>
+                  <span class="wpcf7-form-control-wrap mt-2" data-name="message">
+                    <textarea cols="40"
+                    rows="10"
+
+                    name="comment" id="comment"
+                    [(ngModel)]="webSiteService.iContactUs.comment" #comment="ngModel" class="form-control  mt-2"
+                    required></textarea>
+                  </span>
+              </div>
+              <div class="alert alert-danger my-1"
+              *ngIf="comment?.invalid && (form.submitted|| comment?.dirty ||comment?.touched)">
+              <p *ngIf="comment?.invalid||comment.errors?.required">{{"DefaultRequired"|translate}}</p>
+          </div>
+</div>
+<div class="col-sm-12 mt-2">
+              <button type="submit" class="main-button">
+                <span>  {{"Send"|translate}} </span>
+              </button>
+</div>
+</div>
+</form>
+</div>
+                  </div>
+              </div>
+          </div>
+
+          <div class="col-md-6 col-sm-12 mt-2" style="overflow: scroll;">
+              <div class="map" >
+                <iframe src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d3611.21583270065!2d55.2416424!3d25.1621891!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3e5f69ede1d22fd9%3A0xf9d3bd7eb5afe39!2sRPM%20Luxury%20Car%20Rental%20-%20Sheikh%20Zayed%20Branch%20(Head%20Office)!5e0!3m2!1sar!2seg!4v1723214774343!5m2!1sar!2seg" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>      </div>
+  </div>
+</div>
+</div>
+</div>

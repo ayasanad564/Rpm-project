@@ -1,0 +1,128 @@
+<footer class="footer">
+  <div class="container">
+    <div class="row gy-4">
+      <div class="col-12 text-center d-lg-none mb-3">
+        <img src="/assets/home/rpm_logo_web.webp" width="100" height="100" alt="RPM Logo">
+      </div>
+
+      <!-- Main Links -->
+      <div class="col-12 col-md-6
+">
+
+        <div class="footer-tittle">
+          <h3>
+            {{"interestedLinks"|translate}} </h3>
+        </div>
+        <div class="footer-list">
+          <ul id="menu-main-menu-1" class="footer-list list-unstyled">
+            <li
+              class="linkMenu menu-item menu-item menu-item-type-custom menu-item-object-custom menu-item-home menu-item-152">
+              <a href="/"> {{"AUTH2.GENERAL2.home"|translate}}</a>
+            </li>
+            <!-- <li class="linkMenu menu-item menu-item menu-item-type-post_type menu-item-object-page menu-item-201"><a class="" href="#">Brands</a>
+</li> -->
+            <li class="linkMenu menu-item menu-item menu-item-type-post_type menu-item-object-page menu-item-2605"><a
+                class="" [routerLink]="['/AboutUs']">{{"Car.AboutUs"|translate}}</a>
+            </li>
+            <li class="linkMenu menu-item menu-item menu-item-type-post_type menu-item-object-page menu-item-2612"><a
+                class="" [routerLink]="['/offers']">{{"Car.Offers"|translate}}</a>
+            </li>
+            <!-- <li class="linkMenu menu-item menu-item menu-item-type-post_type menu-item-object-page menu-item-1334"><a class="" href="#">Purchase Request</a>
+</li> -->
+            <!-- <li class="linkMenu menu-item menu-item menu-item-type-post_type_archive menu-item-object-services menu-item-2619"><a class="" href="https://rpmformotors.com/en/services/">الخدمات</a>
+</li> -->
+            <li class="linkMenu menu-item menu-item menu-item-type-post_type menu-item-object-page menu-item-202"><a
+                class="" [routerLink]="['/ContactUs']"> {{"Car.ContactUs"|translate}} </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+
+
+      <!--  Contact Us  -->
+      <div class="col-12 col-md-6">
+        <div class="footer-tittle">
+          <h3>
+            {{"Car.ContactUs"|translate}} </h3>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">
+            <img src="/assets/home/loco.png" alt="">
+          </div>
+          <div>
+            <p class="contact-detail">Shop 1 -Alzomorrud Street - Alquoz 3 - Dubai, UAE
+            </p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">
+            <img src="/assets/home/loco.png" alt="">
+          </div>
+          <div>
+            <p class="contact-detail">Shop 2 - Abu Hail Residence, Abu Hail, Deira, Dubai, UAE
+            </p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">
+            <i class="fa-solid fa-envelope"></i>
+          </div>
+          <div>
+            <a class="contact-detail">
+              info&#64;rpmcar.ae </a>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">
+            <i class="fa-solid fa-phone"></i>
+          </div>
+          <div>
+            <a href="tel:0554288945" class="contact-detail">
+              {{ this.iCompany.whatsappNo }} </a>
+          </div>
+        </div>
+      </div>
+
+      <!--  Follow Us -->
+      <div class="col-12  d-flex justify-content-center">
+
+        <div class="footer-social">
+          <a target="_blank" [href]="'https://wa.me/'+this.iCompany.whatsappNo" class="social-whatsapp">
+            <i class="fa-brands fa-whatsapp" aria-hidden="true"></i> </a>
+          <a target="_blank" [href]="this.iCompany.instagramUrl" class="social-instagram">
+            <i class="fa-brands fa-instagram" aria-hidden="true"></i> </a>
+          <a target="_blank" href="https://www.tiktok.com/@rpmcar" class="social-tiktok">
+            <i class="fa-brands fa-tiktok" aria-hidden="true"></i> </a>
+          <a target="_blank" [href]="this.iCompany.snapchatUrl" class="social-snapchat">
+            <i class="fa-brands fa-snapchat" aria-hidden="true"></i> </a>
+        </div>
+      </div>
+    </div>
+    <div class="d-lg-none d-flex justify-content-center mt-4">
+      <a (click)="GooglePlay()" class="googlePlayIcon">
+        <img alt="Download the latest version of the SIXT app from Google Play Store"
+          src="/assets/home/google_play_en.svg" width="135" height="40">
+      </a>
+    </div>
+    <hr>
+    <div class="footer-powrd">
+      <div class="end-footer">
+        <h6>
+          {{ checkLang ?"All rights reserved":"جميع الحققوق محفوظه" }} <a href="/home" title="RPM">
+            {{checkLang ?"RPM Rent A Car" :"اربى ام لتاجير السيارات"}} </a>
+        </h6>
+        <h6>
+          <!-- <a href="/home"  target="_blank"><img  width="25"  height="20" class="img-responsive center-block" src="/assets/home/RPM-LOGO-GREY.webp" alt="Carsireland.ie"></a> -->
+
+
+          {{checkLang?"designed by":"تم التصميم بواسطة"}} <a href="#">
+            {{checkLang?"Rpm":"اربى ام"}} </a>
+        </h6>
+      </div>
+
+    </div>
+
+
+  </div>
+</footer>

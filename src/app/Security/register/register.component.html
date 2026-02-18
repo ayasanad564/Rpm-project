@@ -1,0 +1,294 @@
+<div class=" container-fluid ">
+
+
+  <div class=" d-flex justify-content-center mt-5 mb-5">
+
+    <div class="border container p-4">
+
+      <form class="form w-100 fv-plugins-bootstrap5 fv-plugins-framework" [formGroup]="RegisterForm"
+        (ngSubmit)="OnSubmit()">
+        <input type="number" hidden formControlName="id" />
+        <div class="mb-8 text-center">
+          <h1 class="h1 login__title text-uppercase ">{{ checkLang ?'Registration': "التسجيل"}}</h1>
+        </div>
+        <div class="form-group row mt-5">
+          <label for="Name " class="col-sm-3 col-form-label required">{{"INPUT.name"|translate}}</label>
+          <div class="col-sm-9 col-md-5 col-lg-5">
+            <input type="text" class="form-control form-control-solid"
+              [(ngModel)]="this.customerService.vCustomer.customerName" formControlName="name" name="name"
+              id="inputEmail3" placeholder='{{"INPUT.name"|translate}}' [ngClass]="{
+                'is-invalid': RegisterForm.controls['name'].invalid && RegisterForm.controls['name'].touched,
+                'is-valid': RegisterForm.controls['name'].valid && RegisterForm.controls['name'].touched
+              }">
+            <span *ngIf="!RegisterForm.controls['name'].valid && RegisterForm.controls['name'].touched"
+              class="invalid-feedback">{{"DefaultRequired"|translate}} ,{{"MoreThan3"|translate}}</span>
+          </div>
+        </div>
+
+        <div class="form-group row mt-3" [hidden]="isSocial">
+          <label for="inputEmail3 " class="col-sm-3 col-form-label required">{{"Customer.email"|translate}}</label>
+          <div class="col-sm-9">
+            <input type="email" formControlName="email" name='Email' class="form-control form-control-solid"
+              id="inputEmail3" placeholder='{{"Customer.email"|translate}}' [(ngModel)]="this.customerService.vCustomer.email" [ngClass]="{
+                'is-invalid': RegisterForm.controls['email'].invalid && RegisterForm.controls['email'].touched,
+                'is-valid': RegisterForm.controls['email'].valid && RegisterForm.controls['email'].touched
+              }">
+            <span *ngIf="RegisterForm.controls['email'].errors?.required && RegisterForm.controls['email'].touched"
+              class="invalid-feedback">{{"DefaultRequired"|translate}}</span>
+            <span *ngIf="RegisterForm.controls['email'].errors?.email && RegisterForm.controls['email'].touched"
+              class="invalid-feedback"> {{"ERRORS.ValidEmail" |translate}} </span>
+          </div>
+        </div>
+        <div class="form-group row mt-3" [hidden]="isSocial">
+          <label for="gender " class="col-sm-3 col-form-label required">{{"Gender" |translate}}</label>
+
+          <div class="col-sm-5">
+            <select id="gender" formControlName="gender" [ngClass]="{
+              'is-invalid': RegisterForm.controls['gender'].invalid && RegisterForm.controls['gender'].touched,
+              'is-valid': RegisterForm.controls['gender'].valid && RegisterForm.controls['gender'].touched
+            }" name='gender' [(ngModel)]="this.customerService.vCustomer.gender"
+              class="form-select form-control-solid">
+
+              <option value="Male">{{checkLang? 'Male':'ذكر'}}</option>
+              <option value="Female">{{checkLang? 'Female':'انثى'}}</option>
+            </select>
+            <span *ngIf="RegisterForm.controls['gender'].errors?.required && RegisterForm.controls['gender'].touched"
+              class="invalid-feedback"> {{"DefaultRequired"|translate}}</span>
+
+          </div>
+        </div>
+
+
+        <!-- <div class="form-group row mt-3">
+          <label for="inputEmail3 " class="col-sm-3 col-form-label required">Country</label>
+
+          <div class="col-sm-9">
+            <select
+            (ngModelChange)="onChangeCountry($event)"
+            id="inputState" formControlName="country" [ngClass]="{
+              'is-invalid': RegisterForm.controls['country'].invalid && RegisterForm.controls['country'].touched,
+              'is-valid': RegisterForm.controls['country'].valid && RegisterForm.controls['country'].touched
+            }" name='country' [(ngModel)]="this.userService.iUserWithImage.user.countryCode"
+              class="form-control form-control-solid">
+              <option value selected>Select Country...</option>
+              <option  *ngFor="let country of countryArrray"  [value]="country.countryCode">{{country.countryName}} </option>
+
+            </select>
+            <span *ngIf="RegisterForm.controls['country'].errors?.required && RegisterForm.controls['country'].touched"
+              class="invalid-feedback"> {{"DefaultRequired"|translate}}</span>
+          </div>
+        </div> -->
+
+        <div class="form-group row mt-3 " [hidden]="isSocial">
+
+          <label for="inputEmail3 " class="col-sm-3 col-form-label ">{{"INPUT.ADDRESS" |translate}}</label>
+
+          <div class="col-sm-9">
+            <textarea type="text" [(ngModel)]="this.customerService.vCustomer.address" [ngClass]="{
+              'is-invalid': RegisterForm.controls['address'].invalid && RegisterForm.controls['address'].touched,
+              'is-valid': RegisterForm.controls['address'].valid && RegisterForm.controls['address'].touched
+            }" formControlName="address" class="form-control form-control-solid" id="address" name="address"
+              placeholder='{{"INPUT.ADDRESS" |translate}}'>
+              </textarea>
+          </div>
+  </div>
+        <div class="form-group row mt-3" >
+          <label for="inputEmail3 " class="col-sm-3 col-form-label required">{{"phone"|translate}}</label>
+          <div class="col-sm-9">
+            <ngx-intl-tel-input [cssClass]="{'form-control form-control-solid' : 1,
+            'is-invalid': RegisterForm.controls['mobile'].invalid && RegisterForm.controls['mobile'].touched
+            ,
+            'is-valid': RegisterForm.controls['mobile'].valid && RegisterForm.controls['mobile'].touched
+           }" [enableAutoCountrySelect]="true" [enablePlaceholder]="false" [searchCountryFlag]="true"
+              [searchCountryField]="[SearchCountryField.Iso2, SearchCountryField.Name]" [maxLength]="15"
+              [selectedCountryISO]="CountryISO[this.selectedCountry]" [phoneValidation]="true" [separateDialCode]="true"
+
+              [selectFirstCountry]="false" formControlName="mobile" name="mobile">
+            </ngx-intl-tel-input>
+            <span *ngIf="!RegisterForm.controls['mobile'].value && RegisterForm.controls['mobile'].touched"
+              class="invalid-feedback" style="display: block;">
+              {{"DefaultRequired"|translate}}</span>
+            <span *ngIf="RegisterForm.controls['mobile'].invalid && RegisterForm.controls['mobile'].touched"
+              class="invalid-feedback" style="display:block">
+             {{"ERRORS.ValidPhone"|translate}}</span>
+          </div>
+        </div>
+        <div class="form-group row mt-3" [hidden]="isSocial" >
+          <label for="inputEmail3 " class="col-sm-3 col-form-label required">{{"birthDay"|translate}}</label>
+          <div class="col-md-5 col-sm-12">
+
+            <input
+             type="date" [(ngModel)]="this.customerService.vCustomer.birthDay" [ngClass]="{
+              'is-invalid': RegisterForm.controls['birthDay'].invalid && RegisterForm.controls['birthDay'].touched,
+              'is-valid': RegisterForm.controls['birthDay'].valid && RegisterForm.controls['birthDay'].touched
+            }" formControlName="birthDay" class="form-control form-control-solid" id="birthDay" name="birthDay"
+              placeholder='{{"birthDay"|translate}}'
+
+              required
+              >
+            <span
+              *ngIf="RegisterForm.controls['birthDay'].errors?.required && RegisterForm.controls['birthDay'].touched"
+              class="invalid-feedback"> {{"DefaultRequired"|translate}}</span>
+              <span *ngIf="RegisterForm.controls['birthDay'].errors?.pattern && RegisterForm.controls['birthDay'].touched"
+              class="invalid-feedback">    {{"DefaultRequired"|translate}}</span>
+          </div>
+        </div>
+
+
+        <div class="form-group row mt-3" [hidden]="isSocial">
+          <label for="inputEmail3 " class="col-sm-3 col-form-label required">{{"INPUT.USERNAME" |translate}}</label>
+          <div class="col-sm-9">
+
+            <input type="text" [(ngModel)]="this.customerService.vCustomer.loginName" [ngClass]="{
+              'is-invalid': RegisterForm.controls['userName'].invalid && RegisterForm.controls['userName'].touched,
+              'is-valid': RegisterForm.controls['userName'].valid && RegisterForm.controls['userName'].touched
+            }" formControlName="userName" class="form-control form-control-solid" id="UserName" name="UserName"
+              placeholder='{{"INPUT.USERNAME" |translate}}'>
+            <span
+              *ngIf="RegisterForm.controls['userName'].errors?.required && RegisterForm.controls['userName'].touched"
+              class="invalid-feedback"> {{"DefaultRequired"|translate}}</span>
+          </div>
+        </div>
+
+        <div class="form-group row mt-3" [hidden]="isSocial">
+          <label for="password" class="col-sm-3 col-form-label required">{{"INPUT.PASSWORD" |translate}}</label>
+          <div class="col-sm-9">
+          <input
+          type="password"
+          [(ngModel)]="this.customerService.vCustomer.password"
+           [ngClass]="{
+            'is-invalid': RegisterForm.controls['password'].invalid && RegisterForm.controls['password'].touched,
+            'is-valid': RegisterForm.controls['password'].valid && RegisterForm.controls['password'].touched
+          }"
+          formControlName="password"
+          class="form-control form-control-solid"
+           id="password" name="password"
+           placeholder='{{"INPUT.PASSWORD" |translate}}'
+          />
+          <span
+          *ngIf="RegisterForm.controls['password'].errors?.required && RegisterForm.controls['password'].touched"
+          class="invalid-feedback">{{"DefaultRequired"|translate}}</span>
+          <span
+                            *ngIf="RegisterForm.controls['password'].hasError('hasSmallCase')&& RegisterForm.controls['password'].touched"
+                            class="invalid-feedback">
+                            {{"ERRORS.PasswordSmallChar"|translate}}</span>
+                        <span
+                            *ngIf="RegisterForm.controls['password'].hasError('hasSpecialCharacters')&& RegisterForm.controls['password'].touched"
+                            class="invalid-feedback">     {{"ERRORS.passSpecial"|translate}}!</span>
+
+        </div>
+        </div>
+        <!--end::Form group-->
+
+        <!--begin::Form group-->
+        <div class="form-group row mt-3" [hidden]="isSocial">
+          <label for="cPassword" class="col-sm-3 col-form-label required">{{"ConfirmPass"|translate}}</label>
+          <div class="col-sm-9">
+          <input
+          class="form-control form-control-solid"
+            type="password"
+            placeholder='{{"ConfirmPass"|translate}}'
+            name="cPassword"
+            formControlName="cPassword"
+            [ngClass]="{
+              'is-invalid': RegisterForm.controls['cPassword'].invalid && RegisterForm.controls['cPassword'].touched,
+              'is-valid': RegisterForm.controls['cPassword'].valid && RegisterForm.controls['cPassword'].touched,
+            }"
+
+          />
+          <span
+          *ngIf="RegisterForm.controls['cPassword'].errors?.required && RegisterForm.controls['cPassword'].touched"
+          class="invalid-feedback">{{"DefaultRequired"|translate}}</span>
+          <span class="invalid-feedback"
+          *ngIf="
+        RegisterForm.controls['cPassword'].hasError('confirmPassword') && RegisterForm.controls['cPassword'].touched">
+{{"ERRORS.PssNotMatch"|translate}}
+      </span>
+      <span
+          *ngIf="RegisterForm.controls['cPassword'].hasError('hasSmallCase')&& RegisterForm.controls['cPassword'].touched"
+          class="invalid-feedback">
+         {{"ERRORS.PasswordSmallChar"|translate}}</span>
+      <span
+          *ngIf="RegisterForm.controls['cPassword'].hasError('hasSpecialCharacters')&& RegisterForm.controls['cPassword'].touched"
+          class="invalid-feedback" >
+    {{"ERRORS.passSpecial"|translate}}!</span>
+
+        </div>
+        </div>
+<!--
+        <div class="form-group row mt-10">
+
+          <label class="form-label" for="customFile" class="col-sm-7 col-form-label">Upload Image</label>
+          <div class="col-sm-8">
+            <input type="file" formControlName="uploadImage" name="UploadImage" class="form-control "
+              (change)="onFileChanged($event)" accept="image/*" id="customFile" />
+          </div>
+        </div> -->
+
+        <div>
+
+<!-- <div class="row mt-10">
+  <div class="fv-row mb-10">
+    <div class="form-check form-check-custom form-check-solid">
+      <input
+        id="kt_login_toc_agree"
+        type="checkbox"
+        formControlName="userAgreement"
+        name="userAgreement"
+        class="form-check-input"
+      />
+
+      <label
+        for="kt_login_toc_agree"
+        class="form-check-label fw-bold text-gray-700 fs-6"
+      >
+{{userAgreementText}}
+      </label>
+    </div>
+  </div>
+</div> -->
+@if (isSocial) {
+  <button type="button"  style="width: fit-content;" (click)="SaveTempSocial()"  id="" mat-button matStepperNext  class="nextBtnSlide btn mt-3">
+    {{  checkLang ?"Submit":"الاشتراك"}}
+    
+  
+  </button>
+}
+
+
+          <div class="row" [hidden]="isSocial">
+
+            <div class="container mt-3 ml-3">
+              <!-- <button type="button" (click)="form()" style="float: right;" class="btn btn-danger ">Cancel</button> -->
+              <button type="submit" [disabled]="RegisterForm.invalid " style="float: right;"
+                class="btn btn-primary mr-10 mx-8 js-form-submit global-btn"> <span class="indicator-label"><span> {{checkLang?"Submit":"التسجيل"}}</span></span>
+                <ng-container *ngIf="isLoading$">
+                  <span style="display:block" class="indicator-progress">
+                    Please wait...
+                    <span class="spinner-border spinner-border-sm align-middle ms-2"></span>
+                  </span>
+                </ng-container>
+              </button>
+            </div>
+
+          </div>
+        </div>
+
+
+      </form>
+
+    </div>
+  </div>
+</div>
+
+<ng-template #formError let-control="control" let-message="message" let-validation="validation">
+  <ng-container *ngIf="control.hasError(validation) && (control.dirty || control.touched)">
+    <div class="fv-plugins-message-container">
+      <div class="fv-help-block">
+        <span role="alert">
+          {{ message }}
+        </span>
+      </div>
+    </div>
+  </ng-container>
+</ng-template>

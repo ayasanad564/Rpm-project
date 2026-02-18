@@ -1,0 +1,66 @@
+
+
+  
+
+   
+
+<div class="container">
+  
+
+<div class="px-xl-3 text-center px-3 py-3 py-md-2 text-dark px-7 px-2 px-md-3 py-2">
+    <h2 class="sec-title my-0">{{"MyBooking"|translate}}</h2>
+    
+    </div>
+    <mat-tab-group class="viewReservation">
+
+
+        <mat-tab [label]="'Car.CarReservation.UpComing'|translate"> 
+@if (filterLoader) {
+      <div style="    display: flex;
+    justify-content: center;">
+        <img   
+        src="../../../assets/home/RPM-LOGO-GREY.webp" style="width: 40%"
+        alt="RPM-LOGO-GREY"> 
+        <div id="page">
+            <div id="container">
+                <div id="ring"></div>
+                <div id="ring"></div>
+                <div id="ring"></div>
+                <div id="ring"></div>
+                <div id="h3">loading</div>
+            </div>
+          </div>  
+      </div>
+     
+           
+    }   
+                <app-car-box [carResveration]="resvationArrayUpComing" ></app-car-box>
+            
+        </mat-tab>
+        <mat-tab [label]="'Car.CarReservation.HistyoryReservation'|translate"> 
+            @if (filterLoader) {
+                <div style="    display: flex;
+              justify-content: center;">
+                  <img   
+                  src="../../../assets/home/RPM-LOGO-GREY.webp" style="width: 40%"
+                  alt="RPM-LOGO-GREY"> 
+                  <div id="page">
+                      <div id="container">
+                          <div id="ring"></div>
+                          <div id="ring"></div>
+                          <div id="ring"></div>
+                          <div id="ring"></div>
+                          <div id="h3">loading</div>
+                      </div>
+                    </div>  
+                </div>
+               
+                     
+              }   
+              
+            <app-car-box  [carResveration]="resvationArrayCompleted" ></app-car-box>
+        </mat-tab>
+    </mat-tab-group>
+   
+</div>
+

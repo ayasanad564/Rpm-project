@@ -1,0 +1,827 @@
+ .DeskD-none{
+  display: none;
+ }
+ .DeskMarginLast{
+  margin-top: 2rem;
+ }
+.instaBox{
+    position: relative;
+    border: .7rem solid transparent;
+    border-radius: 31px;
+    box-shadow: rgba(50, 50, 93, 0.25) 0px 30px 60px -12px inset, rgba(0, 0, 0, 0.3) 0px 18px 36px -18px inset;
+    background: linear-gradient(to right, white, white), linear-gradient(106deg, rgba(201, 66, 220, 1) 16%, rgba(223, 67, 175, 1) 44%, rgba(219, 60, 108, 1) 100%);
+    background-clip: padding-box, border-box;
+    padding: 1rem;
+    background-origin: padding-box, border-box;
+    /* Other styles */
+}
+
+
+  .Details{
+    display: flex;
+    text-align: center;
+    justify-content: center;
+    align-items: center;
+  }
+
+
+.Name{
+    font-size: 1.7rem;
+    font-weight: 500;
+}
+
+  #rss:after {
+    content: '';
+    display: block;
+    background: #ffffff;
+    width: 4em;
+    height: 4em;
+    bottom:-22%;
+    rotate: 134deg;
+    left: 39%;
+    border-radius: 1rem;
+    box-shadow: inset -1em 1em 0px -2px rgb(220 62 128);
+    position: absolute;
+  }
+  
+  .rounder{
+    border-radius: 50px;
+    padding: 1px;
+    border: 3px solid transparent;
+    background: linear-gradient(
+        to right,
+        #833ab4,#fd1d1d,#f345fc
+      );
+  }
+  .followers{
+    display: flow-root;
+    font-size: 0.7rem;
+    font-weight: normal;
+  }
+
+
+  .followUsBtn{
+    border: 3px solid rgb(232, 92, 169);
+    border-radius: 50px;
+    padding: 1rem;
+background: linear-gradient(135deg, hsla(321, 81%, 71%, 1) 0%, hsla(351, 82%, 76%, 1) 49%, hsla(353, 85%, 77%, 1) 100%);
+
+background: -moz-linear-gradient(135deg, hsla(321, 81%, 71%, 1) 0%, hsla(351, 82%, 76%, 1) 49%, hsla(353, 85%, 77%, 1) 100%);
+
+background: -webkit-linear-gradient(135deg, hsla(321, 81%, 71%, 1) 0%, hsla(351, 82%, 76%, 1) 49%, hsla(353, 85%, 77%, 1) 100%);
+
+// filter: progid: DXImageTransform.Microsoft.gradient( startColorstr="#F17BC7", endColorstr="#F492A0", GradientType=1 );
+color: white; 
+    font-size: 1.6rem;
+    font-weight: bold;
+    line-height: 1rem;
+
+
+  }
+
+.followUsBtn:hover{
+  background: linear-gradient(135deg, hsl(321deg 64.88% 74.59%) 0%, hsla(351, 82%, 76%, 1) 49%, hsl(353deg 40.74% 76.08%) 100%);
+transform: scale(1.08);
+transition:transform 100ms ease-in-out;
+}
+
+.instaIcon{
+    position: absolute;
+    z-index: 10;
+    left: 38%;
+    width: 80;
+/* border: 4px solid #ffffff; */
+top: -19%;
+/* border-radius: 50px; */
+}
+
+
+
+/* snap */
+.instaBoxSnap{
+    position: relative;
+    border: 1rem solid transparent;
+    border-radius: 31px;
+    box-shadow: rgba(50, 50, 93, 0.25) 0px 30px 60px -12px inset, rgba(0, 0, 0, 0.3) 0px 18px 36px -18px inset;
+    background: linear-gradient(to right, white, white), linear-gradient(106deg,rgb(250 194 9), rgb(223, 223, 67) 44%, rgb(208, 219, 60) 100%);
+    background-clip: padding-box, border-box;
+    padding: 1rem;
+    background-origin: padding-box, border-box;
+    /* Other styles */
+
+}
+.NameSnap{
+    font-size: 1rem;
+    font-weight: 500;
+}
+#rssSnap:after {
+    content: '';
+    display: block;
+    background: #ffffff;
+    width: 4em;
+    height: 4em;
+    bottom:-22%;
+    rotate: 134deg;
+    left: 39%;
+    border-radius: 1rem;
+    box-shadow:inset -1em 1em 0px -2px rgb(215 221 63);
+    position: absolute;
+  }
+  
+  .rounderSnap{
+    border-radius: 50px;
+    padding: 1px;
+    border: 3px solid transparent;
+
+  }
+
+
+  .followUsBtnSnap{
+    border: 3px solid rgb(102 85 65);
+    border-radius: 50px;
+    padding: 1rem;
+    background: linear-gradient(135deg, hsla(321, 81%, 71%, 1) 0%, hsla(351, 82%, 76%, 1) 49%, hsla(353, 85%, 77%, 1) 100%);
+    background: -moz-linear-gradient(135deg, hsla(321, 81%, 71%, 1) 0%, hsla(351, 82%, 76%, 1) 49%, hsla(353, 85%, 77%, 1) 100%);
+    background: -webkit-linear-gradient(135deg, #FFEB3B 0%, #CDDC39 49%, hsl(65.52deg 100% 64.44%) 100%);
+    // filter: progid: DXImageTransform.Microsoft.gradient( startColorstr="#F17BC7", endColorstr="#F492A0", GradientType=1 );
+    color: #000000;
+    font-size: 1.5rem;
+    font-weight: bold;
+    line-height: 1rem;
+
+
+  }
+  .followUsBtnSnap:hover{
+    transform: scale(1.08);
+    transition:transform 100ms ease-in-out;
+  }
+
+
+/* ticktook */
+
+.FollowUsBtnTickTook{
+    background-color: #fe2c55;
+    color: white;
+    padding: 1rem;
+    font-size: 1.4rem;
+    font-weight: bold;
+    line-height: 1rem;
+
+
+}
+.FollowUsBtnGoogle{
+  background-color: #1785d4;
+  color: white;
+  padding: 1rem;
+  font-size: 1.4rem;
+  font-weight: bold;
+  line-height: 1rem;
+
+}
+.FollowUsBtnGoogle:hover{
+  background-color: #1785d4;
+  transform: scale(1.08);
+  transition:transform 100ms ease-in-out;
+}
+.FollowUsBtnTickTook:hover{
+    background-color: #cb425d;
+    transform: scale(1.08);
+    transition:transform 100ms ease-in-out;
+}
+
+.instaBoxTik{
+    position: relative;
+    border: 1rem solid transparent;
+    border-radius: 31px;
+    box-shadow: rgba(50, 50, 93, 0.25) 0px 30px 60px -12px inset, rgba(0, 0, 0, 0.3) 0px 18px 36px -18px inset;
+    background: linear-gradient(to right, white, white), linear-gradient(90deg, rgba(0, 0, 0, 1) 12%, rgba(11, 115, 113, 1) 70%, rgba(199, 0, 26, 1) 116%);
+    background-clip: padding-box, border-box;
+    padding: 1rem;
+    background-origin: padding-box, border-box;
+    /* Other styles */
+
+}
+
+#rssTick:after {
+    content: '';
+    display: block;
+    background: #ffffff;
+    width: 4em;
+    height: 4em;
+    bottom:-22%;
+    rotate: 134deg;
+    left: 39%;
+    border-radius: 1rem;
+    box-shadow: inset -1em 1em 0px -2px rgb(0, 0, 1);
+    position: absolute;
+  }
+  
+  #rssGoogle:after {
+    content: '';
+    display: block;
+    background: #ffffff;
+    width: 4em;
+    height: 4em;
+    bottom:-22%;
+    rotate: 134deg;
+    left: 39%;
+    border-radius: 1rem;
+    box-shadow:inset -1em 1em 0px -2px rgb(66 135 246);
+    position: absolute;
+  }
+  
+  @media screen and (max-width:767px) {
+    .DoneClass{
+      font-size: 0.8rem !important;
+    }
+    .DeskMarginLast{
+      margin-top: 0;
+    }
+     .card1,.card2,.card3,.card4{
+      width: 60px !important;
+      height: 60px !important;
+     }
+    //  .card1 svg,.card2 svg,.card3 svg,.card4 svg{
+    //   width: 10px;
+    //   height: 10px;
+    //  }
+    .DeskD-none{
+      display: initial;
+    }
+  .dnone{
+    display: none;
+  }
+    .mraginInM
+    {
+      margin-top: 1rem !important;
+    }
+    .iconVerfiy{
+      width: 11px !important;
+    }
+    .MWidth{
+      width: 50% !important;
+    }
+    .continerBtnFollow{
+      width: fit-content;
+    }
+    .instaIcon{
+      width: 40px;
+      top: -14%;
+    }
+    #register{
+      font-size: 1rem !important;
+      padding: 0;
+    }
+    
+.MMobile{
+    // margin-top: 2rem !important;
+    margin: 0;
+}
+.NameSnap,.Name{
+    font-size: .6rem;
+}
+.followers{
+    font-size: .4rem ;
+}
+.Marz{
+  font-size: .3rem !important;
+
+}
+// .followUsBtn{
+//     font-size: .6rem;
+//     width: fit-content;
+// }
+// .followUsBtn{
+//     font-size: .6rem;
+// width: fit-content;
+// }
+.followUsBtnSnap,.followUsBtn,.followUsBtn,.FollowUsBtnTickTook,.FollowUsBtnGoogle{
+    font-size: .6rem ;
+    padding: .4rem;
+    width: fit-content;
+  }
+
+//   .#rssSnap:after {
+// bottom: -27o;
+//   }
+
+.instaBoxSnap,.instaBox,.instaBoxTik,.instaGoogle{
+  border-width: .2rem !important;
+  padding: 0.3rem !important; 
+  max-width: 145px;
+  
+}
+#rss:after{
+  box-shadow: inset -1em 1em 0px -8px rgb(220, 62, 128);
+}
+#rssSnap:after{
+  bottom: -19%;
+
+box-shadow: inset -1em 1em 0px -8px rgb(215, 221, 63);;
+}
+
+#rssTick:after{
+  box-shadow: inset -1em 1em 0px -8px rgb(0, 0, 1);
+  ;
+
+}
+#rssGoogle:after{
+  bottom: -21%;
+box-shadow: inset -1em 1em 0px -8px rgb(66, 135, 246);
+;
+}
+
+.contM{
+  padding: 0;
+}
+  }
+
+
+
+
+
+  /* new row 2 */
+  /* From Uiverse.io by svqantonio */ 
+.main {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5em;
+  }
+  
+  .up[lang="en"]{
+    display: flex;
+    flex-direction: row;
+    gap: 0.5em;
+  }
+  
+  .down[lang="en"] {
+    display: flex;
+    flex-direction: row;
+    gap: 0.5em;
+  }
+  .up[lang="ar"]{
+    display: flex;
+    flex-direction: row-reverse;
+    gap: 0.5em;
+  }
+  
+  .down[lang="ar"] {
+    display: flex;
+    flex-direction: row-reverse;
+    gap: 0.5em;
+  }
+  
+  
+  .card1 {
+    width: 90px;
+    height: 90px;
+    outline: none;
+    border: none;
+    background: white;
+    border-radius: 90px 5px 5px 5px;
+    box-shadow: rgba(50, 50, 93, 0.25) 0px 2px 5px -1px, rgba(0, 0, 0, 0.3) 0px 1px 3px -1px;
+    transition: .2s ease-in-out;
+  }
+  
+  .instagram {
+    margin-top: 1.5em;
+    margin-left: 1.2em;
+    fill: #cc39a4;
+  }
+  .instaGoogle{
+    position: relative;
+    border: 1rem solid transparent;
+    border-radius: 31px;
+    box-shadow: rgba(50, 50, 93, 0.25) 0px 30px 60px -12px inset, rgba(0, 0, 0, 0.3) 0px 18px 36px -18px inset;
+    background: linear-gradient(to right, white, white), linear-gradient(90deg, rgb(66 135 246) 12%, rgb(52 168 83) 70%, rgb(250 189 5) 116%);
+    background-clip: padding-box, border-box;
+    padding: 1rem;
+    background-origin: padding-box, border-box;
+    /* Other styles */
+
+}
+  .card2 {
+    width: 90px;
+    height: 90px;
+    outline: none;
+    border: none;
+    background: white;
+    border-radius: 5px 90px 5px 5px;
+    box-shadow: rgba(50, 50, 93, 0.25) 0px 2px 5px -1px, rgba(0, 0, 0, 0.3) 0px 1px 3px -1px;
+    transition: .2s ease-in-out;
+  }
+  
+  .facebook {
+    margin-top: 1.5em;
+    margin-left: -.9em;
+    fill: #03A9F4;
+  }
+  
+  .card3 {
+    width: 90px;
+    height: 90px;
+    outline: none;
+    border: none;
+    background: white;
+    border-radius: 5px 5px 5px 90px;
+    box-shadow: rgba(50, 50, 93, 0.25) 0px 2px 5px -1px, rgba(0, 0, 0, 0.3) 0px 1px 3px -1px;
+    transition: .2s ease-in-out;
+  }
+  
+  .whatsapp {
+    margin-top: -.6em;
+    margin-left: 1.2em;
+    fill: #00ff00;
+  }
+  
+  .card4 {
+    width: 90px;
+    height: 90px;
+    outline: none;
+    border: none;
+    background: white;
+    border-radius: 5px 5px 90px 5px;
+    box-shadow: rgba(50, 50, 93, 0.25) 0px 2px 5px -1px, rgba(0, 0, 0, 0.3) 0px 1px 3px -1px;
+    transition: .2s ease-in-out;
+  }
+  
+  .gmail {
+    margin-top: -.9em;
+    margin-left: -1.2em;
+    fill: #f14336;
+  }
+  
+  .card1:hover {
+    cursor: pointer;
+    scale: 1.1;
+    background-color: #cc39a4;
+  }
+  //active
+  .card1Active{
+    cursor: pointer;
+    scale: 1.1;
+    background-color: #cc39a4;
+  
+  }
+  .card1Active .instagram{
+    fill: white;
+  }
+  .card2Active .facebook {
+    fill: white;
+  }
+  
+  .card3Active .whatsapp {
+    fill: white;
+  }
+  
+  .card4Active .gmail{
+
+    fill: white;
+  }
+  
+  
+  
+  .card2Active{
+    cursor: pointer;
+    scale: 1.1;
+    background-color: #ffef3b;
+
+  }
+  .card3Active{
+    cursor: pointer;
+    scale: 1.1;
+    background-color: #12e2e2;
+
+  }
+  .card4Active{
+    cursor: pointer;
+    scale: 1.1;
+    background-color: #FF0004;
+  
+  }
+
+  .card1:hover .instagram {
+    fill: white;
+  }
+
+
+  
+  .card2:hover {
+    cursor: pointer;
+    scale: 1.1;
+    background-color: #ffef3b;
+  }
+  
+  .card2:hover .facebook {
+    fill: white;
+  }
+  
+  .card3:hover {
+    cursor: pointer;
+    scale: 1.1;
+    background-color: #12e2e2;
+  }
+  
+  .card3:hover .whatsapp {
+    fill: white;
+  }
+  
+  .card4:hover {
+    cursor: pointer;
+    scale: 1.1;
+    background-color: #FF0004;
+  }
+  
+  .card4:hover .gmail {
+    fill: white;
+  }
+
+  .nextBtnSlide{
+    background-color: #d50d0d;
+    color: #ffffff;
+    border: none;
+    padding: 10px 20px;
+    font-size: 17px;
+    cursor: pointer;
+  }
+  .NotvalidBtn
+  {
+    background-color:gray !important;
+
+  }
+
+#register{
+    font-weight: bold;
+    font-size: 2rem;
+    text-align: center;
+  }
+
+
+  //titile
+  
+
+.sec-tit {
+  min-width: 13px !important;
+    // padding: 6px 10px !important;
+    font-size: 2em !important;
+    font-style: italic;
+    font-family: "Cairo";
+    font-weight: 650;
+    color: rgb(239 27 40);
+
+}
+
+// .sec-tit:before {
+//   position: absolute;
+//   content: '';
+//   background-image: url("/assets/home/header.png");
+//   background-repeat: no-repeat;
+//   inset: 0;
+//   background-position: center;
+// }
+
+// .sec-tit span {
+//   color:#54565a;
+// }
+
+
+
+// new Spinner
+#page {
+  position: absolute;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  right: 50%;
+  top: 50%;
+  z-index: 120;
+}
+
+#container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
+#h3 {
+  color: rgb(10, 10, 10);
+  font-weight: bold;
+}
+
+#ring {
+  width: 100px;
+  height: 100px;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  position: absolute;
+}
+
+#ring:nth-child(1) {
+  border-bottom: 8px solid rgb(255, 141, 249);
+  animation: rotate1 2s linear infinite;
+}
+
+@keyframes rotate1 {
+  from {
+    transform: rotateX(50deg) rotateZ(110deg);
+  }
+
+  to {
+    transform: rotateX(50deg) rotateZ(470deg);
+  }
+}
+
+#ring:nth-child(2) {
+  border-bottom: 8px solid rgb(255,65,106);
+  animation: rotate2 2s linear infinite;
+}
+
+@keyframes rotate2 {
+  from {
+    transform: rotateX(20deg) rotateY(50deg) rotateZ(20deg);
+  }
+
+  to {
+    transform: rotateX(20deg) rotateY(50deg) rotateZ(380deg);
+  }
+}
+
+#ring:nth-child(3) {
+  border-bottom: 8px solid  rgb(255, 255, 255);
+  animation: rotate3 2s linear infinite;
+}
+
+@keyframes rotate3 {
+  from {
+    transform: rotateX(40deg) rotateY(130deg) rotateZ(450deg);
+  }
+
+  to {
+    transform: rotateX(40deg) rotateY(130deg) rotateZ(90deg);
+  }
+}
+
+#ring:nth-child(4) {
+  border-bottom: 8px solid rgb(51, 52, 52);
+  animation: rotate4 2s linear infinite;
+}
+
+@keyframes rotate4 {
+  from {
+    transform: rotateX(70deg) rotateZ(270deg);
+  }
+
+  to {
+    transform: rotateX(70deg) rotateZ(630deg);
+  }
+}
+
+
+// neon
+
+
+
+// new social media Selectors 
+
+
+
+
+.social-login-icons {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  -webkit-box-reflect: below 5px linear-gradient(transparent, #00000055);
+}
+.social-login-icons svg {
+  width: 36px;
+}
+
+.social-icon-1,
+.social-icon-1-1,
+.social-icon-2,
+.social-icon-2-2,
+.social-icon-3,
+.social-icon-3-3,
+.social-icon-4,
+.social-icon-4-4 {
+  width: 50px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50px;
+  margin: 20px 0 0px 0;
+}
+
+.icon svg {
+  fill: #111;
+}
+
+.socialcontainer {
+  height: 80px;
+  overflow: hidden;
+}
+.social-icon-1 {
+  transition-duration: 0.4s;
+  background-color: rgb(0, 0, 0);
+  transition-timing-function: cubic-bezier(0.46, -0.78, 0.5, 1.56);
+}
+.social-icon-1 svg,
+.social-icon-2 svg,
+.social-icon-3 svg,
+.social-icon-4 svg {
+  opacity: 0;
+  transition-duration: 0.5s;
+  transition-delay: 0.2s;
+}
+.social-icon-1-1 {
+  transition-duration: 0.4s;
+  background-color: rgb(0, 0, 0, 0);
+}
+.socialcontainer:hover .social-icon-1 {
+  transform: translateY(-70px);
+}
+.socialcontainer:hover .social-icon-1 svg,
+.socialcontainer:hover .social-icon-2 svg,
+.socialcontainer:hover .social-icon-3 svg,
+.socialcontainer:hover .social-icon-4 svg {
+  opacity: 1;
+}
+.social-icon-2 {
+  transition-duration: 0.4s;
+  transition-timing-function: cubic-bezier(0.46, -0.78, 0.5, 1.56);
+  background: linear-gradient(
+    72.44deg,
+    #ff7a00 11.92%,
+    #ff0169 51.56%,
+    #d300c5 85.69%
+  );
+}
+.socialcontainer.ActiveS .social-icon-1 svg,
+.socialcontainer.ActiveS .social-icon-2 svg,
+.socialcontainer.ActiveS .social-icon-3 svg,
+.socialcontainer.ActiveS .social-icon-4 svg {
+  opacity: 1;
+}
+.socialcontainer:hover .social-icon-2 {
+  transform: translateY(-70px);
+}
+.socialcontainer.ActiveS .social-icon-2 {
+  transform: translateY(-70px);
+}
+.social-icon-3 {
+  transition-duration: 0.4s;
+  transition-timing-function: cubic-bezier(0.46, -0.78, 0.5, 1.56);
+  background: #defa3d;
+}
+.social-icon-3 svg g{
+  stroke:white;
+}
+
+.socialcontainer:hover .social-icon-3 {
+  transform: translateY(-70px);
+}
+.socialcontainer.ActiveS .social-icon-3 {
+  transform: translateY(-70px);
+}
+
+.socialcontainer.ActiveS .social-icon-3 svg g{
+  stroke:white;
+}
+
+.social-icon-4 {
+  transition-duration: 0.4s;
+  transition-timing-function: cubic-bezier(0.46, -0.78, 0.5, 1.56);
+background-color: #000000;
+  // background: linear-gradient(
+  //   180deg,
+  //   #000000 0%,
+  //   #12e2e2 41%
+  // );
+}
+.social-icon-4 svg g {
+  stroke: white ;
+}
+.socialcontainer:hover .social-icon-4 {
+  transform: translateY(-70px);
+}
+
+.socialcontainer.ActiveS .social-icon-4 {
+  transform: translateY(-70px);
+}
+.socialcontainer.ActiveS .social-icon-4 svg g {
+  stroke: white !important;
+
+}
+
+.SvgSocialIcons{
+  height: 40em;
+}
+
+  
+@media screen and (max-width:767px){
+ .SvgSocialIcons{
+  height: 2em;
+ } 
+}
